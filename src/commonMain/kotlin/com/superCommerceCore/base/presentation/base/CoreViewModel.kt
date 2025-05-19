@@ -1,0 +1,348 @@
+package com.superCommerceCore.base.presentation.base
+
+import androidx.compose.runtime.MutableState
+import androidx.compose.runtime.State
+import androidx.compose.runtime.mutableStateOf
+import cafe.adriel.voyager.core.model.ScreenModel
+import cafe.adriel.voyager.core.model.screenModelScope
+import com.superCommerceApp.app.CoreMR
+import com.superCommerceCore.base.datasource.network.services.strapi.JsonWithIgnoredUnknownKeys
+import com.superCommerceCore.base.errorhandling.AppException
+import com.superCommerceCore.base.errorhandling.NetworkMapperConstants
+import com.superCommerceCore.base.presentation.globalState.ICoreGlobalState
+import com.superCommerceCore.base.presentation.globalState.models.ConfirmationPopupParams
+import com.superCommerceCore.base.presentation.globalState.models.LoadingType
+import com.superCommerceCore.base.presentation.globalState.models.MessagePopupParams
+import com.superCommerceCore.base.presentation.globalState.models.SnackBarParams
+import com.superCommerceCore.base.presentation.globalState.models.SnackBarType
+import com.superCommerceCore.navigation.NavManager
+import com.superCommerceCore.permissions.IPermissionManager
+import com.superCommerceCore.util.IResourceProvider
+import com.superCommerceCore.util.Logger
+import dev.icerock.moko.resources.StringResource
+import io.ktor.client.network.sockets.ConnectTimeoutException
+import io.ktor.client.network.sockets.SocketTimeoutException
+import io.ktor.client.plugins.HttpRequestTimeoutException
+import kotlinx.coroutines.CancellationException
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.IO
+import kotlinx.coroutines.Job
+import kotlinx.coroutines.cancel
+import kotlinx.coroutines.channels.Channel
+import kotlinx.coroutines.delay
+import kotlinx.coroutines.flow.MutableSharedFlow
+import kotlinx.coroutines.flow.receiveAsFlow
+import kotlinx.coroutines.launch
+import kotlinx.serialization.json.JsonObject
+import kotlinx.serialization.json.jsonPrimitive
+import org.koin.core.component.KoinComponent
+import org.koin.core.component.inject
+import kotlin.coroutines.CoroutineContext
+
+interface ViewEvent
+
+interface ViewState
+
+interface ViewSideEffect
+
+const val SIDE_EFFECTS_KEY = "side-effects_key"
+
+expect open class CommonViewModel()
+
+abstract class CoreViewModel<S : ViewState, E : ViewEvent, SF : ViewSideEffect> :
+    CommonViewModel(), ScreenModel, KoinComponent {
+
+    // Inject main objects
+    protected val coreGlobalState by inject<ICoreGlobalState>()
+    protected val navManager by inject<NavManager>()
+    protected val resourceProvider by inject<IResourceProvider>()
+    protected val logger by inject<Logger>()
+    protected val permissionManager by inject<IPermissionManager>()
+
+    abstract fun setInitialState(): S
+    abstract fun handleEvents(event: E): Any
+
+    private val initialState: S by lazy { setInitialState() }
+
+    private val _viewState: MutableState<S> = mutableStateOf(initialState)
+    val viewState: State<S> = _viewState
+    val currentState: S get() = viewState.value
+
+    private val _event: MutableSharedFlow<E> = MutableSharedFlow()
+
+    private val _effect: Channel<SF> = Channel()
+    val effect = _effect.receiveAsFlow()
+
+    private var loadingCount = 0
+
+    init {
+        subscribeToEvents()
+    }
+
+    private fun subscribeToEvents() {
+        screenModelScope.launch {
+            _event.collect {
+                handleEvents(it)
+            }
+        }
+    }
+
+    fun setEvent(event: E) {
+        screenModelScope.launch { _event.emit(event) }
+    }
+
+    protected fun setState(reducer: S.() -> S) {
+        val newState = viewState.value.reducer()
+        _viewState.value = newState
+    }
+
+    protected fun setEffect(builder: () -> SF) {
+        val effectValue = builder()
+        screenModelScope.launch { _effect.send(effectValue) }
+    }
+
+    open fun <T> executeCatching(
+        block: suspend () -> T,
+        loadingType: LoadingType = defaultLoadingType,
+        errorType: ErrorType = defaultErrorType,
+        scope: CoroutineScope = screenModelScope,
+        context: CoroutineContext = defaultDispatcher,
+        debounce: Long = 0,
+        oldDebounceJob: Job? = null,
+        onCreated: (Job) -> Unit = {},
+        onError: ((Throwable, String?) -> Unit)? = null,
+        onComplete: (() -> Unit)? = null,
+    ): Job {
+        // Cancel old job if required
+        if (debounce != 0L) oldDebounceJob?.cancel()
+
+        // Create the new job
+        val newJob = scope.launch(context) {
+            // Debounce if required
+            if (debounce != 0L) delay(debounce)
+
+            val hasLoading = loadingType != LoadingType.NoLoading
+
+            try {
+                if (hasLoading) showLoading(loadingType)
+                block.invoke()
+                if (hasLoading) hideLoading()
+            } catch (_: kotlin.coroutines.cancellation.CancellationException) {
+            } catch (_: CancellationException) {
+            } catch (throwable: Throwable) {
+                logger.log("Error: ${throwable.message}")
+
+                if (isAuthError(throwable)) {
+                    handleAuthError()
+                    return@launch
+                }
+
+                if (isNetworkError(throwable)) {
+                    handleNetworkError()
+                    return@launch
+                }
+                val errorMessage = when (throwable) {
+                    is AppException -> {
+                        throwable.getErrorMessage().orEmpty()
+                    }
+
+                    is SocketTimeoutException,
+                    is HttpRequestTimeoutException,
+                    is ConnectTimeoutException,
+                        -> {
+                        resourceProvider.getString(CoreMR.strings.error_occured)
+                    }
+
+                    else -> {
+                        throwable.message.orEmpty()
+                    }
+                }
+                if (hasLoading) hideLoading()
+                showError(
+                    error = errorMessage,
+                    errorType = errorType
+                )
+                onError?.invoke(throwable, errorMessage)
+            } finally {
+                onComplete?.invoke()
+            }
+        }
+
+        // Invoke on created and return the new job
+        onCreated.invoke(newJob)
+        return newJob
+    }
+
+    open fun <T> executeSilent(
+        block: suspend () -> T,
+        scope: CoroutineScope = screenModelScope,
+        context: CoroutineContext = defaultDispatcher,
+        debounce: Long = 0,
+        oldDebounceJob: Job? = null,
+        onCreated: (Job) -> Unit = {},
+        onError: (() -> Unit)? = null,
+        onComplete: (() -> Unit)? = null,
+    ): Job {
+        // Cancel old job if required
+        if (debounce != 0L) oldDebounceJob?.cancel()
+
+        // Create the new job
+        val newJob = scope.launch(context) {
+            // Debounce if required
+            if (debounce != 0L) delay(debounce)
+
+            try {
+                block.invoke()
+            } catch (_: kotlin.coroutines.cancellation.CancellationException) {
+            } catch (_: CancellationException) {
+            } catch (throwable: Throwable) {
+                logger.log("Error: ${throwable.message}")
+
+                if (isAuthError(throwable)) {
+                    handleAuthError()
+                    return@launch
+                }
+                onError?.invoke()
+            } finally {
+                onComplete?.invoke()
+            }
+        }
+
+        // Invoke on created and return the new job
+        onCreated.invoke(newJob)
+        return newJob
+    }
+
+    private fun isAuthError(throwable: Throwable): Boolean {
+        return throwable is AppException && throwable.getHttpErrorCode() == 401
+    }
+
+    private fun isNetworkError(throwable: Throwable): Boolean {
+        return throwable is AppException && throwable.getErrorCode() == NetworkMapperConstants.NO_INTERNET_CONNECTION
+    }
+
+    private fun handleAuthError() {
+        coreGlobalState.confirmationPopup(
+            ConfirmationPopupParams(
+                title = resourceProvider.getString(CoreMR.strings.session_expired),
+                body = resourceProvider.getString(CoreMR.strings.your_session_expired_login_again),
+                positiveButtonText = resourceProvider.getString(CoreMR.strings.ok),
+                isCancellable = false,
+                onPositiveClick = {
+                    executeSilent({
+                        coreGlobalState.navigateToLogin()
+                    })
+                },
+                onNegativeClick = {
+                    coreGlobalState.navigateToLogin()
+                }
+            )
+        )
+    }
+
+
+    private fun handleNetworkError() {
+        hideLoading()
+        coreGlobalState.snackBar(
+            SnackBarParams(
+                message = resourceProvider.getString(CoreMR.strings.no_internet_connection_check_connection),
+                type = SnackBarType.ERROR
+            )
+        )
+    }
+
+    open fun showLoading(type: LoadingType = defaultLoadingType) {
+        coreGlobalState.loading(type)
+        loadingCount++
+    }
+
+    open fun hideLoading() {
+        coreGlobalState.loading(LoadingType.NoLoading)
+        loadingCount--
+    }
+
+    protected fun isLoading(): Boolean {
+        return loadingCount > 0
+    }
+
+    protected fun showError(
+        errorRes: StringResource,
+        errorType: ErrorType = defaultErrorType,
+    ) {
+        showError(
+            error = resourceProvider.getString(errorRes),
+            errorType = errorType
+        )
+    }
+
+    protected fun showError(
+        error: String,
+        errorType: ErrorType = defaultErrorType,
+    ) {
+        when (errorType) {
+            ErrorType.Popup -> coreGlobalState.messagePopup(
+                MessagePopupParams(
+                    title = resourceProvider.getString(CoreMR.strings.error),
+                    body = error
+                )
+            )
+
+            ErrorType.SnackBar -> coreGlobalState.snackBar(
+                SnackBarParams(
+                    message = error,
+                    type = SnackBarType.ERROR
+                )
+            )
+
+            ErrorType.NoError -> {}
+        }
+    }
+
+    protected inline fun <reified D, reified R> NavManager.collectNavResult(
+        crossinline onResult: (R) -> Unit,
+    ) {
+        executeSilent({
+            // Get nav manager
+            val navManager = this@collectNavResult
+
+            // Collect results with view model scope
+            navManager.onNavResult<D, R>(callback = onResult)
+        })
+    }
+
+    override fun onDispose() {
+        screenModelScope.cancel()
+        super.onDispose()
+    }
+
+    open val defaultLoadingType: LoadingType = LoadingType.LottieBlocking()
+
+    open val defaultErrorType: ErrorType = ErrorType.Popup
+
+    open val defaultDispatcher: CoroutineContext = Dispatchers.IO
+}
+
+private fun extractErrorCodeAndMessage(jsonString: String): Pair<String, Int> {
+    if (jsonString.trim().isEmpty()) return "" to -1
+    try {
+        // Parse the JSON string safely
+        val jsonObject = JsonWithIgnoredUnknownKeys.parseToJsonElement(jsonString).let {
+            // Ensure the parsed element is a JsonObject
+            it as? JsonObject ?: return jsonString to -1
+        }
+
+        // Extract the message and code, with default values if not found or in the wrong format
+        val message = jsonObject["message"]?.jsonPrimitive?.content.orEmpty()
+        val code = jsonObject["code"]?.jsonPrimitive?.content?.toIntOrNull() ?: 0
+
+        return message to code
+    } catch (throwable: Throwable) {
+        // Handle parsing errors gracefully
+        return jsonString to -1
+    }
+}
+
+expect fun AppException.getHttpErrorCode(): Int?
+expect fun AppException.getErrorCode(): Int?
+expect fun AppException.getErrorMessage(): String?

@@ -1,0 +1,164 @@
+package com.superCommerceCore.base.presentation.components.dialogs.timePicker
+
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
+import androidx.compose.foundation.layout.padding
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.DpSize
+import com.superCommerceApp.app.CoreMR
+import com.superCommerceCore.base.presentation.components.buttons.PrimaryFilledButton
+import com.superCommerceCore.base.presentation.components.dialogs.AppDialog
+import com.superCommerceCore.base.presentation.components.wheelPicker.SelectorProperties
+import com.superCommerceCore.base.presentation.components.wheelPicker.WheelPickerDefaults
+import com.superCommerceCore.base.presentation.components.wheelPicker.datetime.MAX
+import com.superCommerceCore.base.presentation.components.wheelPicker.datetime.MIN
+import com.superCommerceCore.base.presentation.components.wheelPicker.datetime.WheelTimePicker
+import com.superCommerceCore.base.presentation.globalState.ICoreGlobalState
+import com.superCommerceCore.base.presentation.globalState.models.SnackBarParams
+import com.superCommerceCore.base.presentation.globalState.models.SnackBarType
+import com.superCommerceCore.base.presentation.theme.CoreTheme
+import com.superCommerceCore.util.IResourceProvider
+import com.superCommerceCore.util.extensions.getScreenSize
+import com.superCommerceCore.util.extensions.toDp
+import com.superCommerceCore.util.getCurrentTime
+import dev.icerock.moko.resources.compose.stringResource
+import kotlinx.datetime.LocalTime
+import org.koin.compose.koinInject
+
+@Suppress("NAME_SHADOWING")
+@Composable
+internal fun TimePickerDialog(
+    modifier: Modifier = Modifier,
+    isCancellable: Boolean = true,
+    selectedTime: LocalTime? = null,
+    minTime: LocalTime? = null,
+    maxTime: LocalTime? = null,
+    rowCount: Int = 5,
+    selectorProperties: SelectorProperties = WheelPickerDefaults.selectorProperties(),
+    onTimePicked: (LocalTime) -> Unit,
+    padding: PaddingValues = PaddingValues(CoreTheme.spacings.timePickerDialogPadding),
+    wheelPadding: PaddingValues = PaddingValues(horizontal = CoreTheme.spacings.timePickerWheelPaddingHorizontal),
+    okBtnPadding: PaddingValues = PaddingValues(top = CoreTheme.spacings.timePickerOkBtnPaddingTop),
+    height: Dp = CoreTheme.spacings.timePickerHeight,
+    pickerPadding: Dp = CoreTheme.spacings.timePickerPickerPadding,
+    wheelHeight: Dp = CoreTheme.spacings.timePickerWheelHeight,
+    onDismiss: () -> Unit = {}
+) {
+    // Get main objects
+    val globalState = koinInject<ICoreGlobalState>()
+    val resourceProvider = koinInject<IResourceProvider>()
+
+    // Config times
+    val selectedTime = selectedTime ?: getCurrentTime()
+    val minTime = minTime ?: LocalTime.MIN
+    val maxTime = maxTime ?: LocalTime.MAX
+
+    // Prepare selected time states
+    var currentHour by remember {
+        mutableStateOf(0)
+    }
+    var currentMinute by remember {
+        mutableStateOf(0)
+    }
+    var isCurrentAm by remember {
+        mutableStateOf(false)
+    }
+
+    // Prepare ok click handler
+    fun handleOkClick() {
+        // Prepare valid hour
+        val validTimeHour = currentHour.let {
+            val hour = if (it == 12) 0 else it
+            return@let if (isCurrentAm) hour else hour + 12
+        }
+
+        // Create local time object
+        val selectedTime = LocalTime(
+            hour = validTimeHour,
+            minute = currentMinute
+        )
+
+        // Validate min time
+        if (selectedTime < minTime) {
+            // Show error
+            globalState.snackBar(
+                SnackBarParams(
+                    type = SnackBarType.ERROR,
+                    message = resourceProvider.getString(
+                        CoreMR.strings.minimum_allowed_time_is_s,
+                        minTime.toString()
+                    )
+                )
+            )
+            return
+        }
+
+        // Validate max time
+        if (selectedTime > maxTime) {
+            // Show error
+            globalState.snackBar(
+                SnackBarParams(
+                    type = SnackBarType.ERROR,
+                    message = resourceProvider.getString(
+                        CoreMR.strings.maximum_allowed_time_is_s,
+                        maxTime.toString()
+                    )
+                )
+            )
+            return
+        }
+
+        // Everything is ok
+        onTimePicked.invoke(selectedTime)
+    }
+
+    // Render app dialog
+    AppDialog(
+        modifier = modifier,
+        onDismiss = onDismiss,
+        isCancellable = isCancellable,
+        showToolbar = false
+    ) {
+        // Container column
+        Column(
+            modifier = Modifier.padding(padding)
+        ) {
+            // Render time picker
+            WheelTimePicker(
+                rowCount = rowCount,
+                startTime = selectedTime,
+                onSnappedTime = { snappedTime ->
+                    currentHour = snappedTime.hour
+                    currentMinute = snappedTime.minute
+                    isCurrentAm = snappedTime.hour < 12
+                },
+                size = DpSize(
+                    getScreenSize().first.toDp() - pickerPadding,
+                    wheelHeight
+                ),
+                selectorProperties = selectorProperties,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .height(height)
+                    .padding(wheelPadding)
+            )
+
+            // Ok button
+            PrimaryFilledButton(
+                text = stringResource(CoreMR.strings.ok),
+                onClick = ::handleOkClick,
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .padding(okBtnPadding)
+            )
+        }
+    }
+}

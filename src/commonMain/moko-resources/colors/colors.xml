@@ -1,0 +1,16 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<resources>
+    <color name="textColor">
+        <light>#1B5E20FF</light>
+        <dark>#81C784FF</dark>
+    </color>
+
+    <color name="primary">#FFFFFF</color>
+    <color name="phone_color">#3371BD</color>
+
+    <color name="neutral">#808080</color>
+    <color name="onNeutral">#FFFFFF</color>
+    <color name="neutralContainer">#F2F2F2</color>
+    <color name="onNeutralContainer">#808080</color>
+</resources>

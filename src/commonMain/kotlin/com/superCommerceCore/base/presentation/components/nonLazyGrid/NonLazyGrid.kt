@@ -1,0 +1,52 @@
+package com.superCommerceCore.base.presentation.components.nonLazyGrid
+
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.unit.Dp
+import com.superCommerceCore.base.presentation.theme.CoreTheme
+
+@Composable
+fun NonLazyGrid(
+    modifier: Modifier = Modifier,
+    verticalSpace: Dp = CoreTheme.spacings.paddingSmall,
+    horizontalSpace: Dp = CoreTheme.spacings.paddingSmall,
+    columns: Int,
+    itemCount: Int,
+    content: @Composable() (Int) -> Unit
+) {
+    Column(
+        modifier = modifier,
+        verticalArrangement = Arrangement.spacedBy(verticalSpace),
+        horizontalAlignment = Alignment.Start
+    ) {
+        var rows = (itemCount / columns)
+        if (itemCount.mod(columns) > 0) {
+            rows += 1
+        }
+
+        for (rowId in 0 until rows) {
+            val firstIndex = rowId * columns
+
+            Row(horizontalArrangement = Arrangement.spacedBy(horizontalSpace)) {
+                for (columnId in 0 until columns) {
+                    val index = firstIndex + columnId
+                    Box(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .weight(1f)
+                    ) {
+                        if (index < itemCount) {
+                            content(index)
+                        }
+                    }
+                }
+            }
+        }
+    }
+}

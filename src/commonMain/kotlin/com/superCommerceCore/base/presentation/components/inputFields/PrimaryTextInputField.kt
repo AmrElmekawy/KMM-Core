@@ -1,0 +1,112 @@
+package com.superCommerceCore.base.presentation.components.inputFields
+
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.KeyboardActions
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.painter.Painter
+import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.text.TextStyle
+import androidx.compose.ui.text.input.ImeAction
+import androidx.compose.ui.text.input.KeyboardCapitalization
+import androidx.compose.ui.text.input.KeyboardType
+import androidx.compose.ui.text.input.VisualTransformation
+import androidx.compose.ui.text.style.TextAlign
+import androidx.compose.ui.unit.Dp
+import com.superCommerceCore.base.presentation.theme.CoreTheme
+
+@Composable
+fun PrimaryTextInputField(
+    modifier: Modifier = Modifier,
+    text: String,
+    label: String? = null,
+    onValueChange: ((String) -> Unit)? = null,
+    onClick: (() -> Unit)? = null,
+    keyboardType: KeyboardType = KeyboardType.Text,
+    imeAction: ImeAction = ImeAction.Next,
+    keyboardActions: KeyboardActions = KeyboardActions.Default,
+    capitalization: KeyboardCapitalization = KeyboardCapitalization.None,
+    singleLine: Boolean = true,
+    enabled: Boolean = true,
+    readOnly: Boolean = false,
+    visualTransformation: VisualTransformation = VisualTransformation.None,
+    maxLength: Int = Int.MAX_VALUE,
+    maxLines: Int = Int.MAX_VALUE,
+    minHeight: Dp = CoreTheme.spacings.primaryInputFieldMinHeight,
+    error: String? = null,
+    textStyle: TextStyle = CoreTheme.typography.inputFieldText,
+    endIconVector: ImageVector? = null,
+    endIconPainter: Painter? = null,
+    endIconSize: Dp = CoreTheme.spacings.primaryInputFieldEndIconSize,
+    onEndIconClick: (() -> Unit)? = null,
+    startIconVector: ImageVector? = null,
+    startIconPainter: Painter? = null,
+    startIconSize: Dp = CoreTheme.spacings.primaryInputFieldStartIconSize,
+    onStartIconClick: (() -> Unit)? = null,
+    iconTintColor: Color = CoreTheme.colors.primaryTextInputField.iconColor,
+    placeholder: String? = null,
+    placeholderMaxLines: Int = 1,
+    shape: RoundedCornerShape = CoreTheme.shapes.primaryInputFieldShape,
+    textAlign: TextAlign? = null,
+    allowDigitsOnly: Boolean = false,
+    isStaticLabel: Boolean = false,
+    requestFocus: Boolean = false,
+    backgroundColor: Color = CoreTheme.colors.primaryTextInputField.bgColor,
+    focusedBorderColor: Color = CoreTheme.colors.primaryTextInputField.focusedBorderColor,
+    unFocusedBorderColor: Color = CoreTheme.colors.primaryTextInputField.unFocusedBorderColor,
+    textColor: Color = CoreTheme.colors.primaryTextInputField.textColor,
+    placeholderTextStyle: TextStyle = CoreTheme.typography.primaryInputFieldPlaceholderTextStyle,
+    placeholderTextColor: Color = CoreTheme.colors.primaryTextInputField.placeholderColor,
+    labelTextStyle: TextStyle = CoreTheme.typography.primaryInputFieldLabelTextStyle,
+    labelTextColor: Color = CoreTheme.colors.primaryTextInputField.labelColor,
+    errorTextStyle: TextStyle = CoreTheme.typography.primaryInputFieldErrorTextStyle,
+    errorTextColor: Color = CoreTheme.colors.primaryTextInputField.errorColor,
+) {
+    BaseTextInputField(
+        requestFocus = requestFocus,
+        text = text,
+        label = label,
+        onValueChange = onValueChange,
+        onClick = onClick,
+        modifier = modifier,
+        keyboardType = keyboardType,
+        imeAction = imeAction,
+        keyboardActions = keyboardActions,
+        capitalization = capitalization,
+        singleLine = singleLine,
+        enabled = enabled,
+        readOnly = readOnly,
+        visualTransformation = visualTransformation,
+        maxLength = maxLength,
+        maxLines = maxLines,
+        minHeight = minHeight,
+        error = error,
+        endIconVector = endIconVector,
+        endIconPainter = endIconPainter,
+        endIconSize = endIconSize,
+        onEndIconClick = onEndIconClick,
+        startIconVector = startIconVector,
+        startIconPainter = startIconPainter,
+        startIconSize = startIconSize,
+        onStartIconClick = onStartIconClick,
+        iconTintColor = iconTintColor,
+        placeholder = placeholder,
+        placeholderMaxLines = placeholderMaxLines,
+        shape = shape,
+        allowDigitsOnly = allowDigitsOnly,
+        isStaticLabel = isStaticLabel,
+        backgroundColor = backgroundColor,
+        focusedBorderColor = focusedBorderColor,
+        unFocusedBorderColor = unFocusedBorderColor,
+        textStyle = textStyle,
+        textAlign = textAlign,
+        textColor = textColor,
+        placeholderTextStyle = placeholderTextStyle,
+        labelTextStyle = labelTextStyle,
+        errorTextStyle = errorTextStyle,
+        placeholderTextColor = placeholderTextColor,
+        labelTextColor = labelTextColor,
+        errorTextColor = errorTextColor,
+    )
+}

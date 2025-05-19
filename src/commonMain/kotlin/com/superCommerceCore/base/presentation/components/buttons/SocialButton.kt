@@ -1,0 +1,52 @@
+package com.superCommerceCore.base.presentation.components.buttons
+
+import androidx.compose.foundation.BorderStroke
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import androidx.compose.ui.graphics.painter.Painter
+import androidx.compose.ui.graphics.vector.ImageVector
+import androidx.compose.ui.text.TextStyle
+import com.superCommerceCore.base.presentation.theme.CoreTheme
+
+@Composable
+fun SocialButton(
+    modifier: Modifier = Modifier,
+    text: String? = null,
+    textStyle: TextStyle = CoreTheme.typography.socialBtnTextStyle,
+    iconPainter: Painter? = null,
+    iconVector: ImageVector? = null,
+    isEnabled: Boolean = true,
+    isLoading: Boolean = false,
+    padding: PaddingValues = PaddingValues(
+        vertical = CoreTheme.spacings.socialBtnPaddingVertical,
+        horizontal = CoreTheme.spacings.socialBtnPaddingHorizontal
+    ),
+    textColor: Color = CoreTheme.colors.socialButton.textColor,
+    backgroundColor: Color = CoreTheme.colors.socialButton.bgColor,
+    contentAlignment: Alignment.Horizontal = Alignment.Start,
+    border: BorderStroke = BorderStroke(
+        width = CoreTheme.spacings.socialBtnStrokeWidth,
+        color = CoreTheme.colors.socialButton.strokeColor
+    ),
+    onClick: () -> Unit = {}
+) {
+    BaseButton(
+        modifier = modifier,
+        text = text,
+        textColor = textColor,
+        textStyle = textStyle,
+        startIconPainter = iconPainter,
+        startIconVector = iconVector,
+        backgroundColor = backgroundColor,
+        isEnabled = isEnabled,
+        isLoading = isLoading,
+        onClick = onClick,
+        iconColor = null,
+        contentAlignment = contentAlignment,
+        border = border,
+        padding = padding
+    )
+}

@@ -1,0 +1,18 @@
+package com.superCommerceCore.base.presentation.components.list
+
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.ui.unit.Dp
+import com.superCommerceApp.app.CoreMR
+import dev.icerock.moko.resources.ImageResource
+import dev.icerock.moko.resources.StringResource
+
+data class GenericListErrorParams(
+    // TODO will need to add the missing resources
+    val icon: ImageResource = CoreMR.images.ic_error,
+    val title: StringResource = CoreMR.strings.something_went_wrong,
+    val subTitle: StringResource? = null,
+    val actionTitle: StringResource? = CoreMR.strings.try_again,
+    val onActionClick: (() -> Unit)? = null,
+    val actionBtnWidth: Dp? = null,
+    val errorViewPadding: PaddingValues = PaddingValues(),
+)

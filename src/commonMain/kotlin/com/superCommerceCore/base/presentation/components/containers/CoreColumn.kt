@@ -1,0 +1,82 @@
+package com.superCommerceCore.base.presentation.components.containers
+
+import androidx.compose.foundation.ScrollState
+import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Box
+import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.ColumnScope
+import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.material.ExperimentalMaterialApi
+import androidx.compose.material.pullrefresh.PullRefreshIndicator
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Alignment
+import androidx.compose.ui.Modifier
+import androidx.compose.ui.graphics.Color
+import com.superCommerceCore.base.presentation.theme.CoreTheme
+import com.superCommerceCore.util.extensions.onScrolling
+import com.superCommerceCore.util.extensions.pullRefreshIf
+import com.superCommerceCore.util.extensions.rememberPullRefreshStateIf
+import com.superCommerceCore.util.extensions.rememberScrollStateIf
+import com.superCommerceCore.util.extensions.verticalScrollIf
+
+@OptIn(ExperimentalMaterialApi::class)
+@Composable
+fun CoreColumn(
+    modifier: Modifier = Modifier,
+    verticalArrangement: Arrangement.Vertical = Arrangement.Top,
+    horizontalAlignment: Alignment.Horizontal = Alignment.Start,
+    isScrollable: Boolean = false,
+    scrollState: ScrollState? = rememberScrollStateIf(isScrollable),
+    onScrolled: (() -> Unit)? = null,
+    isRefreshable: Boolean = false,
+    isRefreshing: Boolean = false,
+    onRefresh: (() -> Unit)? = null,
+    refreshIndicatorColor: Color = CoreTheme.colors.pullRefreshIndicator,
+    refreshIndicatorBgColor: Color = CoreTheme.colors.pullRefreshIndicatorBackground,
+    content: @Composable ColumnScope.() -> Unit
+) {
+    // Config scroll state
+    scrollState?.let {
+        it.onScrolling {
+            onScrolled?.invoke()
+        }
+    }
+
+    // Prepare refresh state
+    val pullRefreshState = rememberPullRefreshStateIf(
+        condition = isRefreshable,
+        refreshing = isRefreshing,
+        onRefresh = {
+            onRefresh?.invoke()
+        }
+    )
+
+    // Container box
+    Box(
+        modifier = modifier.pullRefreshIf(
+            condition = isRefreshable,
+            state = pullRefreshState
+        )
+    ) {
+        // Render content column
+        Column(
+            verticalArrangement = verticalArrangement,
+            horizontalAlignment = horizontalAlignment,
+            content = content,
+            modifier = Modifier
+                .fillMaxSize()
+                .verticalScrollIf(isScrollable, scrollState)
+        )
+
+        // Render pull refresh indicator
+        if (pullRefreshState != null) {
+            PullRefreshIndicator(
+                modifier = Modifier.align(Alignment.TopCenter),
+                refreshing = isRefreshing,
+                state = pullRefreshState,
+                contentColor = refreshIndicatorColor,
+                backgroundColor = refreshIndicatorBgColor
+            )
+        }
+    }
+}
