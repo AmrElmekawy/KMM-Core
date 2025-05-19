@@ -19,4 +19,13 @@ object CoreConstants {
     const val ENGLISH = "en"
     const val ARABIC = "ar"
     const val AUTO_COMPLETE_COUNT = 10
+
+    // BASE URLs
+    private const val BASE_API_PATH = "api/"
+    private const val BASE_SUPPER_COMMERCE_URL = "witheldokan.com/$BASE_API_PATH"
+    const val MEDICINA_API_URL = "https://medicinaapi.$BASE_SUPPER_COMMERCE_URL"
+    const val ALMUJTAMA_API_URL = "https://almujtamaapi.$BASE_SUPPER_COMMERCE_URL"
+    const val NABDA_API_URL = "https://nabdaapi.$BASE_SUPPER_COMMERCE_URL"
+    const val ALMUJTAMA_DEV_API_URL = "https://storeapi-tarshoubylab.el-dokan.com/$BASE_API_PATH"
+    const val TARSHOUBY_API_URL = "https://api.alabdellatif-tarshouby.com/$BASE_API_PATH"
 }
