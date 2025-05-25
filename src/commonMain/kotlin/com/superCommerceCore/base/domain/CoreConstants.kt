@@ -28,4 +28,5 @@ object CoreConstants {
     const val NABDA_API_URL = "https://nabdaapi.$BASE_SUPPER_COMMERCE_URL"
     const val ALMUJTAMA_DEV_API_URL = "https://almujtamatestapi.$BASE_SUPPER_COMMERCE_URL"
     const val TARSHOUBY_API_URL = "https://api.alabdellatif-tarshouby.com/$BASE_API_PATH"
+    const val MASTER_API_URL = "https://masterapi.$BASE_SUPPER_COMMERCE_URL"
 }
