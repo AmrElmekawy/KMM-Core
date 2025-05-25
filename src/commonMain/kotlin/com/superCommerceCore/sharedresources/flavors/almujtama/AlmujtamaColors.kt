@@ -1,6 +1,6 @@
 package com.superCommerceCore.sharedresources.flavors.almujtama
 
-val light_primary = (0xFF546E7A)
+val light_primary = (0xFF527d5a)
 val light_onPrimary = (0xFFFFFFFF)
 val light_primaryContainer = (0xFFE8E9F0)
 val light_onPrimaryContainer = (0xFF171F69)

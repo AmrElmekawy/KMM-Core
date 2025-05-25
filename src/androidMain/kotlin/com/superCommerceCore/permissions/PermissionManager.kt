@@ -71,21 +71,28 @@ class PermissionManager(
                 PermissionState.DeniedAlways
             }
         }
+
         val permissions = permission.toPlatformPermission()
+
         val status = permissions.map {
             ContextCompat.checkSelfPermission(applicationContext, it)
         }
+
         val isAllGranted = status.all { it == PackageManager.PERMISSION_GRANTED }
         if (isAllGranted) return PermissionState.Granted
 
         val fragmentManager = awaitFragmentManager()
         val resolverFragment = getOrCreateResolverFragment(fragmentManager)
 
+        // On Android 30+, some permissions are auto-denied with no rationale (e.g. storage)
         val isAllRequestRationale: Boolean = permissions.all {
-            !resolverFragment.shouldShowRequestPermissionRationale(it)
+            resolverFragment.shouldShowRequestPermissionRationale(it)
         }
-        return if (isAllRequestRationale) PermissionState.NotDetermined
-        else PermissionState.Denied
+
+        return when {
+            isAllRequestRationale -> PermissionState.Denied
+            else -> PermissionState.NotDetermined
+        }
     }
 
     override fun openAppSettings() {
@@ -98,8 +105,7 @@ class PermissionManager(
     }
 
     override suspend fun grantPermission(permission: Permission) {
-        // Check permission state
-        when (getPermissionState(permission)) {
+        when (val state = getPermissionState(permission)) {
             PermissionState.NotDetermined -> try {
                 requestPermission(permission)
             } catch (_: DeniedAlwaysException) {
@@ -108,11 +114,18 @@ class PermissionManager(
                 }
             }
 
-            PermissionState.DeniedAlways -> withContext(Dispatchers.Main) {
-                openAppSettings()
+            PermissionState.Denied -> {
+                requestPermission(permission)
             }
 
-            else -> requestPermission(permission)
+            PermissionState.DeniedAlways -> {
+                // Open settings only if user denied it previously with "Don't ask again"
+                withContext(Dispatchers.Main) {
+                    openAppSettings()
+                }
+            }
+
+            else -> Unit
         }
     }
 
