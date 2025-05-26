@@ -3,18 +3,12 @@ package com.superCommerceCore.sharedresources
 import androidx.compose.material3.ColorScheme
 import androidx.compose.ui.graphics.Color
 import com.superCommerceCore.base.constants.SharedConstants.ALMUJTAMA
-import com.superCommerceCore.base.constants.SharedConstants.ALSADHAN
 import com.superCommerceCore.base.constants.SharedConstants.MEDICINA
-import com.superCommerceCore.base.constants.SharedConstants.NABDA
 import com.superCommerceCore.base.constants.SharedConstants.TARSHOUBY
 import com.superCommerceCore.sharedresources.flavors.almujtama.AlmujtamaDarkColorPalette
 import com.superCommerceCore.sharedresources.flavors.almujtama.AlmujtamaLightColorPalette
 import com.superCommerceCore.sharedresources.flavors.medicina.MedicinaDarkColorPalette
 import com.superCommerceCore.sharedresources.flavors.medicina.MedicinaLightColorPalette
-import com.superCommerceCore.sharedresources.flavors.nabda.NabdaDarkColorPalette
-import com.superCommerceCore.sharedresources.flavors.nabda.NabdaLightColorPalette
-import com.superCommerceCore.sharedresources.flavors.sadhan.SadhanDarkColorPalette
-import com.superCommerceCore.sharedresources.flavors.sadhan.SadhanLightColorPalette
 
 data object ColorsUtil {
     fun getColor(flavor: String, darkTheme: Boolean): Any {
