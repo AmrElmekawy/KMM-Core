@@ -23,7 +23,7 @@ object CoreConstants {
     // BASE URLs
     private const val BASE_API_PATH = "api/"
     private const val BASE_SUPPER_COMMERCE_URL = "witheldokan.com/$BASE_API_PATH"
-    const val MEDICINA_API_URL = "https://medicinaapi.$BASE_SUPPER_COMMERCE_URL"
+    const val MEDICINA_API_URL = "https://supercommerceapi.medicina.ae/$BASE_API_PATH"
     const val ALMUJTAMA_API_URL = "https://almujtamaapi.$BASE_SUPPER_COMMERCE_URL"
     const val NABDA_API_URL = "https://nabdaapi.$BASE_SUPPER_COMMERCE_URL"
     const val ALMUJTAMA_DEV_API_URL = "https://almujtamatestapi.$BASE_SUPPER_COMMERCE_URL"
