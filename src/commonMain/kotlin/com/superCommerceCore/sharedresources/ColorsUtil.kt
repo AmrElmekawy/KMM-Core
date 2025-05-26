@@ -22,28 +22,17 @@ data object ColorsUtil {
 
         // Get the color palette based on the flavor and theme
         val colorsPalette: ColorsPalette = when {
-            flavor.contains(ALSADHAN) -> if (darkTheme) {
-                SadhanDarkColorPalette
-            } else {
-                SadhanLightColorPalette
-            }
 
-            flavor.contains(NABDA) -> if (darkTheme) {
-                NabdaDarkColorPalette
+            flavor.contains(ALMUJTAMA) -> if (darkTheme) {
+                AlmujtamaDarkColorPalette
             } else {
-                NabdaLightColorPalette
+                AlmujtamaLightColorPalette
             }
 
             flavor.contains(MEDICINA) -> if (darkTheme) {
                 MedicinaDarkColorPalette
             } else {
                 MedicinaLightColorPalette
-            }
-
-            flavor.contains(ALMUJTAMA) -> if (darkTheme) {
-                AlmujtamaDarkColorPalette
-            } else {
-                AlmujtamaLightColorPalette
             }
 
             flavor.contains(TARSHOUBY) -> if (darkTheme) {
@@ -53,9 +42,9 @@ data object ColorsUtil {
             }
 
             else -> if (darkTheme) {
-                SadhanDarkColorPalette
+                AlmujtamaDarkColorPalette
             } else {
-                SadhanLightColorPalette
+                AlmujtamaLightColorPalette
             }
         }
 

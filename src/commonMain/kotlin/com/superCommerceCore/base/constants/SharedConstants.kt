@@ -15,8 +15,6 @@ object SharedConstants {
     const val IOS = "IOS"
 
     // Flavours
-    const val ALSADHAN = "alsadhan"
-    const val NABDA = "nabda"
     const val DOKAN = "dokan"
     const val MEDICINA = "medicina"
     const val TARSHOUBY = "tarshouby"

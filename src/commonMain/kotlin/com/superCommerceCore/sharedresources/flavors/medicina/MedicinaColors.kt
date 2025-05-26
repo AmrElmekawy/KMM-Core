@@ -1,14 +1,14 @@
 package com.superCommerceCore.sharedresources.flavors.medicina
 
-val light_primary = (0xFF171F69)
+val light_primary = (0xFF622464)
 val light_onPrimary = (0xFFFFFFFF)
-val light_primaryContainer = (0xFFE8E9F0)
-val light_onPrimaryContainer = (0xFF171F69)
+val light_primaryContainer = 0xFF8D3C90.toInt()
+val light_onPrimaryContainer = (0xFF622464)
 
-val light_secondary = (0xFF111539)
+val light_secondary = (0xFF622464)
 val light_onSecondary = (0xFFFFFFFF)
 val light_secondaryContainer = (0xFFE7E8EB)
-val light_onSecondaryContainer = (0xFF111539)
+val light_onSecondaryContainer = (0xFF622464)
 
 val light_tertiary = (0xFF2B327A)
 val light_onTertiary = (0xFFFFFFFF)
