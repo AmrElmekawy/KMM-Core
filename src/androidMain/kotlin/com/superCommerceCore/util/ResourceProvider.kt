@@ -2,6 +2,8 @@ package com.superCommerceCore.util
 
 import android.annotation.SuppressLint
 import android.content.Context
+import android.content.res.Configuration
+import androidx.compose.ui.text.intl.Locale
 import dev.icerock.moko.resources.AssetResource
 import dev.icerock.moko.resources.PluralsResource
 import dev.icerock.moko.resources.StringResource
@@ -12,7 +14,7 @@ class ResourceProvider(
 ) : IResourceProvider {
 
     override fun getString(res: StringResource, vararg args: Any): String {
-        return res.format(*args).toString(context)
+        return res.format(*args).toString(getLocalizedContext())
     }
 
     @SuppressLint("DiscouragedApi")
@@ -38,5 +40,16 @@ class ResourceProvider(
         } catch (_: Throwable) {
             null
         }
+    }
+
+    private fun getLocalizedContext(): Context {
+        // Copy the current configuration from the original context
+        val config = Configuration(context.resources.configuration)
+
+        // Set the locale to the current one from moko-locale
+        config.setLocale(Locale.current.platformLocale)
+
+        // Create a new context with the updated configuration
+        return context.createConfigurationContext(config)
     }
 }
