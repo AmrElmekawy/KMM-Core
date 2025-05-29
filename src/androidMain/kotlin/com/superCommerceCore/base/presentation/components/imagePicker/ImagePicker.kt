@@ -13,13 +13,14 @@ import androidx.compose.ui.platform.LocalContext
 import com.canhub.cropper.CropImageContract
 import com.canhub.cropper.CropImageContractOptions
 import com.canhub.cropper.CropImageOptions
+import com.superCommerceCore.util.extensions.getActivity
 import com.github.dhaval2404.imagepicker.ImagePicker as SdkImagePicker
 
 actual class ImagePicker(
     private val activity: Activity,
     actual val enableCropping: Boolean,
     actual val aspectRatioX: Int?,
-    actual val aspectRatioY: Int?
+    actual val aspectRatioY: Int?,
 ) {
     private var onImagePicked: ((ByteArray) -> Unit)? = null
 
@@ -101,12 +102,12 @@ actual class ImagePicker(
 actual fun rememberImagePicker(
     enableCropping: Boolean,
     aspectRatioX: Int?,
-    aspectRatioY: Int?
+    aspectRatioY: Int?,
 ): ImagePicker {
-    val activity = LocalContext.current as Activity
+    val activity = LocalContext.current.getActivity()
     return remember(activity) {
         ImagePicker(
-            activity = activity,
+            activity = activity!!,
             enableCropping = enableCropping,
             aspectRatioX = aspectRatioX,
             aspectRatioY = aspectRatioY
