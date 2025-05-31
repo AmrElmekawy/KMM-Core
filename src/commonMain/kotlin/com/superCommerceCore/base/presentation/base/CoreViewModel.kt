@@ -6,6 +6,8 @@ import androidx.compose.runtime.mutableStateOf
 import cafe.adriel.voyager.core.model.ScreenModel
 import cafe.adriel.voyager.core.model.screenModelScope
 import com.superCommerceApp.app.CoreMR
+import com.superCommerceCore.base.BuildType
+import com.superCommerceCore.base.CoreEnvironment
 import com.superCommerceCore.base.datasource.network.services.strapi.JsonWithIgnoredUnknownKeys
 import com.superCommerceCore.base.errorhandling.AppException
 import com.superCommerceCore.base.errorhandling.NetworkMapperConstants
@@ -19,6 +21,8 @@ import com.superCommerceCore.navigation.NavManager
 import com.superCommerceCore.permissions.IPermissionManager
 import com.superCommerceCore.util.IResourceProvider
 import com.superCommerceCore.util.Logger
+import dev.gitlive.firebase.Firebase
+import dev.gitlive.firebase.crashlytics.crashlytics
 import dev.icerock.moko.resources.StringResource
 import io.ktor.client.network.sockets.ConnectTimeoutException
 import io.ktor.client.network.sockets.SocketTimeoutException
@@ -58,6 +62,7 @@ abstract class CoreViewModel<S : ViewState, E : ViewEvent, SF : ViewSideEffect> 
     protected val navManager by inject<NavManager>()
     protected val resourceProvider by inject<IResourceProvider>()
     protected val logger by inject<Logger>()
+    protected val coreEnvironment by inject<CoreEnvironment>()
     protected val permissionManager by inject<IPermissionManager>()
 
     abstract fun setInitialState(): S
@@ -280,6 +285,7 @@ abstract class CoreViewModel<S : ViewState, E : ViewEvent, SF : ViewSideEffect> 
         error: String,
         errorType: ErrorType = defaultErrorType,
     ) {
+        // handle the error based on the type
         when (errorType) {
             ErrorType.Popup -> coreGlobalState.messagePopup(
                 MessagePopupParams(
@@ -296,6 +302,12 @@ abstract class CoreViewModel<S : ViewState, E : ViewEvent, SF : ViewSideEffect> 
             )
 
             ErrorType.NoError -> {}
+        }
+
+        // log and trace the error
+        if (coreEnvironment.buildType == BuildType.PROD) {
+            Firebase.crashlytics.log(error)
+            Firebase.crashlytics.recordException(Exception(error))
         }
     }
 

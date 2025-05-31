@@ -4,8 +4,8 @@ import com.superCommerceCore.base.datasource.network.NetworkLogLevel
 import com.superCommerceCore.util.CommonImageResource
 
 open class CoreEnvironment(
-    open val title: String,
     open val baseUrl: String,
+    open val buildType: BuildType,
     open val networkLogLevel: NetworkLogLevel,
     open val apiKey: String? = null,
     open val remoteNotificationIcon: CommonImageResource? = null,
@@ -13,3 +13,8 @@ open class CoreEnvironment(
     open val askRemoteNotificationPermissionOnStart: Boolean = true,
     open val versionName: String = "",
 )
+
+
+enum class BuildType {
+    DEV, PROD
+}
