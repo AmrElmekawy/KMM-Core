@@ -6,7 +6,8 @@ import androidx.compose.runtime.mutableStateOf
 import cafe.adriel.voyager.core.model.ScreenModel
 import cafe.adriel.voyager.core.model.screenModelScope
 import com.superCommerceApp.app.CoreMR
-import com.superCommerceCore.base.datasource.network.services.strapi.JsonWithIgnoredUnknownKeys
+import com.superCommerceCore.base.BuildType
+import com.superCommerceCore.base.CoreEnvironment
 import com.superCommerceCore.base.errorhandling.AppException
 import com.superCommerceCore.base.errorhandling.NetworkMapperConstants
 import com.superCommerceCore.base.presentation.globalState.ICoreGlobalState
@@ -19,6 +20,8 @@ import com.superCommerceCore.navigation.NavManager
 import com.superCommerceCore.permissions.IPermissionManager
 import com.superCommerceCore.util.IResourceProvider
 import com.superCommerceCore.util.Logger
+import dev.gitlive.firebase.Firebase
+import dev.gitlive.firebase.crashlytics.crashlytics
 import dev.icerock.moko.resources.StringResource
 import io.ktor.client.network.sockets.ConnectTimeoutException
 import io.ktor.client.network.sockets.SocketTimeoutException
@@ -34,8 +37,6 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableSharedFlow
 import kotlinx.coroutines.flow.receiveAsFlow
 import kotlinx.coroutines.launch
-import kotlinx.serialization.json.JsonObject
-import kotlinx.serialization.json.jsonPrimitive
 import org.koin.core.component.KoinComponent
 import org.koin.core.component.inject
 import kotlin.coroutines.CoroutineContext
@@ -57,7 +58,8 @@ abstract class CoreViewModel<S : ViewState, E : ViewEvent, SF : ViewSideEffect> 
     protected val coreGlobalState by inject<ICoreGlobalState>()
     protected val navManager by inject<NavManager>()
     protected val resourceProvider by inject<IResourceProvider>()
-    protected val logger by inject<Logger>()
+    private val logger by inject<Logger>()
+    private val coreEnvironment by inject<CoreEnvironment>()
     protected val permissionManager by inject<IPermissionManager>()
 
     abstract fun setInitialState(): S
@@ -131,7 +133,8 @@ abstract class CoreViewModel<S : ViewState, E : ViewEvent, SF : ViewSideEffect> 
             } catch (_: kotlin.coroutines.cancellation.CancellationException) {
             } catch (_: CancellationException) {
             } catch (throwable: Throwable) {
-                logger.log("Error: ${throwable.message}")
+                // Handle the error
+                traceError(throwable.message.orEmpty())
 
                 if (isAuthError(throwable)) {
                     handleAuthError()
@@ -197,7 +200,7 @@ abstract class CoreViewModel<S : ViewState, E : ViewEvent, SF : ViewSideEffect> 
             } catch (_: kotlin.coroutines.cancellation.CancellationException) {
             } catch (_: CancellationException) {
             } catch (throwable: Throwable) {
-                logger.log("Error: ${throwable.message}")
+                traceError(throwable.message.orEmpty())
 
                 if (isAuthError(throwable)) {
                     handleAuthError()
@@ -241,7 +244,6 @@ abstract class CoreViewModel<S : ViewState, E : ViewEvent, SF : ViewSideEffect> 
         )
     }
 
-
     private fun handleNetworkError() {
         hideLoading()
         coreGlobalState.snackBar(
@@ -262,24 +264,21 @@ abstract class CoreViewModel<S : ViewState, E : ViewEvent, SF : ViewSideEffect> 
         loadingCount--
     }
 
-    protected fun isLoading(): Boolean {
-        return loadingCount > 0
-    }
+    protected fun isLoading() = loadingCount > 0
 
     protected fun showError(
         errorRes: StringResource,
         errorType: ErrorType = defaultErrorType,
-    ) {
-        showError(
-            error = resourceProvider.getString(errorRes),
-            errorType = errorType
-        )
-    }
+    ) = showError(
+        error = resourceProvider.getString(errorRes),
+        errorType = errorType
+    )
 
     protected fun showError(
         error: String,
         errorType: ErrorType = defaultErrorType,
     ) {
+        // handle the error based on the type
         when (errorType) {
             ErrorType.Popup -> coreGlobalState.messagePopup(
                 MessagePopupParams(
@@ -297,19 +296,31 @@ abstract class CoreViewModel<S : ViewState, E : ViewEvent, SF : ViewSideEffect> 
 
             ErrorType.NoError -> {}
         }
+
+        // log and trace the error
+        traceError(error)
+    }
+
+    private fun traceError(error: String) {
+        // log and trace the error
+        if (coreEnvironment.buildType == BuildType.PROD) {
+            Firebase.crashlytics.log(error)
+            Firebase.crashlytics.recordException(Exception(error))
+        } else {
+            logger.log("Error: $error")
+        }
     }
 
     protected inline fun <reified D, reified R> NavManager.collectNavResult(
         crossinline onResult: (R) -> Unit,
-    ) {
-        executeSilent({
-            // Get nav manager
-            val navManager = this@collectNavResult
+    ) = executeSilent({
+        // Get nav manager
+        val navManager = this@collectNavResult
 
-            // Collect results with view model scope
-            navManager.onNavResult<D, R>(callback = onResult)
-        })
-    }
+        // Collect results with view model scope
+        navManager.onNavResult<D, R>(callback = onResult)
+    })
+
 
     override fun onDispose() {
         screenModelScope.cancel()
@@ -321,26 +332,6 @@ abstract class CoreViewModel<S : ViewState, E : ViewEvent, SF : ViewSideEffect> 
     open val defaultErrorType: ErrorType = ErrorType.Popup
 
     open val defaultDispatcher: CoroutineContext = Dispatchers.IO
-}
-
-private fun extractErrorCodeAndMessage(jsonString: String): Pair<String, Int> {
-    if (jsonString.trim().isEmpty()) return "" to -1
-    try {
-        // Parse the JSON string safely
-        val jsonObject = JsonWithIgnoredUnknownKeys.parseToJsonElement(jsonString).let {
-            // Ensure the parsed element is a JsonObject
-            it as? JsonObject ?: return jsonString to -1
-        }
-
-        // Extract the message and code, with default values if not found or in the wrong format
-        val message = jsonObject["message"]?.jsonPrimitive?.content.orEmpty()
-        val code = jsonObject["code"]?.jsonPrimitive?.content?.toIntOrNull() ?: 0
-
-        return message to code
-    } catch (throwable: Throwable) {
-        // Handle parsing errors gracefully
-        return jsonString to -1
-    }
 }
 
 expect fun AppException.getHttpErrorCode(): Int?
