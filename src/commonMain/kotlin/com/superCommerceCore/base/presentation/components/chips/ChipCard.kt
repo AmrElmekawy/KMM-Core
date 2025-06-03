@@ -36,6 +36,7 @@ fun ChipCard(
     chipHeight: Dp = CoreTheme.spacings.chipsHeight,
     isLoading: Boolean = false,
     borderStroke: BorderStroke,
+    maxLines: Int = 10,
     shape: RoundedCornerShape = RoundedCornerShape(50.dp),
     backgroundColor: Color,
     startIconVectorRes: ImageResource? = null,
@@ -75,7 +76,8 @@ fun ChipCard(
             color = txtColor,
             textAlign = TextAlign.Center,
             style = txtStyle,
-            modifier = txtModifier
+            modifier = txtModifier,
+            maxLines = maxLines
         )
 
         // End icon
