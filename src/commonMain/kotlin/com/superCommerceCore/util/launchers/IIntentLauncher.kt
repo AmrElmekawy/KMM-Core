@@ -12,6 +12,8 @@ interface IIntentLauncher {
     fun launchPhone(phone: String)
 
     fun launchBrowser(url: String)
-    
+
     fun launchMaps(latitude: Double, longitude: Double)
+
+    fun killApp()
 }

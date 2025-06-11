@@ -5,7 +5,7 @@ import kotlin.reflect.KClass
 sealed class NavEffect {
     data class NavigateTo(
         val destination: NavDestination,
-        val behaviour: NavigateBehaviour
+        val behaviour: NavigateBehaviour,
     ) : NavEffect()
 
     data class ClearAndNavigateTo(val destination: NavDestination) : NavEffect()
@@ -21,4 +21,5 @@ sealed class NavEffect {
     data class NavigateToBottomSheet(val destination: NavDestination) : NavEffect()
 
     data object GoBack : NavEffect()
+
 }

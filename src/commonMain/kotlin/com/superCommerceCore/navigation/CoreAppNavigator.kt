@@ -24,7 +24,7 @@ import org.koin.compose.koinInject
 fun CoreAppNavigator(
     modifier: Modifier,
     navManager: NavManager = koinInject(),
-    startScreen: Screen
+    startScreen: Screen,
 ) {
     // Get local navigator
     var navigator: Navigator? = null
