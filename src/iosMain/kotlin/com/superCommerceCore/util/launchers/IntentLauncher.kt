@@ -3,6 +3,7 @@ package com.superCommerceCore.util.launchers
 import platform.Foundation.NSURL
 import platform.UIKit.UIActivityViewController
 import platform.UIKit.UIApplication
+import platform.posix.exit
 
 class IntentLauncher : IIntentLauncher {
     override fun launchEmail(email: String, subject: String?, body: String?) {
@@ -70,12 +71,20 @@ class IntentLauncher : IIntentLauncher {
         }
 
         // Then open it
-      UIApplication.sharedApplication.openURL(nsUrl, options = emptyMap<Any?, Any>(), completionHandler = null)
+        UIApplication.sharedApplication.openURL(
+            nsUrl,
+            options = emptyMap<Any?, Any>(),
+            completionHandler = null
+        )
         println("launchBrowser: URL opened")
     }
 
     override fun launchMaps(latitude: Double, longitude: Double) {
         val url = NSURL(string = "http://maps.apple.com/?daddr=$latitude,$longitude&dirflg=d")
         UIApplication.sharedApplication.openURL(url)
+    }
+
+    override fun killApp() {
+        exit(0)
     }
 }

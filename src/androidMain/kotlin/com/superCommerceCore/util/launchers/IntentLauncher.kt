@@ -9,7 +9,7 @@ class IntentLauncher(private val context: Context) : IIntentLauncher {
     override fun launchEmail(
         email: String,
         subject: String?,
-        body: String?
+        body: String?,
     ) = try {
         val intent = Intent(Intent.ACTION_SENDTO).apply {
             data = Uri.parse("mailto:")
@@ -97,5 +97,9 @@ class IntentLauncher(private val context: Context) : IIntentLauncher {
 //                Toast.LENGTH_LONG
 //            ).show()
         }
+    }
+
+    override fun killApp() {
+        Runtime.getRuntime().exit(0)
     }
 }

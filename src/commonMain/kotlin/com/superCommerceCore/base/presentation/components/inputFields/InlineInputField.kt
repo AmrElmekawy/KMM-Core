@@ -1,23 +1,18 @@
 package com.superCommerceCore.base.presentation.components.inputFields
 
-import androidx.compose.foundation.ScrollState
 import androidx.compose.foundation.background
-import androidx.compose.foundation.gestures.scrollBy
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.lazy.grid.LazyGridState
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.foundation.text.KeyboardActions
 import androidx.compose.foundation.text.KeyboardOptions
-import androidx.compose.foundation.verticalScroll
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
-import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -25,7 +20,6 @@ import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.text.AnnotatedString
-import androidx.compose.ui.text.TextLayoutResult
 import androidx.compose.ui.text.TextRange
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.font.FontWeight
@@ -39,7 +33,6 @@ import androidx.compose.ui.text.input.VisualTransformation
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.withStyle
 import com.superCommerceCore.base.presentation.theme.CoreTheme
-import kotlinx.coroutines.launch
 
 @Composable
 fun InlineInputField(
@@ -50,30 +43,20 @@ fun InlineInputField(
     verticalAlignment: Alignment.Vertical = Alignment.Top,
     fieldAlignment: Alignment = Alignment.Center,
     imeAction: ImeAction = ImeAction.Done,
-    scrollState: ScrollState? = null,
-    insideLazyColumn: Boolean = false,
-    lazyState: LazyGridState? = null,
-    columnThreshold: Int = 8,
     focused: Boolean = false,
     textColor: Color = CoreTheme.colors.inlineInputField.textColor,
     textStyle: TextStyle = CoreTheme.typography.inlineInputFieldTextStyle.copy(color = textColor),
     placeholderTextColor: Color = CoreTheme.colors.inlineInputField.placeholderColor,
     capitalization: KeyboardCapitalization = KeyboardCapitalization.Sentences,
     keyboardActions: KeyboardActions = KeyboardActions.Default,
-    visualTransformation: VisualTransformation = FontsTransformation(textStyle),
+    visualTransformation: VisualTransformation = VisualTransformation.None,
     readOnly: Boolean = false,
     enabled: Boolean = true,
-    maxLength: Int = Int.MAX_VALUE,
     maxLines: Int = Int.MAX_VALUE,
     onValueChange: (String) -> Unit,
 ) {
     val focusRequester = remember { FocusRequester() }
-    val coroutineScope = rememberCoroutineScope()
-    val defaultModifier =
-        (if (insideLazyColumn.not() && scrollState != null) Modifier.verticalScroll(scrollState) else Modifier)
-            .background(color = Color.Transparent)
-    var lineCount by remember { mutableStateOf(1) }
-    val lineHeight = textStyle.lineHeight.value * 4
+    val defaultModifier = if (focused) Modifier.focusRequester(focusRequester) else Modifier
 
     var textFieldValueState by remember {
         mutableStateOf(
@@ -90,33 +73,15 @@ fun InlineInputField(
 
     Box(modifier = modifier) {
         BasicTextField(
-            modifier = (if (focused) defaultModifier.focusRequester(focusRequester) else defaultModifier)
-                .align(fieldAlignment),
+            modifier = defaultModifier
+                .align(fieldAlignment)
+                .background(color = Color.Transparent),
             value = textFieldValueState,
             onValueChange = {
-                var inputText = it.text
-
-                // Handle length validation
-                if (inputText.length > maxLength) {
-                    inputText = inputText.take(maxLength)
-                }
-
-                onValueChange(inputText)
+                onValueChange(it.text)
                 textFieldValueState = it
             },
             enabled = enabled,
-            onTextLayout = { textLayoutResult: TextLayoutResult ->
-                val currentLinesCount = textLayoutResult.lineCount
-                if (currentLinesCount > columnThreshold) {
-                    if (lineCount < currentLinesCount) {
-                        lineCount = currentLinesCount
-                        coroutineScope.launch {
-                            if (insideLazyColumn.not()) scrollState?.scrollBy(lineHeight)
-                            else lazyState?.scrollBy(lineHeight)
-                        }
-                    }
-                }
-            },
             textStyle = textStyle,
             keyboardOptions = KeyboardOptions(
                 keyboardType = keyboardType, imeAction = imeAction, capitalization = capitalization
@@ -170,11 +135,11 @@ fun buildAnnotatedStringWithFonts(
     words.forEachIndexed { index, word ->
         builder.withStyle(
             style =
-            if (word.startsWith("@") || word.startsWith("#")) {
-                textStyle.copy(fontWeight = FontWeight.ExtraBold).toSpanStyle()
-            } else {
-                textStyle.toSpanStyle()
-            }
+                if (word.startsWith("@") || word.startsWith("#")) {
+                    textStyle.copy(fontWeight = FontWeight.ExtraBold).toSpanStyle()
+                } else {
+                    textStyle.toSpanStyle()
+                }
         ) {
             // append each word
             append(word)

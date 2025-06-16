@@ -22,7 +22,7 @@ class NavManager {
 
     fun navigate(
         destination: NavDestination,
-        behaviour: NavigateBehaviour = NavigateBehaviour.Normal
+        behaviour: NavigateBehaviour = NavigateBehaviour.Normal,
     ) {
         GlobalScope.launch {
             _effects.send(
@@ -92,7 +92,7 @@ class NavManager {
 
     fun collectNavEffects(
         coroutineScope: CoroutineScope,
-        callback: (NavEffect) -> Unit
+        callback: (NavEffect) -> Unit,
     ) {
         coroutineScope.launch {
             effects.onEach(callback).collect()
@@ -134,7 +134,7 @@ class NavManager {
     }
 
     suspend inline fun <reified S, reified R> onNavResult(
-        crossinline callback: (R) -> Unit
+        crossinline callback: (R) -> Unit,
     ) {
         collectNavResults {
             if (it?.source == S::class.simpleName && it?.result is R) {
