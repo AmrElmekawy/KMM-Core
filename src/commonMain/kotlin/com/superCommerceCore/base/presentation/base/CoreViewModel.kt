@@ -301,6 +301,17 @@ abstract class CoreViewModel<S : ViewState, E : ViewEvent, SF : ViewSideEffect> 
         traceError(error)
     }
 
+    protected fun showSuccess(
+        message: String,
+        successType: SnackBarType = SnackBarType.SUCCESS
+    ) {
+        // show the success message
+        SnackBarParams(
+            message = message,
+            type = successType,
+        )
+    }
+
     private fun traceError(error: String) {
         // log and trace the error
         if (coreEnvironment.buildType == BuildType.PROD) {
