@@ -4,8 +4,11 @@ import com.superCommerceCore.base.CoreEnvironment
 import com.superCommerceCore.base.domain.repos.RepositoriesFactory
 import com.superCommerceCore.base.errorhandling.SerializableNetworkError
 import com.superCommerceCore.navigation.NavManager
-import com.superCommerceCore.util.Logger
 import com.superCommerceCore.util.DateHelper
+import com.superCommerceCore.util.Logger
+import com.superCommerceCore.util.deepLink.DeepLinkManager
+import com.superCommerceCore.util.deepLink.DeepLinkParser
+import com.superCommerceCore.util.deepLink.IDeepLinkManager
 import org.koin.dsl.module
 import kotlin.reflect.KClass
 
@@ -13,7 +16,8 @@ fun <T : SerializableNetworkError> coreModule(
     environment: CoreEnvironment,
     appStorageName: String,
     shouldShowActualErrorMessages: Boolean,
-    errorClass: KClass<T>
+    errorClass: KClass<T>,
+    deepLinkParsers: Map<String, DeepLinkParser> = emptyMap(),
 ) = module {
 
     includes(
@@ -50,5 +54,12 @@ fun <T : SerializableNetworkError> coreModule(
 
     single {
         DateHelper
+    }
+
+    single<IDeepLinkManager> {
+        DeepLinkManager(
+            appLogger = get(),
+            parsers = deepLinkParsers
+        )
     }
 }
