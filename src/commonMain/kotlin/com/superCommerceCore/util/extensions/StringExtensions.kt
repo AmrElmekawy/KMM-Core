@@ -2,7 +2,10 @@ package com.superCommerceCore.util.extensions
 
 import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.buildAnnotatedString
+import androidx.compose.ui.text.intl.Locale
+import androidx.compose.ui.text.withStyle
 import com.superCommerceCore.base.constants.SharedConstants
+import com.superCommerceCore.base.domain.CoreConstants
 
 fun String.format(vararg args: Any): String {
     var formattedString = this
@@ -185,4 +188,37 @@ fun String.isValidCardNumber(): Boolean {
 fun String.isValidUrl(): Boolean {
     val pattern = "^(https?|ftp)://[a-zA-Z0-9\\-._~:/?#\\[\\]@!$&'()*+,;=%]+$"
     return Regex(pattern).matches(this)
+}
+
+fun String.toLocalizedNumber(): String {
+    // Converts digits in the string to Arabic if locale is Arabic
+    return if (Locale.current.language == CoreConstants.ARABIC) {
+        this.map {
+            when (it) {
+                in '0'..'9' -> '٠' + (it - '0')
+                '.' -> '٫'
+                else -> it // Leave other characters unchanged
+            }
+        }.joinToString("")
+    } else this // Return original string if locale is not Arabic
+}
+
+fun AnnotatedString.toLocalizedNumber(): AnnotatedString {
+    // Converts numbers in AnnotatedString to Arabic, keeping styles
+    return buildAnnotatedString {
+        // If there are span styles, convert only the styled ranges
+        this@toLocalizedNumber.spanStyles.forEach { range ->
+            val originalText = this@toLocalizedNumber.text.substring(range.start, range.end)
+            val localizedText = originalText.toLocalizedNumber()
+            withStyle(range.item) {
+                // Append localized text with original style
+                append(localizedText)
+            }
+        }
+
+        // If no styles are present, convert the entire text
+        if (spanStyles.isEmpty()) {
+            append(this@toLocalizedNumber.text.toLocalizedNumber())
+        }
+    }
 }
