@@ -200,7 +200,7 @@ fun String.toLocalizedNumber(): String {
                 else -> it // Leave other characters unchanged
             }
         }.joinToString("")
-    } else this // Return original string if locale is not Arabic
+    } else this /// Return original string if locale is not Arabic
 }
 
 fun AnnotatedString.toLocalizedNumber(): AnnotatedString {
