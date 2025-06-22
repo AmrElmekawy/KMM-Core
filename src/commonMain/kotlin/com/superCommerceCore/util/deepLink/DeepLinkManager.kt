@@ -22,13 +22,16 @@ internal class DeepLinkManager(
 
             // Extract path and parse the deep link
             val path = parsedUrl.encodedPath
-            val deepLinkParser = parsers[path] ?: return
+            val deepLinkParser = parsers[path] ?: parsers.values.first()
             val deepLink = deepLinkParser.parse(url)
 
             // Emit it if possible
             if (deepLink != null) {
                 deepLinksFlow.tryEmit(deepLink)
             }
+
+            // todo will need to handle path here and fetch the info
+
         } catch (e: Exception) {
             appLogger.log("Failed to parse deep link: $url - Error: ${e.message}")
         }
