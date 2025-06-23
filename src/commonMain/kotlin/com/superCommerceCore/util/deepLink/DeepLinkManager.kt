@@ -21,7 +21,7 @@ internal class DeepLinkManager(
             val parsedUrl = Url(url)
 
             // Extract path and parse the deep link
-            val path = parsedUrl.encodedPath
+            val path = parsedUrl.normalizePath()
             val deepLinkParser = parsers[path] ?: parsers.values.first()
             val deepLink = deepLinkParser.parse(url)
 
@@ -45,3 +45,5 @@ internal class DeepLinkManager(
         }
     }
 }
+
+fun Url.normalizePath() = encodedPath.substring(3)
