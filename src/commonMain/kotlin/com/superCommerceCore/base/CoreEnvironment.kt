@@ -11,7 +11,6 @@ open class CoreEnvironment(
     open val remoteNotificationIcon: CommonImageResource? = null,
     open val showRemoteNotifications: Boolean = false,
     open val askRemoteNotificationPermissionOnStart: Boolean = true,
-    open val versionName: String = "",
 )
 
 

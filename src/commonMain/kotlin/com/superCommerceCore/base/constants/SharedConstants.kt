@@ -6,6 +6,12 @@ object SharedConstants {
     const val AUTHORIZATION_HEADER = "Authorization"
     const val BEARER = "Bearer"
     const val API_KEY = "api-key"
+    const val LANG = "Lang"
+
+    //language
+    const val Arabic = "ar"
+    const val one = 1
+    const val two = 2
 
     // validation
     const val MIN_PASSWORD_LENGTH = 8
@@ -19,4 +25,5 @@ object SharedConstants {
     const val MEDICINA = "medicina"
     const val TARSHOUBY = "tarshouby"
     const val ALMUJTAMA = "almujtama"
+    const val SEIF = "SeifPharmacies"
 }
