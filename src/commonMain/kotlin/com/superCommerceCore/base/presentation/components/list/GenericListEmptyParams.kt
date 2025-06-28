@@ -8,8 +8,8 @@ import dev.icerock.moko.resources.StringResource
 
 data class GenericListEmptyParams(
     // TODO will need to add the missing resources
-    val icon: ImageResource = CoreMR.images.ic_error,
-    val title: StringResource = CoreMR.strings.something_went_wrong,
+    val icon: ImageResource = CoreMR.images.ic_empty_search_icon,
+    val title: StringResource = CoreMR.strings.no_results,
     val subTitle: StringResource? = null,
     val actionTitle: StringResource? = CoreMR.strings.try_again,
     val onActionClick: (() -> Unit)? = null,
