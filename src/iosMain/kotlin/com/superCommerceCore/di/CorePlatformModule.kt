@@ -6,6 +6,7 @@ import com.superCommerceCore.base.domain.repos.RepositoriesFactory
 import com.superCommerceCore.base.errorhandling.SerializableNetworkError
 import com.superCommerceCore.base.presentation.base.CommonViewModel
 import com.superCommerceCore.permissions.PermissionManager
+import com.superCommerceCore.util.ClipboardHelper
 import com.superCommerceCore.util.IResourceProvider
 import com.superCommerceCore.util.ResourceProvider
 import com.superCommerceCore.util.imagePreloader.IPreloader
@@ -61,6 +62,10 @@ actual fun <T : SerializableNetworkError> corePlatformModule(
 
     single<IIntentLauncher> {
         IntentLauncher()
+    }
+
+    single<ClipboardHelper> {
+        ClipboardHelper()
     }
 }
 
