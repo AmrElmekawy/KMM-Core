@@ -306,9 +306,11 @@ abstract class CoreViewModel<S : ViewState, E : ViewEvent, SF : ViewSideEffect> 
         successType: SnackBarType = SnackBarType.SUCCESS
     ) {
         // show the success message
-        SnackBarParams(
-            message = message,
-            type = successType,
+        coreGlobalState.snackBar(
+            SnackBarParams(
+                message = message,
+                type = successType,
+            )
         )
     }
 
