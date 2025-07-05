@@ -2,7 +2,7 @@ package com.superCommerceCore.sharedresources.flavors.medicina
 
 val light_primary = (0xFF622464)
 val light_onPrimary = (0xFFFFFFFF)
-val light_primaryContainer = 0xFF8D3C90.toInt()
+val light_primaryContainer = 0xFFE8E9F0
 val light_onPrimaryContainer = (0xFF622464)
 
 val light_secondary = (0xFF622464)

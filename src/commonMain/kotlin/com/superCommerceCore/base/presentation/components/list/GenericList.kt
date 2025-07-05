@@ -184,7 +184,6 @@ fun <T> GenericList(
                 title = emptyParams.title,
                 icon = emptyParams.icon,
                 subTitle = emptyParams.subTitle,
-                actionTitle = emptyParams.actionTitle,
                 onActionClick = emptyParams.onActionClick,
                 isActionBtnFullWidth = emptyParams.isActionBtnFullWidth,
                 actionBtnWidth = emptyParams.actionBtnWidth,
