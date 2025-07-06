@@ -79,6 +79,8 @@ fun SafeInsetsBox(
 
         Box(
             modifier = Modifier.align(Alignment.BottomCenter)
+                .then(safeDrawingModifier)
+                .windowInsetsPadding(WindowInsets.ime)
                 .padding(
                     top = topPaddingBottomContent,
                     bottom = bottomPaddingBottomContent,
