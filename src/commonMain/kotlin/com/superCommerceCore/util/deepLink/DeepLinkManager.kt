@@ -47,7 +47,7 @@ internal class DeepLinkManager(
 }
 
 fun Url.normalizePath(): String {
-    val path = encodedPathAndQuery.substring(3)
-    val lastCharIndex = path.lastIndexOf("=")
-    return path.substring(0, if (lastCharIndex != -1) lastCharIndex else path.length)
+    val path = encodedPathAndQuery.substring(3) // Remove leading slash
+    val normalizedPath = path.substringBefore("?") + if (path.contains("?")) "?" else ""
+    return normalizedPath
 }
