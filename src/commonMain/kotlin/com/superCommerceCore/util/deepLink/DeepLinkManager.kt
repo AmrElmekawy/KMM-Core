@@ -1,5 +1,6 @@
 package com.superCommerceCore.util.deepLink
 
+import com.superCommerceCore.base.domain.CoreConstants
 import com.superCommerceCore.util.Logger
 import io.ktor.http.Url
 import kotlinx.coroutines.ExperimentalCoroutinesApi
@@ -30,8 +31,6 @@ internal class DeepLinkManager(
                 deepLinksFlow.tryEmit(deepLink)
             }
 
-            // todo will need to handle path here and fetch the info
-
         } catch (e: Exception) {
             appLogger.log("Failed to parse deep link: $url - Error: ${e.message}")
         }
@@ -47,7 +46,9 @@ internal class DeepLinkManager(
 }
 
 fun Url.normalizePath(): String {
-    val path = encodedPathAndQuery.substring(3) // Remove leading slash
-    val normalizedPath = path.substringBefore("?") + if (path.contains("?")) "?" else ""
-    return normalizedPath
+    return getFilteredSegments().first()
+}
+
+fun Url.getFilteredSegments(): List<String> {
+    return pathSegments.filterNot { it.isEmpty() || it == CoreConstants.ARABIC || it == CoreConstants.ENGLISH }
 }
