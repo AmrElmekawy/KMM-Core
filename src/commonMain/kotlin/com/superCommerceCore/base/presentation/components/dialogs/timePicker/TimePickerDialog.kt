@@ -5,6 +5,7 @@ import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableStateOf
@@ -153,6 +154,7 @@ internal fun TimePickerDialog(
 
             // Ok button
             PrimaryFilledButton(
+                backgroundColor = MaterialTheme.colorScheme.primary,
                 text = stringResource(CoreMR.strings.ok),
                 onClick = ::handleOkClick,
                 modifier = Modifier
