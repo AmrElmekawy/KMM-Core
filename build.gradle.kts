@@ -87,8 +87,8 @@ kotlin {
                 implementation(KmmDependencies.Util.UUID)
 
                 // camera bekabo
-                implementation(KmmDependencies.Peekaboo.PEEKABOO_UI)
-                implementation(KmmDependencies.Peekaboo.PEEKABOO_IMAGE_PICKER)
+//                implementation(KmmDependencies.Peekaboo.PEEKABOO_UI)
+//                implementation(KmmDependencies.Peekaboo.PEEKABOO_IMAGE_PICKER)
 
                 // git live analytics
                 api(KmmDependencies.GitLive.ANALYTICS)
