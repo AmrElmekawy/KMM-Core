@@ -20,9 +20,9 @@ import androidx.compose.ui.draw.clip
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
-//import com.preat.peekaboo.ui.camera.CameraMode
-//import com.preat.peekaboo.ui.camera.PeekabooCamera
-//import com.preat.peekaboo.ui.camera.rememberPeekabooCameraState
+import com.preat.peekaboo.ui.camera.CameraMode
+import com.preat.peekaboo.ui.camera.PeekabooCamera
+import com.preat.peekaboo.ui.camera.rememberPeekabooCameraState
 import com.superCommerceApp.app.CoreMR
 import com.superCommerceCore.base.presentation.imagePicker.cameraScreen.CameraScreenContract.Event
 import com.superCommerceCore.base.presentation.imagePicker.cameraScreen.CameraScreenContract.State
@@ -35,11 +35,11 @@ internal fun CameraScreenContent(
     state: State,
     onEvent: (Event) -> Unit,
 ) {
-//
-//    val cameraState = rememberPeekabooCameraState(
-//        initialCameraMode = CameraMode.Back,
-//        onCapture = { onEvent(Event.CaptureImageResult(it)) },
-//    )
+
+    val cameraState = rememberPeekabooCameraState(
+        initialCameraMode = CameraMode.Back,
+        onCapture = { onEvent(Event.CaptureImageResult(it)) },
+    )
 
     // init shape
     val shape = CoreTheme.shapes.circle
@@ -47,14 +47,14 @@ internal fun CameraScreenContent(
     // Container column
     Box(modifier = Modifier.fillMaxSize()) {
 
-        // show the camera view
-//        PeekabooCamera(
-//            modifier = Modifier.fillMaxSize(),
-//            state = cameraState,
-//            permissionDeniedContent = {
-//                PermissionDenied(modifier = Modifier.fillMaxSize())
-//            }
-//        )
+//         show the camera view
+        PeekabooCamera(
+            modifier = Modifier.fillMaxSize(),
+            state = cameraState,
+            permissionDeniedContent = {
+                PermissionDenied(modifier = Modifier.fillMaxSize())
+            }
+        )
 
         // show the actions
         Box(
@@ -70,7 +70,7 @@ internal fun CameraScreenContent(
                     .size(52.dp)
                     .align(Alignment.BottomCenter)
                     .noRippleClickable {
-//                        cameraState.capture()
+                        cameraState.capture()
                     }
             )
 
