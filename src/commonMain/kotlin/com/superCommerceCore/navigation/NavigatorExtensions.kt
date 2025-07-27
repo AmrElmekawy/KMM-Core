@@ -56,3 +56,28 @@ fun Navigator.navigateAndPopCurrent(screen: NavDestination) {
 fun Navigator.goBack() {
     pop()
 }
+
+/**
+ * Get the current screen from the navigator
+ * @return The current NavDestination or null if no screen is available
+ */
+fun Navigator.getCurrentScreen(): NavDestination? {
+    return lastItemOrNull as? NavDestination
+}
+
+/**
+ * Get the current screen's class name
+ * @return The current screen's class name or null if no screen is available
+ */
+fun Navigator.getCurrentScreenName(): String? {
+    return getCurrentScreen()?.javaClass?.simpleName
+}
+
+/**
+ * Check if the current screen is of a specific type
+ * @param screenClass The class to check against
+ * @return true if the current screen is of the specified type, false otherwise
+ */
+fun <T : NavDestination> Navigator.isCurrentScreen(screenClass: KClass<T>): Boolean {
+    return getCurrentScreen()?.javaClass == screenClass
+}

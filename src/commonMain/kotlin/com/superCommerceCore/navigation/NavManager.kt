@@ -6,6 +6,7 @@ import kotlinx.coroutines.GlobalScope
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.collect
 import kotlinx.coroutines.flow.onEach
 import kotlinx.coroutines.flow.receiveAsFlow
@@ -20,6 +21,9 @@ class NavManager {
     private val effects = _effects.receiveAsFlow()
     private val _results = MutableStateFlow<NavResult<*>?>(null)
 
+    // Track current screen
+    private val _currentScreen = MutableStateFlow<NavDestination?>(null)
+
     fun navigate(
         destination: NavDestination,
         behaviour: NavigateBehaviour = NavigateBehaviour.Normal,
@@ -31,6 +35,8 @@ class NavManager {
                     behaviour = behaviour
                 )
             )
+            // Update current screen
+            _currentScreen.value = destination
         }
     }
 
@@ -39,6 +45,8 @@ class NavManager {
             _effects.send(
                 NavEffect.ClearAndNavigateTo(destination)
             )
+            // Update current screen
+            _currentScreen.value = destination
         }
     }
 
@@ -71,6 +79,8 @@ class NavManager {
             _effects.send(
                 NavEffect.NavigateAndPopCurrent(destination)
             )
+            // Update current screen
+            _currentScreen.value = destination
         }
     }
 
@@ -88,6 +98,43 @@ class NavManager {
                 NavEffect.GoBack
             )
         }
+    }
+
+    /**
+     * Get the current screen that is currently displayed
+     * @return The current NavDestination or null if no screen is set
+     */
+    fun getCurrentScreen(): NavDestination? {
+        return _currentScreen.value
+    }
+
+    /**
+     * Get the current screen's class name
+     * @return The current screen's class name or null if no screen is set
+     */
+    fun getCurrentScreenName(): String? {
+        return if (_currentScreen.value != null) {
+            _currentScreen.value!!::class.simpleName
+        } else {
+            null
+        }
+    }
+
+    /**
+     * Check if the current screen is of a specific type
+     * @param screenClass The class to check against
+     * @return true if the current screen is of the specified type, false otherwise
+     */
+    fun <T : NavDestination> isCurrentScreen(screenClass: KClass<T>): Boolean {
+        return _currentScreen.value?.screenTag == screenClass.simpleName
+    }
+
+    /**
+     * Set the current screen (used internally by the navigator)
+     * @param screen The screen to set as current
+     */
+    fun setCurrentScreen(screen: NavDestination?) {
+        _currentScreen.value = screen
     }
 
     fun collectNavEffects(
