@@ -2,8 +2,6 @@ package com.superCommerceCore.base.presentation.components.wheelPicker.datetime
 
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.shape.RoundedCornerShape
-import androidx.compose.material3.LocalContentColor
-import androidx.compose.material3.MaterialTheme
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -12,13 +10,13 @@ import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.DpSize
 import com.superCommerceCore.base.presentation.components.wheelPicker.DefaultSelectorProperties
 import com.superCommerceCore.base.presentation.components.wheelPicker.SelectorProperties
-import com.superCommerceCore.base.presentation.components.wheelPicker.WheelPickerDefaults
 import com.superCommerceCore.base.presentation.theme.CoreTheme
 import kotlinx.datetime.LocalDate
 
 @Composable
 fun WheelDatePicker(
     modifier: Modifier = Modifier,
+    locale: String,
     startDate: LocalDate = LocalDate.now(),
     minDate: LocalDate = LocalDate.EPOCH,
     maxDate: LocalDate = LocalDate.CYBER_ERA,
@@ -47,6 +45,7 @@ fun WheelDatePicker(
 ) {
     DefaultWheelDatePicker(
         modifier = modifier,
+        locale = locale,
         startDate = startDate,
         minDate = minDate,
         maxDate = maxDate,
