@@ -30,8 +30,8 @@ import kotlin.coroutines.suspendCoroutine
 
 @Suppress("TooManyFunctions")
 class PermissionManager(
-    private val applicationContext: Context
-) : com.superCommerceCore.permissions.IPermissionManager {
+    private val applicationContext: Context,
+) : IPermissionManager {
 
     private val fragmentManagerHolder = MutableStateFlow<FragmentManager?>(null)
     private val mutex = Mutex()

@@ -8,7 +8,7 @@ import androidx.fragment.app.FragmentActivity
 
 @Suppress("FunctionNaming")
 @Composable
-actual fun BindEffect(permissionManager: com.superCommerceCore.permissions.IPermissionManager) {
+actual fun BindEffect(permissionManager: IPermissionManager) {
     val lifecycleOwner = LocalLifecycleOwner.current
     val context = LocalContext.current
 
