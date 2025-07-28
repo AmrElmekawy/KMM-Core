@@ -45,10 +45,7 @@ private fun allStoragePermissions(): List<String> {
 
 private fun galleryCompat(): List<String> {
     return if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.TIRAMISU) {
-        listOf(
-            Manifest.permission.READ_MEDIA_IMAGES,
-            Manifest.permission.READ_MEDIA_VIDEO
-        )
+        listOf()
     } else {
         listOf(Manifest.permission.READ_EXTERNAL_STORAGE)
     }

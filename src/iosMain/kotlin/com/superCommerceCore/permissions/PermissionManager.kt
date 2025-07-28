@@ -3,8 +3,8 @@ package com.superCommerceCore.permissions
 import com.superCommerceCore.permissions.enums.Permission
 import com.superCommerceCore.permissions.enums.PermissionState
 import com.superCommerceCore.permissions.exceptions.DeniedAlwaysException
-import com.superCommerceCore.permissions.helpers.PermissionDelegate
 import com.superCommerceCore.permissions.helpers.IPermissionDelegateFactory
+import com.superCommerceCore.permissions.helpers.PermissionDelegate
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import platform.Foundation.NSURL
@@ -12,8 +12,8 @@ import platform.UIKit.UIApplication
 import platform.UIKit.UIApplicationOpenSettingsURLString
 
 class PermissionManager(
-    private val delegateFactory: com.superCommerceCore.permissions.helpers.IPermissionDelegateFactory
-) : com.superCommerceCore.permissions.IPermissionManager {
+    private val delegateFactory: IPermissionDelegateFactory,
+) : IPermissionManager {
 
     override suspend fun requestPermission(permission: Permission) {
         return getDelegate(permission).providePermission()

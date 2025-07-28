@@ -8,6 +8,7 @@ import androidx.compose.ui.text.TextLayoutResult
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.text.withStyle
+import com.superCommerceCore.util.extensions.toLocalizedNumber
 
 @Composable
 fun StyledText(
@@ -23,7 +24,7 @@ fun StyledText(
             styledTextList.forEach { item ->
                 withStyle(style = item.first) { append(item.second) }
             }
-        },
+        }.toLocalizedNumber(),
         textAlign = textAlign,
         maxLines = maxLines,
         onTextLayout = onTextLayout

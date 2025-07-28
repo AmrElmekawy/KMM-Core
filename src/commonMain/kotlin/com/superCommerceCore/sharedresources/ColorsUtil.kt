@@ -4,12 +4,15 @@ import androidx.compose.material3.ColorScheme
 import androidx.compose.ui.graphics.Color
 import com.superCommerceCore.base.constants.SharedConstants.ALMUJTAMA
 import com.superCommerceCore.base.constants.SharedConstants.MEDICINA
+import com.superCommerceCore.base.constants.SharedConstants.MPC
 import com.superCommerceCore.base.constants.SharedConstants.SEIF
 import com.superCommerceCore.base.constants.SharedConstants.TARSHOUBY
 import com.superCommerceCore.sharedresources.flavors.almujtama.AlmujtamaDarkColorPalette
 import com.superCommerceCore.sharedresources.flavors.almujtama.AlmujtamaLightColorPalette
 import com.superCommerceCore.sharedresources.flavors.medicina.MedicinaDarkColorPalette
 import com.superCommerceCore.sharedresources.flavors.medicina.MedicinaLightColorPalette
+import com.superCommerceCore.sharedresources.flavors.mpc.MpcDarkColorPalette
+import com.superCommerceCore.sharedresources.flavors.mpc.MpcLightColorPalette
 import com.superCommerceCore.sharedresources.flavors.seif.SeifDarkColorPalette
 import com.superCommerceCore.sharedresources.flavors.seif.SeifLightColorPalette
 
@@ -30,6 +33,12 @@ data object ColorsUtil {
                 SeifDarkColorPalette
             } else {
                 SeifLightColorPalette
+            }
+
+            flavor.contains(MPC) -> if (darkTheme) {
+                MpcDarkColorPalette
+            } else {
+                MpcLightColorPalette
             }
 
             flavor.contains(MEDICINA) -> if (darkTheme) {

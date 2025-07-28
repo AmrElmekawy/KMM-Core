@@ -47,7 +47,7 @@ internal fun CameraScreenContent(
     // Container column
     Box(modifier = Modifier.fillMaxSize()) {
 
-        // show the camera view
+//         show the camera view
         PeekabooCamera(
             modifier = Modifier.fillMaxSize(),
             state = cameraState,

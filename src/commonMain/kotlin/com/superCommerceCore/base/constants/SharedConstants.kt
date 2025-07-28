@@ -26,4 +26,5 @@ object SharedConstants {
     const val TARSHOUBY = "tarshouby"
     const val ALMUJTAMA = "almujtama"
     const val SEIF = "SeifPharmacies"
+    const val MPC = "MpcHealthcare"
 }

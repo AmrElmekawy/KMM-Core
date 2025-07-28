@@ -34,14 +34,22 @@ fun CoreAppNavigator(
     LaunchedEffect(SIDE_EFFECTS_KEY) {
         navManager.collectNavEffects(this) { effect ->
             when (effect) {
-                is NavEffect.NavigateTo -> navigator?.navigateTo(
-                    screen = effect.destination,
-                    behaviour = effect.behaviour
-                )
+                is NavEffect.NavigateTo -> {
+                    navigator?.navigateTo(
+                        screen = effect.destination,
+                        behaviour = effect.behaviour
+                    )
+                    // Update current screen in NavManager
+                    navManager.setCurrentScreen(effect.destination)
+                }
 
-                is NavEffect.ClearAndNavigateTo -> navigator?.clearAndNavigateTo(
-                    screen = effect.destination
-                )
+                is NavEffect.ClearAndNavigateTo -> {
+                    navigator?.clearAndNavigateTo(
+                        screen = effect.destination
+                    )
+                    // Update current screen in NavManager
+                    navManager.setCurrentScreen(effect.destination)
+                }
 
                 is NavEffect.PopToExclusive<*> -> navigator?.popToExclusive(
                     screenClass = effect.destClass
@@ -55,9 +63,13 @@ fun CoreAppNavigator(
                     popCount = effect.popCount
                 )
 
-                is NavEffect.NavigateAndPopCurrent -> navigator?.navigateAndPopCurrent(
-                    screen = effect.destination
-                )
+                is NavEffect.NavigateAndPopCurrent -> {
+                    navigator?.navigateAndPopCurrent(
+                        screen = effect.destination
+                    )
+                    // Update current screen in NavManager
+                    navManager.setCurrentScreen(effect.destination)
+                }
 
                 is NavEffect.NavigateToBottomSheet -> sheetNavigator?.show(
                     effect.destination
@@ -69,6 +81,8 @@ fun CoreAppNavigator(
                         sheetNavigator?.hide()
                     } else {
                         navigator?.pop()
+                        // Note: For pop operations, we can't easily determine the new current screen
+                        // The navigator will handle this internally
                     }
                 }
             }
@@ -105,6 +119,13 @@ fun CoreAppNavigator(
                 content = { createdNavigator ->
                     // Update current navigator to the created one
                     navigator = createdNavigator
+
+                    // Set initial screen
+                    LaunchedEffect(Unit) {
+                        if (startScreen is NavDestination) {
+                            navManager.setCurrentScreen(startScreen)
+                        }
+                    }
 
                     // Render current screen
                     Box(
