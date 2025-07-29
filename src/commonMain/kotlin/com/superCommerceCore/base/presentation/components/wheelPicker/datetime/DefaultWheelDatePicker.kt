@@ -21,6 +21,7 @@ import com.superCommerceCore.base.presentation.components.wheelPicker.SelectorPr
 import com.superCommerceCore.base.presentation.components.wheelPicker.WheelPickerDefaults
 import com.superCommerceCore.base.presentation.components.wheelPicker.WheelTextPicker
 import com.superCommerceCore.base.presentation.theme.CoreTheme
+import com.superCommerceCore.util.extensions.toLocalizedNumber
 import kotlinx.datetime.LocalDate
 import kotlinx.datetime.Month
 import kotlinx.datetime.number
@@ -28,6 +29,7 @@ import kotlinx.datetime.number
 @Composable
 internal fun DefaultWheelDatePicker(
     modifier: Modifier = Modifier,
+    locale: String,
     startDate: LocalDate = LocalDate.now(),
     minDate: LocalDate = LocalDate.EPOCH,
     maxDate: LocalDate = LocalDate.CYBER_ERA,
@@ -45,22 +47,24 @@ internal fun DefaultWheelDatePicker(
     var snappedDate by remember { mutableStateOf(startDate) }
     var dayOfMonths = calculateDayOfMonths(snappedDate.month.number, snappedDate.year)
 
-    val months = (1..12).map {
-        val monthName = Month(it).name.lowercase().replaceFirstChar { char -> char.titlecase() }
+    val months = (1..12).map { monthIndex ->
+        val monthName =
+            monthNames[locale]?.get(monthIndex - 1) ?: Month(monthIndex).name.lowercase()
+                .replaceFirstChar { char -> char.titlecase() }
 
         Month(
             // Shorten month name if it doesn't fit
             text = if (size.width / 3 < 55.dp) {
                 monthName.substring(0, 3)
             } else monthName,
-            value = it,
-            index = it - 1
+            value = monthIndex,
+            index = monthIndex - 1
         )
     }
 
     val years = yearsRange?.map {
         Year(
-            text = it.toString(),
+            text = it.toString().toLocalizedNumber(),
             value = it,
             index = yearsRange.indexOf(it)
         )
@@ -134,7 +138,7 @@ internal fun DefaultWheelDatePicker(
                     width = if (yearsRange == null) size.width / 2 else size.width / 3,
                     height = size.height
                 ),
-                texts = dayOfMonths.map { it.text },
+                texts = dayOfMonths.map { it.text.toLocalizedNumber() },
                 rowCount = rowCount,
                 style = textStyle,
                 color = textColor,
@@ -325,3 +329,14 @@ internal fun calculateDayOfMonths(month: Int, year: Int): List<DayOfMonth> {
         }
     }
 }
+
+val monthNames = mapOf(
+    "en" to listOf(
+        "January", "February", "March", "April", "May", "June",
+        "July", "August", "September", "October", "November", "December"
+    ),
+    "ar" to listOf(
+        "يناير", "فبراير", "مارس", "أبريل", "مايو", "يونيو",
+        "يوليو", "أغسطس", "سبتمبر", "أكتوبر", "نوفمبر", "ديسمبر"
+    )
+)

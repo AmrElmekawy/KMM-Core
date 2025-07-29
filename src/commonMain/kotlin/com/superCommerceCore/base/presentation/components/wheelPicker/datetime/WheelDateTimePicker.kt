@@ -18,6 +18,7 @@ import kotlinx.datetime.toLocalDateTime
 @Composable
 fun WheelDateTimePicker(
   modifier: Modifier = Modifier,
+  locale: String,
   startDateTime: LocalDateTime = Clock.System.now().toLocalDateTime(TimeZone.currentSystemDefault()),
   minDateTime: LocalDateTime = LocalDateTime.EPOCH,
   maxDateTime: LocalDateTime = LocalDateTime.CYBER_ERA,
@@ -32,6 +33,7 @@ fun WheelDateTimePicker(
 ) {
   DefaultWheelDateTimePicker(
     modifier,
+    locale = locale,
     startDateTime,
     minDateTime,
     maxDateTime,

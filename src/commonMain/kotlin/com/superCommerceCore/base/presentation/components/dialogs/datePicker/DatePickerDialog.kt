@@ -32,6 +32,7 @@ import kotlinx.datetime.LocalDate
 @Composable
 fun DatePickerDialog(
     modifier: Modifier = Modifier,
+    locale: String,
     isCancellable: Boolean = true,
     selectedDate: LocalDate? = null,
     minDate: LocalDate? = null,
@@ -79,6 +80,7 @@ fun DatePickerDialog(
         ) {
             // Render date picker
             WheelDatePicker(
+                locale = locale,
                 rowCount = rowCount,
                 startDate = currentDate ?: LocalDate.now(),
                 minDate = minDate ?: LocalDate.EPOCH,

@@ -222,3 +222,16 @@ fun AnnotatedString.toLocalizedNumber(): AnnotatedString {
         }
     }
 }
+
+fun convertDigitsToEnglish(input: String): String {
+    return input.map { char ->
+        // Check if the character is an Arabic-Indic digit
+        if (char in '٠'..'٩') {
+            // Convert to English digit by calculating the offset
+            ('0' + (char - '٠'))
+        } else {
+            // Keep the original character if it's not a digit
+            char
+        }
+    }.joinToString("") // Join all characters into a single string
+}
