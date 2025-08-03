@@ -48,6 +48,11 @@ fun String.isValidEmail(): Boolean {
     return !isNullOrEmpty() && EMAIL_REGEX.matches(this.trim())
 }
 
+fun String.isValidName(): Boolean {
+    // Check if fields are valid
+    return isNotEmpty() && length > 1
+}
+
 inline fun String.remove(substring: String) = replace(substring, "")
 
 fun String?.nullIfEmpty() = if (isNullOrEmpty()) null else this
