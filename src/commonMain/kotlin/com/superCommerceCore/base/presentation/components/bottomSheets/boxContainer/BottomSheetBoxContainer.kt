@@ -8,6 +8,8 @@ import androidx.compose.foundation.layout.ColumnScope
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.wrapContentHeight
+import androidx.compose.foundation.rememberScrollState
+import androidx.compose.foundation.verticalScroll
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Close
 import androidx.compose.runtime.Composable
@@ -32,6 +34,7 @@ fun BottomSheetBoxContainer(
     endIcon: ImageVector? = null,
     endText: String? = null,
     showToolbarDivider: Boolean = true,
+    isScrollable: Boolean = false,
     //main content padding
     topPaddingMainContnet: Dp = CoreTheme.spacings.screenPadding,
     bottomPaddingMainContnet: Dp = CoreTheme.spacings.screenPadding,
@@ -47,6 +50,14 @@ fun BottomSheetBoxContainer(
     mainContent: @Composable ColumnScope.() -> Unit,
     bottomContent: @Composable () -> Unit = {},
 ) {
+
+    //check if scrollable
+    val scrollModifier = if (isScrollable) {
+        Modifier.verticalScroll(rememberScrollState())
+    } else {
+        Modifier
+    }
+
     // Container column
     Box(
         modifier = Modifier
@@ -98,7 +109,7 @@ fun BottomSheetBoxContainer(
                             CoreTheme.spacings.toolbarHeight +
                             topPaddingBottomContent +
                             bottomPaddingBottomContent
-                ),
+                ).then(scrollModifier),
             verticalArrangement = verticalArrangement,
             horizontalAlignment = horizontalAlignment
         ) {
