@@ -54,6 +54,7 @@ class ImagePickerViewModel : CoreViewModel<State, Event, Effect>() {
     }
 
     private fun handlePickImageResult(bytes: ByteArray) {
+        println("Image Picker View Model ===> ${currentState.fieldKey}")
         navManager.goBackWithResult(
             source = ImagePickerSheet::class.simpleName,
             result = mapOf(currentState.fieldKey to ImagePickerResult.ImagePicked(bytes))
