@@ -30,23 +30,28 @@ actual class ImagePicker(
     actual val aspectRatioX: Int?,
     actual val aspectRatioY: Int?,
 ) {
-    private val imagePickerController = UIImagePickerController()
     private var onImagePicked: (ByteArray) -> Unit = {}
+    private var currentPickerController: UIImagePickerController? = null
 
     private val delegate = object : NSObject(), UIImagePickerControllerDelegateProtocol,
         UINavigationControllerDelegateProtocol {
 
         override fun imagePickerController(
             picker: UIImagePickerController,
-            didFinishPickingImage: UIImage,
-            editingInfo: Map<Any?, *>?,
+            didFinishPickingMediaWithInfo: Map<Any?, *>,
         ) {
+            // Get the selected image from the info dictionary
+            val image = didFinishPickingMediaWithInfo["UIImagePickerControllerOriginalImage"] as? UIImage
+                ?: return
+            
             // Get picked image
-            val imageNsData =
-                UIImageJPEGRepresentation(didFinishPickingImage.normalizedImage(), 1.0)
-                    ?: return
+            val imageNsData = UIImageJPEGRepresentation(image.normalizedImage(), 1.0)
+                ?: return
             val bytes = ByteArray(imageNsData.length.toInt())
             memcpy(bytes.refTo(0), imageNsData.bytes, imageNsData.length)
+
+            // Clear the current picker controller reference
+            currentPickerController = null
 
             // Dismiss the picker controller
             picker.dismissViewControllerAnimated(true, null)
@@ -63,6 +68,8 @@ actual class ImagePicker(
         }
 
         override fun imagePickerControllerDidCancel(picker: UIImagePickerController) {
+            // Clear the current picker controller reference
+            currentPickerController = null
             picker.dismissViewControllerAnimated(true, null)
         }
     }
@@ -73,55 +80,34 @@ actual class ImagePicker(
     }
 
     actual fun pickFromGallery() {
+        // Don't create a new picker if one is already active
+        if (currentPickerController != null) return
+        
         pickImage(
             UIImagePickerControllerSourceType.UIImagePickerControllerSourceTypePhotoLibrary
         )
     }
 
     actual fun captureUsingCamera() {
+        // Don't create a new picker if one is already active
+        if (currentPickerController != null) return
+        
         pickImage(
             UIImagePickerControllerSourceType.UIImagePickerControllerSourceTypeCamera
         )
     }
 
     private fun pickImage(source: UIImagePickerControllerSourceType) {
-        val localDelegate = object : NSObject(), UIImagePickerControllerDelegateProtocol,
-            UINavigationControllerDelegateProtocol {
-
-            override fun imagePickerController(
-                picker: UIImagePickerController,
-                didFinishPickingImage: UIImage,
-                editingInfo: Map<Any?, *>?,
-            ) {
-                val imageNsData =
-                    UIImageJPEGRepresentation(didFinishPickingImage.normalizedImage(), 1.0)
-                        ?: return
-                val bytes = ByteArray(imageNsData.length.toInt())
-                memcpy(bytes.refTo(0), imageNsData.bytes, imageNsData.length)
-
-                picker.dismissViewControllerAnimated(true, null)
-
-                if (enableCropping) {
-                    val ratioX = aspectRatioX ?: 1
-                    val ratioY = aspectRatioY ?: 1
-                    // TODO: open cropper
-                    onImagePicked(bytes)
-                } else {
-                    onImagePicked(bytes)
-                }
-            }
-
-            override fun imagePickerControllerDidCancel(picker: UIImagePickerController) {
-                picker.dismissViewControllerAnimated(true, null)
-            }
-        }
-
-        val newImagePickerController = UIImagePickerController().apply {
+        val imagePickerController = UIImagePickerController().apply {
             sourceType = source
             setModalPresentationStyle(UIModalPresentationFullScreen)
-            delegate = localDelegate
+            delegate = this@ImagePicker.delegate
         }
-        rootController.presentViewController(newImagePickerController, true, null)
+        
+        // Store reference to prevent recreation
+        currentPickerController = imagePickerController
+        
+        rootController.presentViewController(imagePickerController, true, null)
     }
 }
 

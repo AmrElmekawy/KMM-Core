@@ -2,6 +2,9 @@ package com.superCommerceCore.base.presentation.imagePicker
 
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
+import androidx.compose.runtime.rememberCoroutineScope
+import com.preat.peekaboo.image.picker.SelectionMode
+import com.preat.peekaboo.image.picker.rememberImagePickerLauncher
 import com.superCommerceCore.base.presentation.base.BaseSheet
 import com.superCommerceCore.base.presentation.base.SIDE_EFFECTS_KEY
 import com.superCommerceCore.base.presentation.base.rememberViewModel
@@ -21,7 +24,18 @@ class ImagePickerSheet(
     override fun Content() {
         // Get main objects
         val viewModel = rememberViewModel<ImagePickerViewModel>()
+        val scope = rememberCoroutineScope()
 
+        val singleImagePicker = rememberImagePickerLauncher(
+            selectionMode = SelectionMode.Single,
+            scope = scope,
+            onResult = { byteArrays ->
+                byteArrays.firstOrNull()?.let {
+                    // Process the selected images' ByteArrays.
+                    viewModel.setEvent(Event.PickImageResult(it))
+                }
+            }
+        )
         val imagePicker = rememberImagePicker(
             enableCropping = false,
             aspectRatioX = null,
@@ -32,15 +46,15 @@ class ImagePickerSheet(
             viewModel.setEvent(Event.PickImageResult(bytes))
         }
 
+
         // Handle side effects
         viewModel.effect.consume { effect ->
             when (effect) {
                 Effect.PickImage -> {
-                    imagePicker.pickFromGallery()
+                    singleImagePicker.launch()
                 }
-                Effect.CaptureImage -> {
-                    imagePicker.captureUsingCamera()
-                }
+
+                Effect.CaptureImage -> imagePicker.captureUsingCamera()
             }
         }
 

@@ -90,6 +90,7 @@ kotlin {
                 api(KmmDependencies.GitLive.ANALYTICS)
                 api(KmmDependencies.GitLive.CRASHLYTICS)
                 api(KmmDependencies.GitLive.PERFORMANCE)
+                api(KmmDependencies.Peekaboo.PEEKABOO_IMAGE_PICKER)
             }
         }
 
