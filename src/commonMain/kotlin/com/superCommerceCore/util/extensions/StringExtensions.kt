@@ -6,6 +6,7 @@ import androidx.compose.ui.text.intl.Locale
 import androidx.compose.ui.text.withStyle
 import com.superCommerceCore.base.constants.SharedConstants
 import com.superCommerceCore.base.domain.CoreConstants
+import com.superCommerceCore.util.HtmlDecoder
 
 fun String.format(vararg args: Any): String {
     var formattedString = this
@@ -162,7 +163,7 @@ fun String?.containsAnyIgnoringCase(strings: List<String>): Boolean {
 
 private fun String?.containsAny(
     strings: List<String>,
-    ignoreCase: Boolean = false
+    ignoreCase: Boolean = false,
 ): Boolean {
     if (this == null) return false
 
@@ -239,4 +240,16 @@ fun convertDigitsToEnglish(input: String): String {
             char
         }
     }.joinToString("") // Join all characters into a single string
+}
+
+fun String.decodeHtml(): String {
+    return HtmlDecoder.decodeHtml(this)
+}
+
+fun String.decodeHtmlOr(fallback: String): String {
+    return try {
+        HtmlDecoder.decodeHtml(this)
+    } catch (e: Exception) {
+        fallback
+    }
 }

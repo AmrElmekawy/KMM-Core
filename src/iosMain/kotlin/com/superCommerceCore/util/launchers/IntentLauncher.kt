@@ -40,15 +40,45 @@ class IntentLauncher : IIntentLauncher {
     }
 
     override fun launchPhone(phone: String) {
-        // Create the url
-        val urlString = "tel://$phone"
-        val url = NSURL.URLWithString(urlString) ?: return
+        // Validate input phone number
+        if (phone.isBlank()) {
+            println("launchPhone: Phone number is blank")
+            return
+        }
 
-        // Validate can open url
-        if (UIApplication.sharedApplication.canOpenURL(url).not()) return
+        // Clean the phone number (remove spaces, dashes, etc.)
+        val cleanPhone = phone.replace(Regex("[^0-9+]"), "")
 
-        // Then open it
-        UIApplication.sharedApplication.openURL(url)
+        if (cleanPhone.isBlank()) {
+            println("launchPhone: No valid digits found in phone number: $phone")
+            return
+        }
+
+        println("launchPhone: Processing phone number = $cleanPhone")
+
+        // Create the URL
+        val urlString = "tel:$cleanPhone"
+        val url = NSURL.URLWithString(urlString)
+
+        if (url == null) {
+            println("launchPhone: Failed to create NSURL from string: $urlString")
+            return
+        }
+
+        println("launchPhone: Successfully created NSURL")
+
+        // Use the modern API with completion handler
+        UIApplication.sharedApplication.openURL(
+            url = url,
+            options = emptyMap<Any?, Any>(),
+            completionHandler = { success ->
+                if (success) {
+                    println("launchPhone: Successfully opened phone dialer for: $cleanPhone")
+                } else {
+                    println("launchPhone: Failed to open phone dialer for: $cleanPhone")
+                }
+            }
+        )
     }
 
     override fun launchBrowser(url: String) {
