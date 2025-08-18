@@ -31,7 +31,7 @@ fun BottomSheetBoxContainer(
     title: String? = null,
     titleStyle: TextStyle = CoreTheme.typography.sheetTitle,
     startIcon: ImageVector? = Icons.Default.Close,
-    endIcon: ImageVector? = null,
+    endIcon: ImageVector? = Icons.Default.Close,
     endText: String? = null,
     showToolbarDivider: Boolean = true,
     isScrollable: Boolean = false,
@@ -47,6 +47,7 @@ fun BottomSheetBoxContainer(
     endPaddingBottomContent: Dp = CoreTheme.spacings.noSpacing,
     onStartIconClick: (() -> Unit)? = null,
     onEndIconClick: (() -> Unit)? = null,
+    onEndTextClick: (() -> Unit)? = null,
     mainContent: @Composable ColumnScope.() -> Unit,
     bottomContent: @Composable () -> Unit = {},
 ) {
@@ -91,6 +92,7 @@ fun BottomSheetBoxContainer(
                 onStartIconClick = onStartIconClick,
                 endIcon = endIcon,
                 onEndIconClick = onEndIconClick,
+                onEndTextClick = onEndTextClick,
                 showDivider = showToolbarDivider
             )
         }
