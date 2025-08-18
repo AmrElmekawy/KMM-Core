@@ -32,6 +32,7 @@ fun BottomSheetContainer(
     endIcon: ImageVector? = null,
     endText: String? = null,
     onEndIconClick: (() -> Unit)? = null,
+    onEndTextClick: (() -> Unit)? = null,
     contentPadding: PaddingValues = PaddingValues(),
     showToolbarDivider: Boolean = true,
     content: @Composable ColumnScope.() -> Unit
@@ -69,6 +70,7 @@ fun BottomSheetContainer(
                 onStartIconClick = onStartIconClick,
                 endIcon = endIcon,
                 onEndIconClick = onEndIconClick,
+                onEndTextClick = onEndTextClick,
                 showDivider = showToolbarDivider
             )
         }
