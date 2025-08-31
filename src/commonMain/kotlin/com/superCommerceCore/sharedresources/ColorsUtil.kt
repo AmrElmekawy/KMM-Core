@@ -7,6 +7,7 @@ import com.superCommerceCore.base.constants.SharedConstants.ALNAHHAS
 import com.superCommerceCore.base.constants.SharedConstants.MEDICINA
 import com.superCommerceCore.base.constants.SharedConstants.MPC
 import com.superCommerceCore.base.constants.SharedConstants.SEIF
+import com.superCommerceCore.base.constants.SharedConstants.SHAMS
 import com.superCommerceCore.base.constants.SharedConstants.TARSHOUBY
 import com.superCommerceCore.sharedresources.flavors.almujtama.AlmujtamaDarkColorPalette
 import com.superCommerceCore.sharedresources.flavors.almujtama.AlmujtamaLightColorPalette
@@ -18,6 +19,8 @@ import com.superCommerceCore.sharedresources.flavors.mpc.MpcDarkColorPalette
 import com.superCommerceCore.sharedresources.flavors.mpc.MpcLightColorPalette
 import com.superCommerceCore.sharedresources.flavors.seif.SeifDarkColorPalette
 import com.superCommerceCore.sharedresources.flavors.seif.SeifLightColorPalette
+import com.superCommerceCore.sharedresources.flavors.shams.ShamsDarkColorPalette
+import com.superCommerceCore.sharedresources.flavors.shams.ShamsLightColorPalette
 
 data object ColorsUtil {
     fun getColor(flavor: String, darkTheme: Boolean): Any {
@@ -54,6 +57,12 @@ data object ColorsUtil {
                 AlNahhasDarkColorPalette
             } else {
                 AlnahhasLightColorPalette
+            }
+
+            flavor.contains(SHAMS) -> if (darkTheme) {
+                ShamsDarkColorPalette
+            } else {
+                ShamsLightColorPalette
             }
 
             flavor.contains(TARSHOUBY) -> if (darkTheme) {
