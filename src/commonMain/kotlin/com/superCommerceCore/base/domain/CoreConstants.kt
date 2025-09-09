@@ -27,6 +27,7 @@ object CoreConstants {
     const val MEDICINA_DEBUG_API_URL = "https://medicinatestapi.witheldokan.com/$BASE_API_PATH"
     const val ALMUJTAMA_API_URL = "https://almujtamaapi.$BASE_SUPPER_COMMERCE_URL"
     const val ALMUJTAMA_DEV_API_URL = "https://almujtamatestapi.$BASE_SUPPER_COMMERCE_URL"
+    const val NAHDETMISR_DEV_API_URL = "https://nahdetmisrtestapi.$BASE_SUPPER_COMMERCE_URL"
     const val TARSHOUBY_API_URL = "https://api.alabdellatif-tarshouby.com/$BASE_API_PATH"
     const val MASTER_API_URL = "https://masterapi.$BASE_SUPPER_COMMERCE_URL"
 }
