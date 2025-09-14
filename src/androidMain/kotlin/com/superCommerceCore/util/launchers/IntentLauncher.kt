@@ -85,11 +85,13 @@ class IntentLauncher(private val context: Context) : IIntentLauncher {
             val uri = Uri.parse("google.navigation:q=$latitude,$longitude")
             val intent = Intent(Intent.ACTION_VIEW, uri).apply {
                 setPackage("com.google.android.apps.maps")
+                addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
             }
             if (intent.resolveActivity(context.packageManager) != null) {
                 context.startActivity(intent)
             }
-        } catch (_: Throwable) {
+        } catch (t: Throwable) {
+            println("launchMaps: error ${t.message}")
             // TODO will handle this issue
 //            Toast.makeText(
 //                context,

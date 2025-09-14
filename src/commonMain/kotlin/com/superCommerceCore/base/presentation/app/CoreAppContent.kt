@@ -171,6 +171,7 @@ fun CoreAppContent(
                 // Handle date picker popup
                 datePickerParams?.let { params ->
                     DatePickerDialog(
+                        locale = appLocal,
                         selectedDate = params.selectedDate,
                         minDate = params.minDate,
                         maxDate = params.maxDate,

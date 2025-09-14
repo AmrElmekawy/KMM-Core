@@ -3,18 +3,27 @@ package com.superCommerceCore.sharedresources
 import androidx.compose.material3.ColorScheme
 import androidx.compose.ui.graphics.Color
 import com.superCommerceCore.base.constants.SharedConstants.ALMUJTAMA
+import com.superCommerceCore.base.constants.SharedConstants.ALNAHHAS
 import com.superCommerceCore.base.constants.SharedConstants.MEDICINA
 import com.superCommerceCore.base.constants.SharedConstants.MPC
+import com.superCommerceCore.base.constants.SharedConstants.NAHDETMISR
 import com.superCommerceCore.base.constants.SharedConstants.SEIF
+import com.superCommerceCore.base.constants.SharedConstants.SHAMS
 import com.superCommerceCore.base.constants.SharedConstants.TARSHOUBY
 import com.superCommerceCore.sharedresources.flavors.almujtama.AlmujtamaDarkColorPalette
 import com.superCommerceCore.sharedresources.flavors.almujtama.AlmujtamaLightColorPalette
+import com.superCommerceCore.sharedresources.flavors.alnahhas.AlNahhasDarkColorPalette
+import com.superCommerceCore.sharedresources.flavors.alnahhas.AlnahhasLightColorPalette
 import com.superCommerceCore.sharedresources.flavors.medicina.MedicinaDarkColorPalette
 import com.superCommerceCore.sharedresources.flavors.medicina.MedicinaLightColorPalette
 import com.superCommerceCore.sharedresources.flavors.mpc.MpcDarkColorPalette
 import com.superCommerceCore.sharedresources.flavors.mpc.MpcLightColorPalette
+import com.superCommerceCore.sharedresources.flavors.nahdetmisr.NahdetMisrDarkColorPalette
+import com.superCommerceCore.sharedresources.flavors.nahdetmisr.NahdetMisrLightColorPalette
 import com.superCommerceCore.sharedresources.flavors.seif.SeifDarkColorPalette
 import com.superCommerceCore.sharedresources.flavors.seif.SeifLightColorPalette
+import com.superCommerceCore.sharedresources.flavors.shams.ShamsDarkColorPalette
+import com.superCommerceCore.sharedresources.flavors.shams.ShamsLightColorPalette
 
 data object ColorsUtil {
     fun getColor(flavor: String, darkTheme: Boolean): Any {
@@ -45,6 +54,24 @@ data object ColorsUtil {
                 MedicinaDarkColorPalette
             } else {
                 MedicinaLightColorPalette
+            }
+
+            flavor.contains(ALNAHHAS) -> if (darkTheme) {
+                AlNahhasDarkColorPalette
+            } else {
+                AlnahhasLightColorPalette
+            }
+
+            flavor.contains(NAHDETMISR) -> if (darkTheme) {
+                NahdetMisrDarkColorPalette
+            } else {
+                NahdetMisrLightColorPalette
+            }
+
+            flavor.contains(SHAMS) -> if (darkTheme) {
+                ShamsDarkColorPalette
+            } else {
+                ShamsLightColorPalette
             }
 
             flavor.contains(TARSHOUBY) -> if (darkTheme) {

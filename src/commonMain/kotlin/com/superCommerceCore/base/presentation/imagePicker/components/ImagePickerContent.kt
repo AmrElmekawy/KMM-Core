@@ -16,7 +16,7 @@ import dev.icerock.moko.resources.compose.stringResource
 @Composable
 fun ImagePickerContent(
     state: State,
-    onEvent: (Event) -> Unit
+    onEvent: (Event) -> Unit,
 ) {
     // Bottom sheet container
     BottomSheetContainer(
@@ -47,20 +47,6 @@ fun ImagePickerContent(
                 ),
                 onClick = {
                     onEvent(Event.CaptureUsingCameraClicked)
-                }
-            )
-        }
-
-        // Render delete option if required
-        if (state.showDeleteAction) {
-            OptionItem(
-                option = OptionUIModel(
-                    title = stringResource(CoreMR.strings.remove_current_photo),
-                    icon = CoreMR.images.ic_delete.asCommon(),
-                    color = CoreTheme.colors.danger.value
-                ),
-                onClick = {
-                    onEvent(Event.DeleteCurrentPhotoClicked)
                 }
             )
         }

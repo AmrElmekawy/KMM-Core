@@ -76,6 +76,7 @@ data class CoreSpacings(
     val wheelPickerItemStroke: Dp = 1.dp,
     val itemPickerItemStroke: Dp = 0.dp,
 
+    val spacing2: Dp = 2.dp,
     val spacing16: Dp = 16.dp,
     val spacing50: Dp = 50.dp,
     val spacing350: Dp = 350.dp,

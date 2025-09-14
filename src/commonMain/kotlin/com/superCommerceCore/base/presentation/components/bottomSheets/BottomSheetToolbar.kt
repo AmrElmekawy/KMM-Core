@@ -1,9 +1,10 @@
 package com.superCommerceCore.base.presentation.components.bottomSheets
 
 import androidx.compose.foundation.Image
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
@@ -31,6 +32,7 @@ fun BottomSheetToolbar(
     endIcon: ImageVector? = null,
     endText: String? = null,
     onEndIconClick: (() -> Unit)? = null,
+    onEndTextClick: (() -> Unit)? = null,
     startIconColor: Color = CoreTheme.colors.bottomSheetToolbar.startIconColor,
     endIconColor: Color = CoreTheme.colors.bottomSheetToolbar.endIconColor,
     titleColor: Color = CoreTheme.colors.bottomSheetToolbar.titleColor,
@@ -87,31 +89,35 @@ fun BottomSheetToolbar(
                 )
             }
 
-            // Render end icon if required
-            if (endIcon != null) {
-                Image(
-                    imageVector = endIcon,
-                    contentDescription = null,
-                    colorFilter = ColorFilter.tint(endIconColor),
-                    modifier = Modifier
-                        .size(iconSize)
-                        .padding(endIconPadding)
-                        .align(Alignment.CenterEnd)
-                        .noRippleClickable(onClick = onEndIconClick)
-                )
-            }
+            Row(
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.spacedBy(CoreTheme.spacings.spacing2),
+                modifier = Modifier.align(Alignment.CenterEnd)
+            ) {
+                if (endText != null) {
+                    Text(
+                        text = endText,
+                        style = titleStyle,
+                        color = endIconColor,
+                        textAlign = TextAlign.Start,
+                        modifier = Modifier
+                            .padding(endIconPadding)
+                            .noRippleClickable(onClick = onEndTextClick)
+                    )
+                }
 
-            if (endText != null) {
-                Text(
-                    text = endText,
-                    style = titleStyle,
-                    color = endIconColor,
-                    textAlign = TextAlign.Start,
-                    modifier = Modifier
-                        .padding(endIconPadding)
-                        .align(Alignment.CenterEnd)
-                        .noRippleClickable(onClick = onEndIconClick)
-                )
+                // Render end icon if required
+                if (endIcon != null) {
+                    Image(
+                        imageVector = endIcon,
+                        contentDescription = null,
+                        colorFilter = ColorFilter.tint(endIconColor),
+                        modifier = Modifier
+                            .size(iconSize)
+                            .padding(endIconPadding)
+                            .noRippleClickable(onClick = onEndIconClick)
+                    )
+                }
             }
         }
 

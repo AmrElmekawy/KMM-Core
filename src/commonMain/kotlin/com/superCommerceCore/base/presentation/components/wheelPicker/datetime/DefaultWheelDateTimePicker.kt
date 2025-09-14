@@ -26,6 +26,7 @@ import kotlin.time.DurationUnit
 @Composable
 internal fun DefaultWheelDateTimePicker(
     modifier: Modifier = Modifier,
+    locale: String,
     startDateTime: LocalDateTime = LocalDateTime.now(),
     minDateTime: LocalDateTime = LocalDateTime.EPOCH,
     maxDateTime: LocalDateTime = LocalDateTime.CYBER_ERA,
@@ -59,6 +60,7 @@ internal fun DefaultWheelDateTimePicker(
         Row {
             //Date
             DefaultWheelDatePicker(
+                locale = locale,
                 startDate = startDateTime.date,
                 yearsRange = yearsRange,
                 size = DpSize(

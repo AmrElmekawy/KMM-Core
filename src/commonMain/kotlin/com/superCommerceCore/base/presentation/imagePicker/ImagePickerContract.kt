@@ -10,7 +10,6 @@ class ImagePickerContract {
         val isInitialized: Boolean = false,
         val allowGallery: Boolean = false,
         val allowCamera: Boolean = false,
-        val showDeleteAction: Boolean = false,
         val fieldKey: String = "",
     ) : ViewState
 
@@ -18,7 +17,6 @@ class ImagePickerContract {
         data class Init(
             val allowGallery: Boolean,
             val allowCamera: Boolean,
-            val showDeleteAction: Boolean,
             val fieldKey: String,
         ) : Event()
 
@@ -26,10 +24,10 @@ class ImagePickerContract {
         data object PickFromGalleryClicked : Event()
         data object CaptureUsingCameraClicked : Event()
         data class PickImageResult(val bytes: ByteArray) : Event()
-        data object DeleteCurrentPhotoClicked : Event()
     }
 
     sealed class Effect : ViewSideEffect {
         data object PickImage : Effect()
+        data object CaptureImage : Effect()
     }
 }

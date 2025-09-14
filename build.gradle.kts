@@ -86,14 +86,11 @@ kotlin {
                 // uuid for the notification
                 implementation(KmmDependencies.Util.UUID)
 
-                // camera bekabo
-                implementation(KmmDependencies.Peekaboo.PEEKABOO_UI)
-                implementation(KmmDependencies.Peekaboo.PEEKABOO_IMAGE_PICKER)
-
                 // git live analytics
                 api(KmmDependencies.GitLive.ANALYTICS)
                 api(KmmDependencies.GitLive.CRASHLYTICS)
                 api(KmmDependencies.GitLive.PERFORMANCE)
+                api(KmmDependencies.Peekaboo.PEEKABOO_IMAGE_PICKER)
             }
         }
 

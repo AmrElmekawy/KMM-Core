@@ -4,7 +4,6 @@ import com.superCommerceCore.base.presentation.base.CoreViewModel
 import com.superCommerceCore.base.presentation.imagePicker.ImagePickerContract.Effect
 import com.superCommerceCore.base.presentation.imagePicker.ImagePickerContract.Event
 import com.superCommerceCore.base.presentation.imagePicker.ImagePickerContract.State
-import com.superCommerceCore.base.presentation.imagePicker.cameraScreen.CameraScreenScreen
 import com.superCommerceCore.base.presentation.imagePicker.models.ImagePickerResult
 
 
@@ -16,7 +15,6 @@ class ImagePickerViewModel : CoreViewModel<State, Event, Effect>() {
         is Event.Init -> init(
             allowGallery = event.allowGallery,
             allowCamera = event.allowCamera,
-            showDeleteAction = event.showDeleteAction,
             fieldKey = event.fieldKey
         )
 
@@ -24,13 +22,11 @@ class ImagePickerViewModel : CoreViewModel<State, Event, Effect>() {
         Event.PickFromGalleryClicked -> handlePickFromGalleryClick()
         Event.CaptureUsingCameraClicked -> handleCaptureUsingCameraClick()
         is Event.PickImageResult -> handlePickImageResult(event.bytes)
-        Event.DeleteCurrentPhotoClicked -> handleDeleteCurrentPhotoClick()
     }
 
     private fun init(
         allowGallery: Boolean,
         allowCamera: Boolean,
-        showDeleteAction: Boolean,
         fieldKey: String,
     ) {
         // Validate if already initialized
@@ -41,7 +37,6 @@ class ImagePickerViewModel : CoreViewModel<State, Event, Effect>() {
             copy(
                 allowGallery = allowGallery,
                 allowCamera = allowCamera,
-                showDeleteAction = showDeleteAction,
                 fieldKey = fieldKey
             )
         }
@@ -55,21 +50,14 @@ class ImagePickerViewModel : CoreViewModel<State, Event, Effect>() {
     }
 
     private fun handleCaptureUsingCameraClick() {
-        navManager.goBack()
-        navManager.navigate(CameraScreenScreen(fieldKey = currentState.fieldKey))
+        setEffect { Effect.CaptureImage }
     }
 
     private fun handlePickImageResult(bytes: ByteArray) {
+        println("Image Picker View Model ===> ${currentState.fieldKey}")
         navManager.goBackWithResult(
             source = ImagePickerSheet::class.simpleName,
             result = mapOf(currentState.fieldKey to ImagePickerResult.ImagePicked(bytes))
-        )
-    }
-
-    private fun handleDeleteCurrentPhotoClick() {
-        navManager.goBackWithResult(
-            source = ImagePickerSheet::class.simpleName,
-            result = ImagePickerResult.ImageDeleted
         )
     }
 }
