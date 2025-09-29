@@ -1,9 +1,9 @@
 package com.superCommerceCore.sharedresources.flavors.alnahhas
 
-val light_primary = (0xFF9c27b0)
+val light_primary = (0xFF4a245f)
 val light_onPrimary = (0xFFFFFFFF)
 val light_primaryContainer = 0xFFE8E9F0
-val light_onPrimaryContainer = (0xFF9c27b0)
+val light_onPrimaryContainer = (0xFF4a245f)
 
 val light_secondary = (0xFF622464)
 val light_onSecondary = (0xFFFFFFFF)
