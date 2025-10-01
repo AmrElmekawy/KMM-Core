@@ -45,7 +45,7 @@ val light_successContainer = (0xFFEBF9EE)
 val light_onSuccess = (0xFFFFFFFF)
 val light_onSuccessContainer = (0xFF34C759)
 
-val light_outline = (0xFFBA1A1A)
+val light_outline = (0xFFAAAAAA)
 val light_outlineVariant = (0xFFC5C5C5)
 
 val light_background = (0xFFFFFFFF)
