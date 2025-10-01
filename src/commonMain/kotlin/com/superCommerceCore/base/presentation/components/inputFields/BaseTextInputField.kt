@@ -195,7 +195,7 @@ fun BaseTextInputField(
     } else null
 
     // Prepare value change handler
-    val valueChangeHandler: (TextFieldValue) -> Unit = remember {
+    val valueChangeHandler: (TextFieldValue) -> Unit = remember(maxLength, allowDigitsOnly, onValueChange) {
         {
             // Get input text
             var inputText = it.text
