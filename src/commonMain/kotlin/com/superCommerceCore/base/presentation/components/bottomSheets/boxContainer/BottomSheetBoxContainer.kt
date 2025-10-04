@@ -35,6 +35,7 @@ fun BottomSheetBoxContainer(
     endText: String? = null,
     showToolbarDivider: Boolean = true,
     isScrollable: Boolean = false,
+    loadingFailed: Boolean = false,
     //main content padding
     topPaddingMainContnet: Dp = CoreTheme.spacings.screenPadding,
     bottomPaddingMainContnet: Dp = CoreTheme.spacings.screenPadding,
@@ -48,8 +49,9 @@ fun BottomSheetBoxContainer(
     onStartIconClick: (() -> Unit)? = null,
     onEndIconClick: (() -> Unit)? = null,
     onEndTextClick: (() -> Unit)? = null,
-    mainContent: @Composable ColumnScope.() -> Unit,
+    onRetryClick: (() -> Unit)? = null,
     bottomContent: @Composable () -> Unit = {},
+    mainContent: @Composable ColumnScope.() -> Unit,
 ) {
 
     //check if scrollable
@@ -58,6 +60,26 @@ fun BottomSheetBoxContainer(
     } else {
         Modifier
     }
+
+    val mainModifier = Modifier
+        .fillMaxWidth()
+        .padding(
+            start = startPaddingMainContnet,
+            end = endPaddingMainContnet,
+            top = topPaddingMainContnet +
+                    CoreTheme.spacings.toolbarHeight,
+            bottom = bottomPaddingMainContnet +
+                    CoreTheme.spacings.toolbarHeight +
+                    topPaddingBottomContent +
+                    bottomPaddingBottomContent
+        ).then(scrollModifier)
+
+    val bottomModifier = Modifier.padding(
+        top = topPaddingBottomContent,
+        bottom = bottomPaddingBottomContent,
+        start = startPaddingBottomContent,
+        end = endPaddingBottomContent
+    )
 
     // Container column
     Box(
@@ -98,36 +120,28 @@ fun BottomSheetBoxContainer(
         }
 
         // Render content
-        Column(
-            modifier = Modifier
-                .fillMaxWidth()
-                .align(Alignment.Center)
-                .padding(
-                    start = startPaddingMainContnet,
-                    end = endPaddingMainContnet,
-                    top = topPaddingMainContnet +
-                            CoreTheme.spacings.toolbarHeight,
-                    bottom = bottomPaddingMainContnet +
-                            CoreTheme.spacings.toolbarHeight +
-                            topPaddingBottomContent +
-                            bottomPaddingBottomContent
-                ).then(scrollModifier),
-            verticalArrangement = verticalArrangement,
-            horizontalAlignment = horizontalAlignment
-        ) {
-            mainContent(this)
-        }
+        if (loadingFailed) {
+            SheetFailedView(
+                onClick = onRetryClick,
+                mainModifier = mainModifier.align(Alignment.Center),
+                bottomModifier = bottomModifier.align(Alignment.BottomCenter)
+            )
+        } else {
+            //main content
+            Column(
+                modifier = mainModifier.align(Alignment.Center),
+                verticalArrangement = verticalArrangement,
+                horizontalAlignment = horizontalAlignment
+            ) {
+                mainContent(this)
+            }
 
-        Box(
-            modifier = Modifier.align(Alignment.BottomCenter)
-                .padding(
-                    top = topPaddingBottomContent,
-                    bottom = bottomPaddingBottomContent,
-                    start = startPaddingBottomContent,
-                    end = endPaddingBottomContent
-                )
-        ) {
-            bottomContent()
+            //bottom content
+            Box(
+                modifier = bottomModifier.align(Alignment.BottomCenter)
+            ) {
+                bottomContent()
+            }
         }
     }
 }

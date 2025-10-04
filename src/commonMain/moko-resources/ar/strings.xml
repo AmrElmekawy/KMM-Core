@@ -32,4 +32,8 @@
     <!--Welcome toolbar-->
     <string name="hi_good_day">مرحبًا، يوم سعيد</string>
     <string name="toolbar_edit_icon">أيقونة تحرير شريط الأدوات</string>
+
+    //error view
+    <string name="oops">عذرًا!</string>
+    <string name="retry">إعادة المحاولة</string>
 </resources>
