@@ -113,3 +113,12 @@ fun Double.formatToMaxTwoDecimals(): String {
 }
 
 expect fun Double.format(decimalsCount: Int): String
+
+fun Double?.toFormattedString(): String {
+    val value = this.orZero()
+    return if (value % 1.0 == 0.0) {
+        value.toInt().toString()
+    } else {
+        value.toString()
+    }
+}
