@@ -80,6 +80,7 @@ data class CoreSpacings(
     val spacing16: Dp = 16.dp,
     val spacing50: Dp = 50.dp,
     val spacing350: Dp = 350.dp,
+    val spacing75: Dp = 75.dp,
 
     // PrimaryFilledButton
     val primaryFilledBtnPaddingHorizontal: Dp = btnPaddingHorizontal,
