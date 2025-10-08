@@ -2,7 +2,6 @@ package com.superCommerceCore.util.socialLogin
 
 import android.content.Context
 import android.os.Bundle
-import androidx.activity.ComponentActivity
 import com.facebook.AccessToken
 import com.facebook.CallbackManager
 import com.facebook.FacebookCallback
@@ -10,6 +9,7 @@ import com.facebook.FacebookException
 import com.facebook.GraphRequest
 import com.facebook.login.LoginManager
 import com.facebook.login.LoginResult
+import com.superCommerceCore.util.ActivityProvider
 import kotlin.coroutines.Continuation
 import kotlin.coroutines.resume
 import kotlin.coroutines.resumeWithException
@@ -20,9 +20,9 @@ actual class FacebookLoginService(private val context: Context) {
     private val callbackManager: CallbackManager = CallbackManager.Factory.create()
 
     actual suspend fun login(): FacebookLoginResult = suspendCoroutine { continuation ->
-        val activity = context as? ComponentActivity ?: run {
+        val activity = ActivityProvider.getActivity() ?: run {
             continuation.resumeWithException(
-                FacebookLoginException.Failed("Context must be an Activity for Facebook login")
+                FacebookLoginException.Failed("Activity not available. Please try again.")
             )
             return@suspendCoroutine
         }
@@ -50,11 +50,18 @@ actual class FacebookLoginService(private val context: Context) {
         })
 
         // Start login flow
-        loginManager.logInWithReadPermissions(
-            activity,
-            callbackManager,
-            listOf("email", "public_profile")
-        )
+        // activity must be ActivityResultRegistryOwner (ComponentActivity implements this)
+        if (activity is androidx.activity.result.ActivityResultRegistryOwner) {
+            loginManager.logInWithReadPermissions(
+                activity,
+                callbackManager,
+                listOf("email", "public_profile")
+            )
+        } else {
+            continuation.resumeWithException(
+                FacebookLoginException.Failed("Activity must be a ComponentActivity for Facebook login")
+            )
+        }
     }
 
     private fun fetchUserProfile(
