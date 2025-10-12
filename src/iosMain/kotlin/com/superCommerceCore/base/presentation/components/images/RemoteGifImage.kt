@@ -30,15 +30,8 @@ import com.superCommerceCore.util.extensions.borderIfNotNull
 import com.superCommerceCore.util.extensions.clipIfNotNull
 import com.superCommerceCore.util.extensions.shadowIfNotNull
 import kotlinx.cinterop.ExperimentalForeignApi
-import kotlinx.coroutines.Dispatchers
-import kotlinx.coroutines.IO
-import kotlinx.coroutines.withContext
-import platform.Foundation.NSData
-import platform.Foundation.NSURL
-import platform.Foundation.dataWithContentsOfURL
-import platform.UIKit.UIImage
-import platform.UIKit.UIImageView
-import platform.UIKit.UIViewContentMode
+import platform.UIKit.UIColor
+import platform.WebKit.WKWebView
 
 /**
  * iOS implementation of RemoteGifImage
@@ -67,29 +60,9 @@ actual fun RemoteGifImage(
     val placeholder = placeholderPainter ?: placeholderVector?.let { rememberVectorPainter(it) }
     val error = errorPainter ?: errorVector?.let { rememberVectorPainter(it) }
     
-    var gifImage by remember(url) { mutableStateOf<UIImage?>(null) }
-    var isLoading by remember(url) { mutableStateOf(true) }
+    // For GIFs, we'll use WKWebView directly without loading the image first
+    var isLoading by remember(url) { mutableStateOf(false) }
     var hasError by remember(url) { mutableStateOf(false) }
-    
-    // Load GIF asynchronously
-    LaunchedEffect(url) {
-        println("🎬 RemoteGifImage: Starting to load GIF from: $url")
-        isLoading = true
-        hasError = false
-        
-        try {
-            val image = withContext(Dispatchers.IO) {
-                loadGifFromUrl(url)
-            }
-            gifImage = image
-            isLoading = false
-            println("🎬 RemoteGifImage: GIF loaded successfully: ${image != null}")
-        } catch (e: Exception) {
-            println("❌ RemoteGifImage: Error loading GIF: ${e.message}")
-            hasError = true
-            isLoading = false
-        }
-    }
     
     Box(
         modifier = modifier
@@ -98,77 +71,53 @@ actual fun RemoteGifImage(
             .backgroundIfNotNull(bgColor)
             .borderIfNotNull(border, shape)
     ) {
-        when {
-            isLoading && placeholder != null -> {
-                // Show placeholder while loading
-                Image(
-                    painter = placeholder,
-                    contentDescription = contentDescription,
-                    contentScale = contentScale,
-                    alignment = alignment,
-                    alpha = alpha,
-                    colorFilter = colorFilter,
-                    modifier = Modifier.matchParentSize()
-                )
-            }
-            hasError && error != null -> {
-                // Show error image
-                Image(
-                    painter = error,
-                    contentDescription = contentDescription,
-                    contentScale = contentScale,
-                    alignment = alignment,
-                    alpha = alpha,
-                    colorFilter = colorFilter,
-                    modifier = Modifier.matchParentSize()
-                )
-            }
-            gifImage != null -> {
-                // Show GIF using UIImageView
-                println("🎬 RemoteGifImage: Rendering GIF in UIImageView")
-                UIKitView(
-                    modifier = Modifier.matchParentSize(),
-                    factory = {
-                        UIImageView().apply {
-                            this.contentMode = when (contentScale) {
-                                ContentScale.Fit -> UIViewContentMode.UIViewContentModeScaleAspectFit
-                                ContentScale.Crop -> UIViewContentMode.UIViewContentModeScaleAspectFill
-                                ContentScale.FillBounds -> UIViewContentMode.UIViewContentModeScaleToFill
-                                ContentScale.Inside -> UIViewContentMode.UIViewContentModeCenter
-                                else -> UIViewContentMode.UIViewContentModeScaleAspectFit
+        // Show GIF using WKWebView for proper animation
+        println("🎬 RemoteGifImage: Rendering GIF in WKWebView for URL: $url")
+        UIKitView(
+            modifier = Modifier.matchParentSize(),
+            factory = {
+                val webView = WKWebView()
+                webView.setOpaque(false)
+                webView.backgroundColor = UIColor.clearColor
+                
+                // Create HTML with the GIF
+                val html = """
+                    <html>
+                    <head>
+                        <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+                        <style>
+                            body { 
+                                margin: 0; 
+                                padding: 0; 
+                                background: transparent; 
+                                display: flex;
+                                align-items: center;
+                                justify-content: center;
                             }
-                            this.clipsToBounds = true
-                            this.image = gifImage
-                            println("🎬 RemoteGifImage: UIImageView created with image: ${gifImage != null}")
-                        }
-                    },
-                    update = { imageView ->
-                        imageView.image = gifImage
-                        println("🎬 RemoteGifImage: UIImageView updated with image: ${gifImage != null}")
-                    }
-                )
+                            img { 
+                                max-width: 100%; 
+                                max-height: 100%; 
+                                object-fit: cover;
+                                display: block;
+                            }
+                        </style>
+                    </head>
+                    <body>
+                        <img src="$url" alt="GIF" />
+                    </body>
+                    </html>
+                """.trimIndent()
+                
+                webView.loadHTMLString(html, null)
+                println("🎬 RemoteGifImage: WKWebView created and loaded GIF")
+                webView
+            },
+            update = { webView ->
+                // Update if needed
+                println("🎬 RemoteGifImage: WKWebView updated")
             }
-        }
+        )
     }
 }
 
-/**
- * Load GIF from URL using native iOS APIs
- * iOS UIImage automatically handles GIF animation when created from data
- */
-private fun loadGifFromUrl(urlString: String): UIImage? {
-    return try {
-        println("🔄 Loading GIF from URL: $urlString")
-        val nsUrl = NSURL.URLWithString(urlString) ?: return null
-        val data = NSData.dataWithContentsOfURL(nsUrl) ?: return null
-        
-        // UIImage.imageWithData automatically handles GIF animation on iOS
-        val image = UIImage.imageWithData(data)
-        println("✅ GIF loaded successfully: ${image != null}")
-        image
-    } catch (e: Exception) {
-        println("❌ Failed to load GIF from URL: ${e.message}")
-        null
-    }
-}
 
