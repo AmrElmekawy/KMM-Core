@@ -73,6 +73,7 @@ actual fun RemoteGifImage(
     
     // Load GIF asynchronously
     LaunchedEffect(url) {
+        println("🎬 RemoteGifImage: Starting to load GIF from: $url")
         isLoading = true
         hasError = false
         
@@ -82,8 +83,9 @@ actual fun RemoteGifImage(
             }
             gifImage = image
             isLoading = false
+            println("🎬 RemoteGifImage: GIF loaded successfully: ${image != null}")
         } catch (e: Exception) {
-            println("❌ Error loading GIF: ${e.message}")
+            println("❌ RemoteGifImage: Error loading GIF: ${e.message}")
             hasError = true
             isLoading = false
         }
@@ -123,6 +125,7 @@ actual fun RemoteGifImage(
             }
             gifImage != null -> {
                 // Show GIF using UIImageView
+                println("🎬 RemoteGifImage: Rendering GIF in UIImageView")
                 UIKitView(
                     modifier = Modifier.matchParentSize(),
                     factory = {
@@ -136,10 +139,12 @@ actual fun RemoteGifImage(
                             }
                             this.clipsToBounds = true
                             this.image = gifImage
+                            println("🎬 RemoteGifImage: UIImageView created with image: ${gifImage != null}")
                         }
                     },
                     update = { imageView ->
                         imageView.image = gifImage
+                        println("🎬 RemoteGifImage: UIImageView updated with image: ${gifImage != null}")
                     }
                 )
             }
@@ -149,15 +154,18 @@ actual fun RemoteGifImage(
 
 /**
  * Load GIF from URL using native iOS APIs
- * This function downloads the GIF data and creates an animated UIImage
+ * iOS UIImage automatically handles GIF animation when created from data
  */
 private fun loadGifFromUrl(urlString: String): UIImage? {
     return try {
+        println("🔄 Loading GIF from URL: $urlString")
         val nsUrl = NSURL.URLWithString(urlString) ?: return null
         val data = NSData.dataWithContentsOfURL(nsUrl) ?: return null
         
         // UIImage.imageWithData automatically handles GIF animation on iOS
-        UIImage.imageWithData(data)
+        val image = UIImage.imageWithData(data)
+        println("✅ GIF loaded successfully: ${image != null}")
+        image
     } catch (e: Exception) {
         println("❌ Failed to load GIF from URL: ${e.message}")
         null
