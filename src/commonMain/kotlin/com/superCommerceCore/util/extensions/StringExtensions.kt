@@ -7,6 +7,7 @@ import androidx.compose.ui.text.withStyle
 import com.superCommerceCore.base.constants.SharedConstants
 import com.superCommerceCore.base.domain.CoreConstants
 import com.superCommerceCore.util.HtmlDecoder
+import com.superCommerceCore.util.validation.PasswordValidator
 
 fun String.format(vararg args: Any): String {
     var formattedString = this
@@ -36,12 +37,8 @@ fun String.removeLeadingZeros(): String {
     return if (i == this.length) "0" else this.substring(i)
 }
 
-private val PASSWORD_REGEX = Regex(
-    "^(?=.*?[A-Z\u0621-\u064A])(?=.*?[a-z\u0621-\u064A])(?=.*?[0-9])(?=.*?[@_&,.:$!-]).{8,}\$"
-)
-
 fun String.isValidPassword(): Boolean {
-    return this.isNotEmpty() && this.length >= SharedConstants.MIN_PASSWORD_LENGTH
+    return this.isNotEmpty() && PasswordValidator.isValid(this)
 }
 
 private val EMAIL_REGEX = Regex("[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,4}")

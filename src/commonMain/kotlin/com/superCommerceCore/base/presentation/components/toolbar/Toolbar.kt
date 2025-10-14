@@ -18,7 +18,6 @@ import androidx.compose.ui.platform.LocalLayoutDirection
 import androidx.compose.ui.text.TextStyle
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.LayoutDirection
-import androidx.compose.ui.unit.dp
 import com.superCommerceApp.app.CoreMR
 import com.superCommerceCore.base.presentation.components.dividers.VerticalDivider
 import com.superCommerceCore.base.presentation.components.texts.SingleLineText
@@ -86,15 +85,14 @@ fun Toolbar(
                             minWidth = CoreTheme.spacings.toolbarIconMinSize
                         )
                         .noRippleClickable(onClick = onStartIconClick)
-                        .graphicsLayer(scaleX = if (isRtl) -1f else 1f) // Flip in RTL mode
                 ) {
                     Image(
                         painter = painterResource(startIcon),
                         alignment = Alignment.Center,
                         contentDescription = "Toolbar start icon",
-                        modifier = Modifier.align(Alignment.CenterStart),
-                        colorFilter = ColorFilter.tint(startIconTintColor)
-
+                        colorFilter = ColorFilter.tint(startIconTintColor),
+                        modifier = Modifier.align(Alignment.CenterStart)
+                            .graphicsLayer(scaleX = if (isRtl) -1f else 1f) // Flip in RTL mode
                     )
                 }
             }

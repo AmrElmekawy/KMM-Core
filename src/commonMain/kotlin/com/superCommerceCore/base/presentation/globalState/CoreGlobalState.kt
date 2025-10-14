@@ -139,6 +139,6 @@ open class CoreGlobalState : ICoreGlobalState {
     }
 
     companion object {
-        private const val SNACK_BAR_DURATION = 5000L
+        private const val SNACK_BAR_DURATION = 3000L
     }
 }
