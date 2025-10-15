@@ -195,7 +195,7 @@ fun String.isValidUrl(): Boolean {
 
 fun String.toLocalizedNumber(): String {
     // Converts digits in the string to Arabic if locale is Arabic
-    return if (Locale.current.language == CoreConstants.ARABIC) {
+    return if (Locale.current.language == CoreConstants.ARABIC && this.isValidUrl().not()) {
         this.map {
             when (it) {
                 in '0'..'9' -> '٠' + (it - '0')

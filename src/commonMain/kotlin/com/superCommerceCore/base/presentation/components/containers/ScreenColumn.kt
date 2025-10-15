@@ -13,6 +13,7 @@ import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.Dp
+import androidx.compose.ui.unit.dp
 import com.superCommerceCore.base.presentation.globalState.ICoreGlobalState
 import com.superCommerceCore.base.presentation.theme.CoreTheme
 import com.superCommerceCore.util.extensions.isKeyboardVisible
@@ -82,9 +83,10 @@ fun ScreenColumn(
             topContent?.invoke()
 
             // Top padding
-            Spacer(
-                modifier = Modifier.height(topPadding)
-            )
+            if (topPadding > 0.dp)
+                Spacer(
+                    modifier = Modifier.height(topPadding)
+                )
 
             // Render content
             mainContent(this)
