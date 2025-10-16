@@ -94,6 +94,9 @@ kotlin {
                 api(KmmDependencies.GitLive.CRASHLYTICS)
                 api(KmmDependencies.GitLive.PERFORMANCE)
                 api(KmmDependencies.Peekaboo.PEEKABOO_IMAGE_PICKER)
+
+                //convert HTML to text
+                api(KmmDependencies.ksoup.KSOUP)
             }
         }
 
