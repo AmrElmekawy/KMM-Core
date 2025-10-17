@@ -38,8 +38,8 @@ fun BottomNavItem(
     activeStyle: TextStyle = CoreTheme.typography.activeNavBarItem,
     activeColor: Color = CoreTheme.colors.activeNavBarItem,
     inActiveColor: Color = CoreTheme.colors.inActiveNavBarItem,
-    badgeBackgroundColor: Color = MaterialTheme.colorScheme.onSurface,
-    badgeTextColor: Color = MaterialTheme.colorScheme.surface,
+    badgeBackgroundColor: Color = activeColor,
+    badgeTextColor: Color = inActiveColor,
 ) {
     // Prepare values
     val color = if (isSelected) activeColor else inActiveColor
