@@ -38,6 +38,8 @@ fun BottomNavItem(
     activeStyle: TextStyle = CoreTheme.typography.activeNavBarItem,
     activeColor: Color = CoreTheme.colors.activeNavBarItem,
     inActiveColor: Color = CoreTheme.colors.inActiveNavBarItem,
+    badgeBackgroundColor: Color = MaterialTheme.colorScheme.onSurface,
+    badgeTextColor: Color = MaterialTheme.colorScheme.surface,
 ) {
     // Prepare values
     val color = if (isSelected) activeColor else inActiveColor
@@ -83,16 +85,16 @@ fun BottomNavItem(
             if (item.notificationCounter.orZero() > 0) {
                 Box(
                     modifier = Modifier
-                        .align(Alignment.TopEnd)
+                        .align(Alignment.TopCenter)
                         .size(CoreTheme.spacings.iconSmall)
                         .clip(CoreTheme.shapes.circle)
-                        .background(MaterialTheme.colorScheme.onSurface, CircleShape)
+                        .background(badgeBackgroundColor, CircleShape)
                 ) {
                     Text(
                         modifier = Modifier.align(Alignment.Center),
                         text = "${item.notificationCounter.orZero()}",
                         textAlign = TextAlign.Center,
-                        color = color,
+                        color = badgeTextColor,
                         style = CoreTheme.typography.bodySmall
                     )
                 }
