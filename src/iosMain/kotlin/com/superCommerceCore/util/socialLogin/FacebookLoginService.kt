@@ -4,9 +4,9 @@ package com.superCommerceCore.util.socialLogin
 
 import kotlinx.cinterop.ExperimentalForeignApi
 import kotlinx.coroutines.suspendCancellableCoroutine
-import platform.FacebookLogin.FBSDKLoginManager
-import platform.FacebookCore.FBSDKAccessToken
-import platform.FacebookCore.FBSDKGraphRequest
+import cocoapods.FBSDKLoginKit.FBSDKLoginManager
+import cocoapods.FBSDKLoginKit.FBSDKAccessToken
+import cocoapods.FBSDKCoreKit.FBSDKGraphRequest
 import platform.Foundation.NSError
 import kotlin.coroutines.resume
 import kotlin.coroutines.resumeWithException
@@ -18,7 +18,7 @@ actual class FacebookLoginService {
     actual suspend fun login(): FacebookLoginResult = suspendCancellableCoroutine { continuation ->
         loginManager.logInWithPermissions(
             permissions = listOf("email", "public_profile"),
-            from = null
+            fromViewController = null
         ) { result, error ->
             when {
                 error != null -> {
@@ -29,13 +29,13 @@ actual class FacebookLoginService {
                         )
                     )
                 }
-                result?.isCancelled == true -> {
+                result?.isCancelled() == true -> {
                     println("❌ Facebook Login Cancelled by user")
                     continuation.resumeWithException(FacebookLoginException.Cancelled)
                 }
-                result?.token != null -> {
-                    val token = result.token!!
-                    println("✅ Facebook Login Success - AccessToken: ${token.tokenString}")
+                result?.token() != null -> {
+                    val token = result.token()!!
+                    println("✅ Facebook Login Success - AccessToken: ${token.tokenString()}")
                     fetchUserProfile(token, continuation)
                 }
                 else -> {
@@ -52,7 +52,7 @@ actual class FacebookLoginService {
         token: FBSDKAccessToken,
         continuation: kotlinx.coroutines.CancellableContinuation<FacebookLoginResult>
     ) {
-        val parameters = mapOf("fields" to "id,name,email")
+        val parameters: Map<Any?, Any?> = mapOf("fields" to "id,name,email")
 
         val request = FBSDKGraphRequest(
             graphPath = "me",
@@ -74,14 +74,14 @@ actual class FacebookLoginService {
                 val json = result as? Map<*, *>
                 val email = json?.get("email") as? String ?: ""
                 val name = json?.get("name") as? String
-                val userId = token.userID ?: ""
+                val userId = token.userID() ?: ""
 
                 println("📧 Facebook User Email: $email")
                 println("👤 Facebook User Name: $name")
                 println("🆔 Facebook User ID: $userId")
 
                 val loginResult = FacebookLoginResult(
-                    accessToken = token.tokenString ?: "",
+                    accessToken = token.tokenString() ?: "",
                     userId = userId,
                     email = email,
                     name = name,
