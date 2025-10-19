@@ -22,10 +22,10 @@ actual class FacebookLoginService {
         ) { result, error ->
             when {
                 error != null -> {
-                    println("❌ Facebook Login Error: ${error.localizedDescription}")
+                    println("❌ Facebook Login Error: ${error?.localizedDescription()}")
                     continuation.resumeWithException(
                         FacebookLoginException.Failed(
-                            error.localizedDescription ?: "Unknown error occurred"
+                            error?.localizedDescription() ?: "Unknown error occurred"
                         )
                     )
                 }
@@ -59,12 +59,12 @@ actual class FacebookLoginService {
             parameters = parameters
         )
 
-        request?.startWithCompletion { _, result, error ->
+        request?.startWithCompletion { connection, result, error ->
             if (error != null) {
-                println("❌ Facebook Graph API Error: ${error.localizedDescription}")
+                println("❌ Facebook Graph API Error: ${error?.localizedDescription()}")
                 continuation.resumeWithException(
                     FacebookLoginException.Failed(
-                        error.localizedDescription ?: "Failed to fetch user profile"
+                        error?.localizedDescription() ?: "Failed to fetch user profile"
                     )
                 )
                 return@startWithCompletion
