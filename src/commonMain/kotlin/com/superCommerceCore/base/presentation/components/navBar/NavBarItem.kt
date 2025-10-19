@@ -39,7 +39,7 @@ fun BottomNavItem(
     activeColor: Color = CoreTheme.colors.activeNavBarItem,
     inActiveColor: Color = CoreTheme.colors.inActiveNavBarItem,
     badgeBackgroundColor: Color = activeColor,
-    badgeTextColor: Color = inActiveColor,
+    badgeTextColor: Color = CoreTheme.colors.white,
 ) {
     // Prepare values
     val color = if (isSelected) activeColor else inActiveColor
@@ -85,7 +85,7 @@ fun BottomNavItem(
             if (item.notificationCounter.orZero() > 0) {
                 Box(
                     modifier = Modifier
-                        .align(Alignment.TopCenter)
+                        .align(Alignment.TopEnd)
                         .size(CoreTheme.spacings.iconSmall)
                         .clip(CoreTheme.shapes.circle)
                         .background(badgeBackgroundColor, CircleShape)
