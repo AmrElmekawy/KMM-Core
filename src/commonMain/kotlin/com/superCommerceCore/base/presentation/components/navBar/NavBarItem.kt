@@ -38,7 +38,7 @@ fun BottomNavItem(
     activeStyle: TextStyle = CoreTheme.typography.activeNavBarItem,
     activeColor: Color = CoreTheme.colors.activeNavBarItem,
     inActiveColor: Color = CoreTheme.colors.inActiveNavBarItem,
-    badgeBackgroundColor: Color = activeColor,
+    badgeBackgroundColor: Color = CoreTheme.colors.red,
     badgeTextColor: Color = CoreTheme.colors.white,
 ) {
     // Prepare values

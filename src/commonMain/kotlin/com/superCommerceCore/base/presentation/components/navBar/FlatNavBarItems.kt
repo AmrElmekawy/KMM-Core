@@ -30,7 +30,7 @@ fun FlatNavBarItems(
             BottomNavItem(
                 modifier = Modifier.weight(1f),
                 item = item,
-                activeColor = MaterialTheme.colorScheme.error,
+                activeColor = MaterialTheme.colorScheme.primary,
                 isSelected = item.route == selectedRoute,
                 onClick = { onItemClick.invoke(item, index) }
             )
