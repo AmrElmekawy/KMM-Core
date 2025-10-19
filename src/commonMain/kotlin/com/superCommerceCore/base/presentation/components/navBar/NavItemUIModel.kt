@@ -7,5 +7,5 @@ data class NavItemUIModel(
     val title: String,
     val tabIcon: String,
     val defaultIcon: ImageResource,
-    val notificationCounter:Int? = null
+    val notificationCounter: Int? = null,
 )
