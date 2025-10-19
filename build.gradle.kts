@@ -43,7 +43,9 @@ kotlin {
         xcodeConfigurationToNativeBuildType["Debug"] = NativeBuildType.RELEASE
 
         // Facebook Login Pod
-        pod("FBSDKLoginKit")
+        pod("FBSDKLoginKit") {
+            extraOpts += listOf("-compiler-option", "-fmodules")
+        }
     }
 
     sourceSets {
