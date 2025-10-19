@@ -8,6 +8,7 @@ import androidx.compose.ui.unit.dp
 
 @Immutable
 data class CoreShapes(
+    val xxSmall: RoundedCornerShape = RoundedCornerShape(4.dp),
     val xSmall: RoundedCornerShape = RoundedCornerShape(8.dp),
     val small: RoundedCornerShape = RoundedCornerShape(10.dp),
     val medium: RoundedCornerShape = RoundedCornerShape(12.dp),
