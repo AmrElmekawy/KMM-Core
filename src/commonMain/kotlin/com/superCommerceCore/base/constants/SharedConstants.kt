@@ -8,6 +8,10 @@ object SharedConstants {
     const val API_KEY = "api-key"
     const val LANG = "Lang"
 
+    const val DEVICE = "device"
+
+    const val KEY_APP_VERSION = "version"
+
     //language
     const val Arabic = "ar"
     const val one = 1
