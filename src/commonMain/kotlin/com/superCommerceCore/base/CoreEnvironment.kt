@@ -11,6 +11,11 @@ open class CoreEnvironment(
     open val remoteNotificationIcon: CommonImageResource? = null,
     open val showRemoteNotifications: Boolean = false,
     open val askRemoteNotificationPermissionOnStart: Boolean = true,
+    // TikTok Analytics Configuration
+    open val tiktokPixelId: String? = null,
+    open val tiktokAccessToken: String? = null,
+    open val tiktokAppId: String? = null,
+    open val tiktokEnabled: Boolean = false,
 )
 
 
