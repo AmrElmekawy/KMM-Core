@@ -32,10 +32,11 @@ expect class PdfDownloader {
      * Downloads a PDF file asynchronously (non-blocking)
      *
      * @param url The URL of the PDF file to download
-     * @param fileName The desired filename (e.g., "invoice_123.pdf")
+     * @param orderId The order ID to include in the filename
+     * @param prefix The prefix for the filename (e.g., "Invoice", "ReturnedInvoice")
      * @return PdfDownloadResult indicating success or failure
      */
-    suspend fun downloadPdfAsync(url: String, fileName: String): PdfDownloadResult
+    suspend fun downloadPdfAsync(url: String, orderId: Int, prefix: String = "Invoice"): PdfDownloadResult
 }
 
 /**

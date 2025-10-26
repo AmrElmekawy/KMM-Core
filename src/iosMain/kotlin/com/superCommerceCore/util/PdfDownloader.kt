@@ -58,8 +58,9 @@ actual class PdfDownloader {
 
     /**
      * Downloads PDF asynchronously using URLSession
+     * Generates filename automatically: {prefix}_{orderId}_{timestamp}.pdf
      */
-    actual suspend fun downloadPdfAsync(url: String, fileName: String): PdfDownloadResult {
+    actual suspend fun downloadPdfAsync(url: String, orderId: Int, prefix: String): PdfDownloadResult {
         return withContext(Dispatchers.Default) {
             suspendCancellableCoroutine { continuation ->
                 try {
@@ -69,12 +70,9 @@ actual class PdfDownloader {
                         return@suspendCancellableCoroutine
                     }
 
-                    // Ensure fileName has .pdf extension
-                    val sanitizedFileName = if (fileName.endsWith(".pdf", ignoreCase = true)) {
-                        fileName
-                    } else {
-                        "$fileName.pdf"
-                    }
+                    // Generate filename with timestamp for uniqueness
+                    val timestamp = (NSDate().timeIntervalSince1970 * 1000).toLong()
+                    val sanitizedFileName = "${prefix}_${orderId}_${timestamp}.pdf"
 
                     // Create URL
                     val nsUrl = NSURL.URLWithString(url)

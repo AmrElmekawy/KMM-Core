@@ -69,9 +69,13 @@ actual class PdfDownloader(private val context: Context) {
 
     /**
      * Downloads PDF asynchronously with coroutines
+     * Generates filename automatically: {prefix}_{orderId}_{timestamp}.pdf
      */
-    actual suspend fun downloadPdfAsync(url: String, fileName: String): PdfDownloadResult {
+    actual suspend fun downloadPdfAsync(url: String, orderId: Int, prefix: String): PdfDownloadResult {
         return withContext(Dispatchers.IO) {
+            // Generate filename with timestamp for uniqueness
+            val timestamp = System.currentTimeMillis()
+            val fileName = "${prefix}_${orderId}_${timestamp}.pdf"
             downloadPdf(url, fileName)
         }
     }
