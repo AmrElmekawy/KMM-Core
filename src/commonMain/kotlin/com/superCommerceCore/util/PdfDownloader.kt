@@ -37,6 +37,15 @@ expect class PdfDownloader {
      * @return PdfDownloadResult indicating success or failure
      */
     suspend fun downloadPdfAsync(url: String, orderId: Int, prefix: String = "Invoice"): PdfDownloadResult
+
+    /**
+     * Opens a downloaded PDF file
+     * - iOS: Shows share sheet with Quick Look, Save to Files, Share options
+     * - Android: Opens with default PDF viewer
+     *
+     * @param filePath Absolute path to the PDF file
+     */
+    fun openPdf(filePath: String)
 }
 
 /**

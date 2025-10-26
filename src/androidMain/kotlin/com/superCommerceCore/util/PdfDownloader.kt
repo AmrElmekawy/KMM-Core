@@ -85,7 +85,7 @@ actual class PdfDownloader(private val context: Context) {
      *
      * @param filePath Absolute path to the PDF file
      */
-    fun openPdf(filePath: String) {
+    actual fun openPdf(filePath: String) {
         try {
             val file = File(filePath)
             if (!file.exists()) {

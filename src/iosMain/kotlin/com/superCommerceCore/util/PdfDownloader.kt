@@ -147,7 +147,7 @@ actual class PdfDownloader {
      *
      * @param filePath Absolute path to the PDF file
      */
-    fun openPdf(filePath: String) {
+    actual fun openPdf(filePath: String) {
         try {
             val fileUrl = NSURL.fileURLWithPath(filePath)
             val documentController = UIDocumentInteractionController.interactionControllerWithURL(fileUrl)
