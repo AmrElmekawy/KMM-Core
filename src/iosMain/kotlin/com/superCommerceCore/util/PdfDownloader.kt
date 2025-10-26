@@ -143,6 +143,7 @@ actual class PdfDownloader {
 
     /**
      * Opens a downloaded PDF file using UIDocumentInteractionController
+     * Shows iOS share sheet with options: Quick Look, Save to Files, Share, etc.
      *
      * @param filePath Absolute path to the PDF file
      */
@@ -155,8 +156,15 @@ actual class PdfDownloader {
             val rootViewController = UIApplication.sharedApplication.keyWindow?.rootViewController
 
             if (rootViewController != null) {
-                // Present preview
-                documentController.presentPreviewAnimated(true)
+                // Present "Open In" menu (share sheet)
+                // This shows Quick Look, Save to Files, and other app options
+                // presentOpenInMenuFromRect returns true if successfully presented
+                val view = rootViewController.view
+                documentController.presentOpenInMenuFromRect(
+                    rect = view.bounds,
+                    inView = view,
+                    animated = true
+                )
             }
         } catch (e: Exception) {
             // Silently fail
