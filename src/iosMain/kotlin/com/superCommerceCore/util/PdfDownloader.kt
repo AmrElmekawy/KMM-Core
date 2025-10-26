@@ -9,6 +9,8 @@ import kotlinx.coroutines.withContext
 import platform.Foundation.*
 import platform.UIKit.UIApplication
 import platform.UIKit.UIDocumentInteractionController
+import platform.darwin.dispatch_async
+import platform.darwin.dispatch_get_main_queue
 import kotlin.coroutines.resume
 
 /**
@@ -145,29 +147,36 @@ actual class PdfDownloader {
      * Opens a downloaded PDF file using UIDocumentInteractionController
      * Shows iOS share sheet with options: Quick Look, Save to Files, Share, etc.
      *
+     * IMPORTANT: This function can be called from any thread.
+     * UI operations are automatically dispatched to the main thread using GCD.
+     *
      * @param filePath Absolute path to the PDF file
      */
     actual fun openPdf(filePath: String) {
-        try {
-            val fileUrl = NSURL.fileURLWithPath(filePath)
-            val documentController = UIDocumentInteractionController.interactionControllerWithURL(fileUrl)
+        // UI operations MUST run on main thread in iOS
+        // Use native GCD dispatch_async for better performance and iOS-idiomatic code
+        dispatch_async(dispatch_get_main_queue()) {
+            try {
+                val fileUrl = NSURL.fileURLWithPath(filePath)
+                val documentController = UIDocumentInteractionController.interactionControllerWithURL(fileUrl)
 
-            // Get the root view controller
-            val rootViewController = UIApplication.sharedApplication.keyWindow?.rootViewController
+                // Get the root view controller (now safe - we're on main thread)
+                val rootViewController = UIApplication.sharedApplication.keyWindow?.rootViewController
 
-            if (rootViewController != null) {
-                // Present "Open In" menu (share sheet)
-                // This shows Quick Look, Save to Files, and other app options
-                // presentOpenInMenuFromRect returns true if successfully presented
-                val view = rootViewController.view
-                documentController.presentOpenInMenuFromRect(
-                    rect = view.bounds,
-                    inView = view,
-                    animated = true
-                )
+                if (rootViewController != null) {
+                    // Present "Open In" menu (share sheet)
+                    // This shows Quick Look, Save to Files, and other app options
+                    // presentOpenInMenuFromRect returns true if successfully presented
+                    val view = rootViewController.view
+                    documentController.presentOpenInMenuFromRect(
+                        rect = view.bounds,
+                        inView = view,
+                        animated = true
+                    )
+                }
+            } catch (e: Exception) {
+                // Silently fail
             }
-        } catch (e: Exception) {
-            // Silently fail
         }
     }
 
