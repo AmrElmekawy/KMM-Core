@@ -63,17 +63,19 @@ fun AppImage(
 
     // Build the model
     val context = LocalPlatformContext.current
-    val model = remember(url, image?.getData()) {
+    val imageUrl = url ?: image?.getData()
+    
+    val model = remember(imageUrl) {
         ImageRequest.Builder(context)
-            .data(url ?: image?.getData())
+            .data(imageUrl)
             .diskCachePolicy(CachePolicy.ENABLED)
             .memoryCachePolicy(CachePolicy.ENABLED)
             .applyIf(crossFade) { crossfade(crossFadeDuration) }
-//            .decoderFactory()
+            // Coil 3 automatically handles GIFs, no need for explicit decoder
             .build()
     }
 
-    // Render image
+    // Render image (supports static images, GIFs, and animated formats)
     AsyncImage(
         model = model,
         placeholder = placeholder,
