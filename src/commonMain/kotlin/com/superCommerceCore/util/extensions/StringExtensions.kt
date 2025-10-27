@@ -4,7 +4,6 @@ import androidx.compose.ui.text.AnnotatedString
 import androidx.compose.ui.text.buildAnnotatedString
 import androidx.compose.ui.text.intl.Locale
 import androidx.compose.ui.text.withStyle
-import com.superCommerceCore.base.constants.SharedConstants
 import com.superCommerceCore.base.domain.CoreConstants
 import com.superCommerceCore.util.HtmlDecoder
 import com.superCommerceCore.util.validation.PasswordValidator
@@ -250,3 +249,5 @@ fun String.decodeHtmlOr(fallback: String): String {
         fallback
     }
 }
+
+fun String?.isNotNullOrEmpty(): Boolean = isNullOrEmpty().not()
