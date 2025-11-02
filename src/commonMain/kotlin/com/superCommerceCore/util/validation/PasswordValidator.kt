@@ -16,12 +16,10 @@ sealed class PasswordValidationError {
  * Requirements:
  * - Minimum 8 characters
  * - At least one uppercase letter (A-Z)
- * - At least one special character (@_&,.:$!-)
  */
 object PasswordValidator {
     private const val MIN_LENGTH = 8
     private val UPPERCASE_REGEX = Regex(".*[A-Z].*")
-    private val SPECIAL_CHAR_REGEX = Regex(".*[@_&,.:$!-].*")
 
     /**
      * Validates a password against all requirements
@@ -38,11 +36,6 @@ object PasswordValidator {
         // Check for uppercase letter
         if (!UPPERCASE_REGEX.matches(password)) {
             return PasswordValidationError.NoUppercase
-        }
-
-        // Check for special character
-        if (!SPECIAL_CHAR_REGEX.matches(password)) {
-            return PasswordValidationError.NoSpecialChar
         }
 
         // All validations passed

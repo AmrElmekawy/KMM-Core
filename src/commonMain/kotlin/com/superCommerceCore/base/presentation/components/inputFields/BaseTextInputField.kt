@@ -314,7 +314,7 @@ fun BaseTextInputField(
                 text = error.orEmpty(),
                 style = errorTextStyle,
                 color = errorTextColor,
-                maxLines = placeholderMaxLines,
+                maxLines = 2,
                 overflow = TextOverflow.Ellipsis
             )
         }
