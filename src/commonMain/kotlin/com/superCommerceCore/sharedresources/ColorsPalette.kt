@@ -1,57 +1,59 @@
 package com.superCommerceCore.sharedresources
 
+import androidx.compose.ui.graphics.Color
+
 
 interface ColorsPalette {
 
-    val primary: Any
-    val onPrimary: Any
-    val primaryContainer: Any
-    val onPrimaryContainer: Any
+    val primary: Color
+    val onPrimary: Color
+    val primaryContainer: Color
+    val onPrimaryContainer: Color
 
-    val secondary: Any
-    val onSecondary: Any
-    val secondaryContainer: Any
-    val onSecondaryContainer: Any
+    val secondary: Color
+    val onSecondary: Color
+    val secondaryContainer: Color
+    val onSecondaryContainer: Color
 
-    val tertiary: Any
-    val onTertiary: Any
-    val tertiaryContainer: Any
-    val onTertiaryContainer: Any
+    val tertiary: Color
+    val onTertiary: Color
+    val tertiaryContainer: Color
+    val onTertiaryContainer: Color
 
-    val error: Any
-    val errorContainer: Any
-    val onError: Any
-    val onErrorContainer: Any
+    val error: Color
+    val errorContainer: Color
+    val onError: Color
+    val onErrorContainer: Color
 
-    val surface: Any
-    val onSurface: Any
-    val surfaceContainer: Any
-    val onSurfaceContainer: Any
+    val surface: Color
+    val onSurface: Color
+    val surfaceContainer: Color
+    val onSurfaceContainer: Color
 
-    val neutral: Any
-    val onNeutral: Any
-    val neutralContainer: Any
-    val onNeutralContainer: Any
+    val neutral: Color
+    val onNeutral: Color
+    val neutralContainer: Color
+    val onNeutralContainer: Color
 
-    val info: Any
-    val infoContainer: Any
-    val onInfo: Any
-    val onInfoContainer: Any
+    val info: Color
+    val infoContainer: Color
+    val onInfo: Color
+    val onInfoContainer: Color
 
-    val warning: Any
-    val warningContainer: Any
-    val onWarning: Any
-    val onWarningContainer: Any
+    val warning: Color
+    val warningContainer: Color
+    val onWarning: Color
+    val onWarningContainer: Color
 
-    val success: Any
-    val successContainer: Any
-    val onSuccess: Any
-    val onSuccessContainer: Any
+    val success: Color
+    val successContainer: Color
+    val onSuccess: Color
+    val onSuccessContainer: Color
 
-    val outline: Any
-    val outlineVariant: Any
+    val outline: Color
+    val outlineVariant: Color
 
-    val background: Any
+    val background: Color
 }
 
 
