@@ -32,6 +32,8 @@ object SharedConstants {
     const val ALNAHHAS = "alnahhas"
     const val SEIF = "SeifPharmacies"
     const val NAHDETMISR = "nahdetmisr"
+
+    const val OTE = "otestore"
     const val MPC = "MpcHealthcare"
     const val SHAMS = "ShamsPharmacies"
 }
