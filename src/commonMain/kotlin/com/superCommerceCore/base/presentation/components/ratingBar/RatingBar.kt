@@ -23,11 +23,12 @@ sealed interface StepSize {
 sealed class RatingBarStyle(open val activeColor: Color) {
     companion object {
         val Default = Stroke()
+        val fill = Fill()
     }
 
     open class Fill(
-        override val activeColor: Color = Color(0xFFFFCA00),
-        val inActiveColor: Color = Color(0x66FFCA00),
+        override val activeColor: Color = Color(0xFFFFD700),
+        val inActiveColor: Color = Color(0xFFE8E8E8),
     ) : RatingBarStyle(activeColor)
 
     /**
@@ -36,7 +37,7 @@ sealed class RatingBarStyle(open val activeColor: Color) {
      */
     class Stroke(
         val width: Float = 1f,
-        override val activeColor: Color = Color(0xFFFFCA00),
+        override val activeColor: Color = Color(0xFFFFD700),
         val strokeColor: Color = Color(0xFF888888)
     ) : RatingBarStyle(activeColor)
 }
@@ -55,7 +56,7 @@ fun RatingBar(
     isIndicator: Boolean = false,
     stepSize: StepSize = StepSize.ONE,
     hideInactiveStars: Boolean = false,
-    style: RatingBarStyle,
+    style: RatingBarStyle = RatingBarStyle.fill,
     onValueChange: ((Float) -> Unit)? = null,
 ) {
     PressAndSlideRatingBar(

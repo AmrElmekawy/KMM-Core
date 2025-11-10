@@ -6,6 +6,7 @@ import com.superCommerceCore.base.constants.SharedConstants.ALNAHHAS
 import com.superCommerceCore.base.constants.SharedConstants.MEDICINA
 import com.superCommerceCore.base.constants.SharedConstants.MPC
 import com.superCommerceCore.base.constants.SharedConstants.NAHDETMISR
+import com.superCommerceCore.base.constants.SharedConstants.OTE
 import com.superCommerceCore.base.constants.SharedConstants.SEIF
 import com.superCommerceCore.base.constants.SharedConstants.SHAMS
 import com.superCommerceCore.base.constants.SharedConstants.TARSHOUBY
@@ -19,6 +20,8 @@ import com.superCommerceCore.sharedresources.flavors.mpc.MpcDarkColorPalette
 import com.superCommerceCore.sharedresources.flavors.mpc.MpcLightColorPalette
 import com.superCommerceCore.sharedresources.flavors.nahdetmisr.NahdetMisrDarkColorPalette
 import com.superCommerceCore.sharedresources.flavors.nahdetmisr.NahdetMisrLightColorPalette
+import com.superCommerceCore.sharedresources.flavors.ote.OteDarkColorPalette
+import com.superCommerceCore.sharedresources.flavors.ote.OteLightColorPalette
 import com.superCommerceCore.sharedresources.flavors.seif.SeifDarkColorPalette
 import com.superCommerceCore.sharedresources.flavors.seif.SeifLightColorPalette
 import com.superCommerceCore.sharedresources.flavors.shams.ShamsDarkColorPalette
@@ -121,6 +124,12 @@ data object ColorsUtil {
                 MedicinaDarkColorPalette
             } else {
                 MedicinaLightColorPalette
+            }
+
+            flavor.contains(OTE) -> if (darkTheme) {
+                OteDarkColorPalette
+            } else {
+                OteLightColorPalette
             }
 
             else -> if (darkTheme) {
