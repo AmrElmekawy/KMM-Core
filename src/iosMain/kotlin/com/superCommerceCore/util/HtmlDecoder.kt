@@ -14,6 +14,9 @@ import platform.UIKit.create
 
 actual object HtmlDecoder {
     actual fun decodeHtml(htmlString: String): String {
+        // Return early if string is empty or blank
+        if (htmlString.isBlank()) return htmlString
+
         val data = htmlString.encodeToByteArray().toNSData()
         val decoded = NSAttributedString.create(
             data = data,
@@ -27,6 +30,11 @@ actual object HtmlDecoder {
     }
 
     private fun ByteArray.toNSData(): NSData {
+        // Handle empty array case
+        if (this.isEmpty()) {
+            return NSData.create(bytes = null, length = 0u)
+        }
+
         return this.usePinned {
             NSData.create(bytes = it.addressOf(0), length = this.size.toULong())
         }
