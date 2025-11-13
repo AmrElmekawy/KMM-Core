@@ -1,7 +1,6 @@
 package com.superCommerceCore.sharedresources
 
 import androidx.compose.material3.ColorScheme
-import androidx.compose.ui.graphics.Color
 import com.superCommerceCore.base.constants.SharedConstants.ALMUJTAMA
 import com.superCommerceCore.base.constants.SharedConstants.ALNAHHAS
 import com.superCommerceCore.base.constants.SharedConstants.MEDICINA
@@ -33,7 +32,51 @@ data object ColorsUtil {
         println("getColor: $flavor, $darkTheme")
 
         // Get the color palette based on the flavor and theme
-        val colorsPalette: ColorsPalette = when {
+
+        val colorsPalette = getColorPalate(flavor, darkTheme)
+        return ColorScheme(
+            primary = colorsPalette.primary,
+            onPrimary = colorsPalette.onPrimary,
+            primaryContainer = colorsPalette.primaryContainer,
+            onPrimaryContainer = colorsPalette.onPrimaryContainer,
+
+            secondary = colorsPalette.secondary,
+            onSecondary = colorsPalette.onSecondary,
+            secondaryContainer = colorsPalette.secondaryContainer,
+            onSecondaryContainer = colorsPalette.onSecondaryContainer,
+
+            tertiary = colorsPalette.tertiary,
+            onTertiary = colorsPalette.onTertiary,
+            tertiaryContainer = colorsPalette.tertiaryContainer,
+            onTertiaryContainer = colorsPalette.onTertiaryContainer,
+
+            error = colorsPalette.error,
+            errorContainer = colorsPalette.errorContainer,
+            onError = colorsPalette.onError,
+            onErrorContainer = colorsPalette.onErrorContainer,
+
+            surface = colorsPalette.surface,
+            onSurface = colorsPalette.onSurface,
+            surfaceVariant = colorsPalette.surfaceContainer,
+            onSurfaceVariant = colorsPalette.onSurfaceContainer,
+
+            outline = colorsPalette.outline,
+            outlineVariant = colorsPalette.outlineVariant,
+
+            background = colorsPalette.background,
+
+            //unused
+            onBackground = colorsPalette.primary,
+            inverseSurface = colorsPalette.primary,
+            inverseOnSurface = colorsPalette.primary,
+            inversePrimary = colorsPalette.primary,
+            surfaceTint = colorsPalette.primary,
+            scrim = colorsPalette.primary,
+        )
+    }
+
+    fun getColorPalate(flavor: String, darkTheme: Boolean): ColorsPalette {
+        return when {
 
             flavor.contains(ALMUJTAMA) -> if (darkTheme) {
                 AlmujtamaDarkColorPalette
@@ -95,45 +138,5 @@ data object ColorsUtil {
                 AlmujtamaLightColorPalette
             }
         }
-
-        return ColorScheme(
-            primary = colorsPalette.primary as Color,
-            onPrimary = colorsPalette.onPrimary as Color,
-            primaryContainer = colorsPalette.primaryContainer as Color,
-            onPrimaryContainer = colorsPalette.onPrimaryContainer as Color,
-
-            secondary = colorsPalette.secondary as Color,
-            onSecondary = colorsPalette.onSecondary as Color,
-            secondaryContainer = colorsPalette.secondaryContainer as Color,
-            onSecondaryContainer = colorsPalette.onSecondaryContainer as Color,
-
-            tertiary = colorsPalette.tertiary as Color,
-            onTertiary = colorsPalette.onTertiary as Color,
-            tertiaryContainer = colorsPalette.tertiaryContainer as Color,
-            onTertiaryContainer = colorsPalette.onTertiaryContainer as Color,
-
-            error = colorsPalette.error as Color,
-            errorContainer = colorsPalette.errorContainer as Color,
-            onError = colorsPalette.onError as Color,
-            onErrorContainer = colorsPalette.onErrorContainer as Color,
-
-            surface = colorsPalette.surface as Color,
-            onSurface = colorsPalette.onSurface as Color,
-            surfaceVariant = colorsPalette.surfaceContainer as Color,
-            onSurfaceVariant = colorsPalette.onSurfaceContainer as Color,
-
-            outline = colorsPalette.outline as Color,
-            outlineVariant = colorsPalette.outlineVariant as Color,
-
-            background = colorsPalette.background as Color,
-
-            //unused
-            onBackground = colorsPalette.primary as Color,
-            inverseSurface = colorsPalette.primary as Color,
-            inverseOnSurface = colorsPalette.primary as Color,
-            inversePrimary = colorsPalette.primary as Color,
-            surfaceTint = colorsPalette.primary as Color,
-            scrim = colorsPalette.primary as Color,
-        )
     }
 }
