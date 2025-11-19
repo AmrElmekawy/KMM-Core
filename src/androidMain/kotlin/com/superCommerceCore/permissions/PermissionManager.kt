@@ -104,6 +104,14 @@ class PermissionManager(
         applicationContext.startActivity(intent)
     }
 
+    override fun openLocationSettings() {
+        val intent = Intent().apply {
+            action = Settings.ACTION_LOCATION_SOURCE_SETTINGS
+            flags = Intent.FLAG_ACTIVITY_NEW_TASK
+        }
+        applicationContext.startActivity(intent)
+    }
+
     override suspend fun grantPermission(permission: Permission) {
         when (val state = getPermissionState(permission)) {
             PermissionState.NotDetermined -> try {

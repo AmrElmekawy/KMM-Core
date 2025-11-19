@@ -32,6 +32,12 @@ class PermissionManager(
         UIApplication.sharedApplication.openURL(settingsUrl)
     }
 
+    override fun openLocationSettings() {
+        // On iOS, location settings are in app settings, so we open app settings
+        val settingsUrl = NSURL.URLWithString(UIApplicationOpenSettingsURLString)!!
+        UIApplication.sharedApplication.openURL(settingsUrl)
+    }
+
     override suspend fun grantPermission(permission: Permission) {
         try {
             requestPermission(permission)
