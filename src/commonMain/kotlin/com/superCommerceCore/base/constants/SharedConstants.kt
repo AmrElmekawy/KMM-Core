@@ -36,4 +36,6 @@ object SharedConstants {
     const val OTE = "otestore"
     const val MPC = "MpcHealthcare"
     const val SHAMS = "ShamsPharmacies"
+
+    const val ADAMONLINE = "adamonline"
 }
