@@ -30,6 +30,7 @@ fun ToolbarScreenBox(
     isScrollable: Boolean = false,
     isRefreshing: Boolean = false,
     enablePullToRefresh: Boolean = false,
+    showBottomDivider: Boolean = false,
     onSwipedToRefresh: (() -> Unit)? = null,
     //top content padding
     topPaddingTopContent: Dp = CoreTheme.spacings.noSpacing,
@@ -48,8 +49,8 @@ fun ToolbarScreenBox(
     endPaddingBottomContent: Dp = CoreTheme.spacings.noSpacing,
     titleStyle: TextStyle = CoreTheme.typography.toolbarTitle,
     topContent: @Composable () -> Unit = {},
-    mainContent: @Composable () -> Unit = {},
     bottomContent: @Composable () -> Unit = {},
+    mainContent: @Composable () -> Unit = {}
 ) {
     ScreenBox(
         modifier = modifier.fillMaxSize(),
@@ -69,6 +70,7 @@ fun ToolbarScreenBox(
         isRefreshing = isRefreshing,
         isRefreshable = enablePullToRefresh,
         onRefresh = onSwipedToRefresh,
+        showBottomDivider = showBottomDivider,
         toolbar = {
             Column(
                 verticalArrangement = Arrangement.spacedBy(CoreTheme.spacings.stroke),
