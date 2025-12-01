@@ -64,9 +64,7 @@ fun UniversalImage(
     
     // Check if URL is a GIF
     val isGif = imageUrl?.endsWith(".gif", ignoreCase = true) == true
-    
-    println("🎬 UniversalImage: URL=$imageUrl, isGif=$isGif")
-    
+
     if (isGif && imageUrl.isNotEmpty()) {
         // Use platform-specific GIF loader
         println("🎬 UniversalImage: Using RemoteGifImage for GIF")
