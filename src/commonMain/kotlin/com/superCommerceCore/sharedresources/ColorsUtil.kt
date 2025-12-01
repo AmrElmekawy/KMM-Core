@@ -1,6 +1,7 @@
 package com.superCommerceCore.sharedresources
 
 import androidx.compose.material3.ColorScheme
+import com.superCommerceCore.base.constants.SharedConstants.ADAMONLINE
 import com.superCommerceCore.base.constants.SharedConstants.ALMUJTAMA
 import com.superCommerceCore.base.constants.SharedConstants.ALNAHHAS
 import com.superCommerceCore.base.constants.SharedConstants.MEDICINA
@@ -10,6 +11,8 @@ import com.superCommerceCore.base.constants.SharedConstants.OTE
 import com.superCommerceCore.base.constants.SharedConstants.SEIF
 import com.superCommerceCore.base.constants.SharedConstants.SHAMS
 import com.superCommerceCore.base.constants.SharedConstants.TARSHOUBY
+import com.superCommerceCore.sharedresources.flavors.adamonline.AdamOnlineDarkColorPalette
+import com.superCommerceCore.sharedresources.flavors.adamonline.AdamOnlineLightColorPalette
 import com.superCommerceCore.sharedresources.flavors.almujtama.AlmujtamaDarkColorPalette
 import com.superCommerceCore.sharedresources.flavors.almujtama.AlmujtamaLightColorPalette
 import com.superCommerceCore.sharedresources.flavors.alnahhas.AlNahhasDarkColorPalette
@@ -130,6 +133,12 @@ data object ColorsUtil {
                 OteDarkColorPalette
             } else {
                 OteLightColorPalette
+            }
+
+            flavor.contains(ADAMONLINE) -> if (darkTheme) {
+                AdamOnlineDarkColorPalette
+            } else {
+                AdamOnlineLightColorPalette
             }
 
             else -> if (darkTheme) {
