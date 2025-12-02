@@ -17,6 +17,8 @@ fun Float.round(decimals: Int = 2): Float {
     return kotlin.math.round(this * factor) / factor
 }
 
+fun Double?.equalZero() = this == 0.0
+
 fun Int?.toBoolean() = this == 1
 
 fun Int?.orZero() = this ?: 0
