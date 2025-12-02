@@ -60,7 +60,7 @@ abstract class CoreViewModel<S : ViewState, E : ViewEvent, SF : ViewSideEffect> 
     protected val resourceProvider by inject<IResourceProvider>()
     private val logger by inject<Logger>()
     private val coreEnvironment by inject<CoreEnvironment>()
-    protected val permissionManager by inject<IPermissionManager>()
+    protected val  permissionManager by inject<IPermissionManager>()
 
     abstract fun setInitialState(): S
     abstract fun handleEvents(event: E): Any
