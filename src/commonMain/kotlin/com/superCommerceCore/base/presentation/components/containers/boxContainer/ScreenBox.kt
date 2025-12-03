@@ -1,6 +1,7 @@
 package com.superCommerceCore.base.presentation.components.containers.boxContainer
 
 import androidx.compose.foundation.layout.Arrangement
+import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -13,6 +14,7 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.unit.Dp
 import com.superCommerceCore.base.presentation.components.containers.CoreColumn
+import com.superCommerceCore.base.presentation.components.dividers.VerticalDivider
 import com.superCommerceCore.base.presentation.globalState.ICoreGlobalState
 import com.superCommerceCore.base.presentation.theme.CoreTheme
 import com.superCommerceCore.util.extensions.isKeyboardVisible
@@ -41,6 +43,7 @@ fun ScreenBox(
     onRefresh: (() -> Unit)? = null,
     refreshIndicatorColor: Color = CoreTheme.colors.pullRefreshIndicator,
     refreshIndicatorBgColor: Color = CoreTheme.colors.pullRefreshIndicatorBackground,
+    showBottomDivider: Boolean = false,
     toolbar: @Composable () -> Unit = {},
     topContent: (@Composable () -> Unit)? = null,
     mainContent: @Composable () -> Unit = {},
@@ -107,7 +110,16 @@ fun ScreenBox(
             }
         },
         bottomContent = {
-            bottomContent()
+            Column(
+                verticalArrangement = Arrangement.spacedBy(CoreTheme.spacings.spacing16),
+                horizontalAlignment = Alignment.CenterHorizontally
+            ) {
+                if (showBottomDivider)
+                    VerticalDivider()
+
+                // Render bottom content
+                bottomContent()
+            }
         }
     )
 }
