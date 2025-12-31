@@ -1,9 +1,9 @@
 package com.superCommerceCore.sharedresources.flavors.nahdetmisr
 
-val light_primary = (0xFF25317E)
+val light_primary = (0xFF285d59)
 val light_onPrimary = (0xFFFFFFFF)
 val light_primaryContainer = 0xFFE8E9F0
-val light_onPrimaryContainer = (0xFF25317E)
+val light_onPrimaryContainer = (0xFF285d59)
 
 val light_secondary = (0xFF622464)
 val light_onSecondary = (0xFFFFFFFF)
