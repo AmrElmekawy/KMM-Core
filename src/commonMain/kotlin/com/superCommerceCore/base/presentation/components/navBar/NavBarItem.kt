@@ -60,28 +60,38 @@ fun BottomNavItem(
         modifier = modifier.noRippleClickable(onClick = onClick)
     ) {
 
-        // box around icon and label
+        // Outer box to hold icon box and badge (no clipping)
         Box(
-            modifier = iconBoxModifier
+            modifier = Modifier
                 .wrapContentSize()
                 .defaultMinSize(
                     minWidth = CoreTheme.spacings.navBarBubbleWidth,
                     minHeight = CoreTheme.spacings.navBarBubbleHeight
                 )
         ) {
-            // Icon
-            AppImage(
-                modifier = Modifier
-                    .size(iconSize)
-                    .align(Alignment.Center),
-                url = item.tabIcon,
-                placeholderPainter = painterResource(item.defaultIcon),
-                contentDescription = item.title,
-                contentScale = ContentScale.FillBounds,
-                colorFilter = tintIfNotNull(color)
-            )
+            // Inner box for icon with background (clipped when selected)
+            Box(
+                modifier = iconBoxModifier
+                    .align(Alignment.Center)
+                    .defaultMinSize(
+                        minWidth = CoreTheme.spacings.navBarBubbleWidth,
+                        minHeight = CoreTheme.spacings.navBarBubbleHeight
+                    )
+            ) {
+                // Icon
+                AppImage(
+                    modifier = Modifier
+                        .size(iconSize)
+                        .align(Alignment.Center),
+                    url = item.tabIcon,
+                    placeholderPainter = painterResource(item.defaultIcon),
+                    contentDescription = item.title,
+                    contentScale = ContentScale.FillBounds,
+                    colorFilter = tintIfNotNull(color)
+                )
+            }
 
-            // show the badge if there is any item in the cart
+            // Badge outside the clipped box
             if (item.notificationCounter.orZero() > 0) {
                 Box(
                     modifier = Modifier
