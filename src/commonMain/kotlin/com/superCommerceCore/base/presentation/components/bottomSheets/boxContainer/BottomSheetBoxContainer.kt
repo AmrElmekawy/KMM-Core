@@ -5,6 +5,7 @@ import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.ColumnScope
+import androidx.compose.foundation.layout.fillMaxHeight
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.wrapContentHeight
@@ -35,6 +36,7 @@ fun BottomSheetBoxContainer(
     endText: String? = null,
     showToolbarDivider: Boolean = true,
     isScrollable: Boolean = false,
+    maxHeightFraction: Float = 0.9f,
     loadingFailed: Boolean = false,
     //main content padding
     topPaddingMainContnet: Dp = CoreTheme.spacings.screenPadding,
@@ -85,6 +87,7 @@ fun BottomSheetBoxContainer(
     Box(
         modifier = Modifier
             .fillMaxWidth()
+            .fillMaxHeight(maxHeightFraction)
             .then(modifier)
     ) {
         // show the bottom sheet drag handle

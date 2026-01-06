@@ -5,8 +5,6 @@ package com.superCommerceCore.util.validation
  */
 sealed class PasswordValidationError {
     data object TooShort : PasswordValidationError()
-    data object NoUppercase : PasswordValidationError()
-    data object NoSpecialChar : PasswordValidationError()
     data object Valid : PasswordValidationError()
 }
 
@@ -15,11 +13,9 @@ sealed class PasswordValidationError {
  *
  * Requirements:
  * - Minimum 8 characters
- * - At least one uppercase letter (A-Z)
  */
 object PasswordValidator {
     private const val MIN_LENGTH = 8
-    private val UPPERCASE_REGEX = Regex(".*[A-Z].*")
 
     /**
      * Validates a password against all requirements
@@ -31,11 +27,6 @@ object PasswordValidator {
         // Check minimum length
         if (password.length < MIN_LENGTH) {
             return PasswordValidationError.TooShort
-        }
-
-        // Check for uppercase letter
-        if (!UPPERCASE_REGEX.matches(password)) {
-            return PasswordValidationError.NoUppercase
         }
 
         // All validations passed

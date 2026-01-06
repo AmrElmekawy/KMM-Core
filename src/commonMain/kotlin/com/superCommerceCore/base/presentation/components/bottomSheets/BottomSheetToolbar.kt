@@ -85,6 +85,7 @@ fun BottomSheetToolbar(
                     textAlign = TextAlign.Start,
                     modifier = Modifier
                         .fillMaxWidth()
+                        .align(Alignment.CenterStart)
                         .padding(horizontal = titlePadding)
                 )
             }
