@@ -94,7 +94,7 @@ fun CoreAppNavigator(
         sheetShape = CoreTheme.shapes.sheet,
         sheetElevation = CoreTheme.spacings.sheetElevation,
         sheetBackgroundColor = CoreTheme.colors.sheetBackground,
-        skipHalfExpanded = false,
+        skipHalfExpanded = true,
         sheetContent = {
             // Render current bottom sheet inside safe insets container
             BottomSheetInsetsContainer {

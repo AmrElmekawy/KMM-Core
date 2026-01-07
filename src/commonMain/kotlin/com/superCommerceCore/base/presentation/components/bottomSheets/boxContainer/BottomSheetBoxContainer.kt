@@ -132,7 +132,7 @@ fun BottomSheetBoxContainer(
         } else {
             //main content
             Column(
-                modifier = mainModifier.align(Alignment.Center),
+                modifier = mainModifier.align(Alignment.TopCenter),
                 verticalArrangement = verticalArrangement,
                 horizontalAlignment = horizontalAlignment
             ) {
