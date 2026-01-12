@@ -4,6 +4,7 @@ import androidx.compose.material3.ColorScheme
 import com.superCommerceCore.base.constants.SharedConstants.ADAMONLINE
 import com.superCommerceCore.base.constants.SharedConstants.ALMUJTAMA
 import com.superCommerceCore.base.constants.SharedConstants.ALNAHHAS
+import com.superCommerceCore.base.constants.SharedConstants.KAREEM
 import com.superCommerceCore.base.constants.SharedConstants.MEDICINA
 import com.superCommerceCore.base.constants.SharedConstants.MPC
 import com.superCommerceCore.base.constants.SharedConstants.NAHDETMISR
@@ -17,6 +18,8 @@ import com.superCommerceCore.sharedresources.flavors.almujtama.AlmujtamaDarkColo
 import com.superCommerceCore.sharedresources.flavors.almujtama.AlmujtamaLightColorPalette
 import com.superCommerceCore.sharedresources.flavors.alnahhas.AlNahhasDarkColorPalette
 import com.superCommerceCore.sharedresources.flavors.alnahhas.AlnahhasLightColorPalette
+import com.superCommerceCore.sharedresources.flavors.kareem.KareemDarkColorPalette
+import com.superCommerceCore.sharedresources.flavors.kareem.KareemLightColorPalette
 import com.superCommerceCore.sharedresources.flavors.medicina.MedicinaDarkColorPalette
 import com.superCommerceCore.sharedresources.flavors.medicina.MedicinaLightColorPalette
 import com.superCommerceCore.sharedresources.flavors.mpc.MpcDarkColorPalette
@@ -139,6 +142,12 @@ data object ColorsUtil {
                 AdamOnlineDarkColorPalette
             } else {
                 AdamOnlineLightColorPalette
+            }
+
+            flavor.contains(KAREEM) -> if (darkTheme) {
+                KareemDarkColorPalette
+            } else {
+                KareemLightColorPalette
             }
 
             else -> if (darkTheme) {
