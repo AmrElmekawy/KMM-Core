@@ -16,4 +16,11 @@ interface IIntentLauncher {
     fun launchMaps(latitude: Double, longitude: Double)
 
     fun killApp()
+
+    /**
+     * Opens Facebook Messenger with the specified chat token (user ID).
+     * @param chatToken The Messenger user ID to open chat with
+     * @return true if Messenger was launched successfully, false if not installed
+     */
+    fun launchMessenger(chatToken: String): Boolean
 }

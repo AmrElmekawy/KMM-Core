@@ -1,5 +1,6 @@
 package com.superCommerceCore.util.launchers
 
+import android.content.ContentUris
 import android.content.Context
 import android.content.Intent
 import android.net.Uri
@@ -103,5 +104,20 @@ class IntentLauncher(private val context: Context) : IIntentLauncher {
 
     override fun killApp() {
         Runtime.getRuntime().exit(0)
+    }
+
+    override fun launchMessenger(chatToken: String): Boolean {
+        return try {
+            var uri = Uri.parse("fb-messenger://user/")
+            uri = ContentUris.withAppendedId(uri, chatToken.toLongOrNull() ?: 0L)
+            val intent = Intent(Intent.ACTION_VIEW, uri).apply {
+                flags = Intent.FLAG_ACTIVITY_NEW_TASK
+            }
+            context.startActivity(intent)
+            true
+        } catch (e: Exception) {
+            println("launchMessenger: error ${e.message}")
+            false
+        }
     }
 }

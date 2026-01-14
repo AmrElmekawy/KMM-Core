@@ -117,4 +117,30 @@ class IntentLauncher : IIntentLauncher {
     override fun killApp() {
         exit(0)
     }
+
+    override fun launchMessenger(chatToken: String): Boolean {
+        // Try fb-messenger URL scheme
+        val urlString = "fb-messenger://user-thread/$chatToken"
+        val url = NSURL.URLWithString(urlString) ?: return false
+
+        // Check if Messenger is installed
+        if (UIApplication.sharedApplication.canOpenURL(url).not()) {
+            println("launchMessenger: Messenger app is not installed")
+            return false
+        }
+
+        // Open Messenger
+        UIApplication.sharedApplication.openURL(
+            url = url,
+            options = emptyMap<Any?, Any>(),
+            completionHandler = { success ->
+                if (success) {
+                    println("launchMessenger: Successfully opened Messenger for user: $chatToken")
+                } else {
+                    println("launchMessenger: Failed to open Messenger for user: $chatToken")
+                }
+            }
+        )
+        return true
+    }
 }
