@@ -1,6 +1,7 @@
 package com.superCommerceCore.sharedresources
 
 import androidx.compose.material3.ColorScheme
+import androidx.compose.ui.graphics.Color
 import com.superCommerceCore.base.constants.SharedConstants.ADAMONLINE
 import com.superCommerceCore.base.constants.SharedConstants.ALMUJTAMA
 import com.superCommerceCore.base.constants.SharedConstants.ALNAHHAS
@@ -32,14 +33,87 @@ import com.superCommerceCore.sharedresources.flavors.seif.SeifDarkColorPalette
 import com.superCommerceCore.sharedresources.flavors.seif.SeifLightColorPalette
 import com.superCommerceCore.sharedresources.flavors.shams.ShamsDarkColorPalette
 import com.superCommerceCore.sharedresources.flavors.shams.ShamsLightColorPalette
+import com.superCommerceCore.util.extensions.toColor
+
+/**
+ * Wrapper class that overrides primary and onPrimaryContainer colors with a dynamic brand color
+ * while delegating all other color properties to the base palette.
+ */
+private class DynamicColorsPaletteWrapper(
+    private val basePalette: ColorsPalette,
+    private val brandColor: Color,
+) : ColorsPalette {
+    override val primary: Color get() = brandColor
+    override val onPrimary: Color get() = basePalette.onPrimary
+    override val primaryContainer: Color get() = basePalette.primaryContainer
+    override val onPrimaryContainer: Color get() = brandColor
+
+    override val secondary: Color get() = basePalette.secondary
+    override val onSecondary: Color get() = basePalette.onSecondary
+    override val secondaryContainer: Color get() = basePalette.secondaryContainer
+    override val onSecondaryContainer: Color get() = basePalette.onSecondaryContainer
+
+    override val tertiary: Color get() = basePalette.tertiary
+    override val onTertiary: Color get() = basePalette.onTertiary
+    override val tertiaryContainer: Color get() = basePalette.tertiaryContainer
+    override val onTertiaryContainer: Color get() = basePalette.onTertiaryContainer
+
+    override val error: Color get() = basePalette.error
+    override val errorContainer: Color get() = basePalette.errorContainer
+    override val onError: Color get() = basePalette.onError
+    override val onErrorContainer: Color get() = basePalette.onErrorContainer
+
+    override val surface: Color get() = basePalette.surface
+    override val onSurface: Color get() = basePalette.onSurface
+    override val surfaceContainer: Color get() = basePalette.surfaceContainer
+    override val onSurfaceContainer: Color get() = basePalette.onSurfaceContainer
+
+    override val neutral: Color get() = basePalette.neutral
+    override val onNeutral: Color get() = basePalette.onNeutral
+    override val neutralContainer: Color get() = basePalette.neutralContainer
+    override val onNeutralContainer: Color get() = basePalette.onNeutralContainer
+
+    override val info: Color get() = basePalette.info
+    override val infoContainer: Color get() = basePalette.infoContainer
+    override val onInfo: Color get() = basePalette.onInfo
+    override val onInfoContainer: Color get() = basePalette.onInfoContainer
+
+    override val warning: Color get() = basePalette.warning
+    override val warningContainer: Color get() = basePalette.warningContainer
+    override val onWarning: Color get() = basePalette.onWarning
+    override val onWarningContainer: Color get() = basePalette.onWarningContainer
+
+    override val success: Color get() = basePalette.success
+    override val successContainer: Color get() = basePalette.successContainer
+    override val onSuccess: Color get() = basePalette.onSuccess
+    override val onSuccessContainer: Color get() = basePalette.onSuccessContainer
+
+    override val outline: Color get() = basePalette.outline
+    override val outlineVariant: Color get() = basePalette.outlineVariant
+
+    override val background: Color get() = basePalette.background
+}
+
+/**
+ * Safely parses a hex color string to Color.
+ * Returns null if the string is null, empty, or cannot be parsed.
+ */
+private fun String?.toColorOrNull(): Color? {
+    if (this.isNullOrBlank()) return null
+    return try {
+        this.toColor()
+    } catch (e: Exception) {
+        null
+    }
+}
 
 data object ColorsUtil {
-    fun getColor(flavor: String, darkTheme: Boolean): Any {
-        println("getColor: $flavor, $darkTheme")
+    fun getColor(flavor: String, darkTheme: Boolean, brandColorHex: String? = null): Any {
+        println("getColor: $flavor, $darkTheme, brandColor: $brandColorHex")
 
         // Get the color palette based on the flavor and theme
 
-        val colorsPalette = getColorPalate(flavor, darkTheme)
+        val colorsPalette = getColorPalate(flavor, darkTheme, brandColorHex)
         return ColorScheme(
             primary = colorsPalette.primary,
             onPrimary = colorsPalette.onPrimary,
@@ -81,8 +155,8 @@ data object ColorsUtil {
         )
     }
 
-    fun getColorPalate(flavor: String, darkTheme: Boolean): ColorsPalette {
-        return when {
+    fun getColorPalate(flavor: String, darkTheme: Boolean, brandColorHex: String? = null): ColorsPalette {
+        val basePalette = when {
 
             flavor.contains(ALMUJTAMA) -> if (darkTheme) {
                 AlmujtamaDarkColorPalette
@@ -155,6 +229,14 @@ data object ColorsUtil {
             } else {
                 AlmujtamaLightColorPalette
             }
+        }
+
+        // Apply brand color override if available
+        val brandColor = brandColorHex.toColorOrNull()
+        return if (brandColor != null) {
+            DynamicColorsPaletteWrapper(basePalette, brandColor)
+        } else {
+            basePalette
         }
     }
 }
