@@ -5,6 +5,7 @@ import androidx.compose.ui.graphics.Color
 import com.superCommerceCore.base.constants.SharedConstants.ADAMONLINE
 import com.superCommerceCore.base.constants.SharedConstants.ALMUJTAMA
 import com.superCommerceCore.base.constants.SharedConstants.ALNAHHAS
+import com.superCommerceCore.base.constants.SharedConstants.ETISAL
 import com.superCommerceCore.base.constants.SharedConstants.KAREEM
 import com.superCommerceCore.base.constants.SharedConstants.MEDICINA
 import com.superCommerceCore.base.constants.SharedConstants.MPC
@@ -19,6 +20,8 @@ import com.superCommerceCore.sharedresources.flavors.almujtama.AlmujtamaDarkColo
 import com.superCommerceCore.sharedresources.flavors.almujtama.AlmujtamaLightColorPalette
 import com.superCommerceCore.sharedresources.flavors.alnahhas.AlNahhasDarkColorPalette
 import com.superCommerceCore.sharedresources.flavors.alnahhas.AlnahhasLightColorPalette
+import com.superCommerceCore.sharedresources.flavors.etisal.EtisalDarkColorPalette
+import com.superCommerceCore.sharedresources.flavors.etisal.EtisalLightColorPalette
 import com.superCommerceCore.sharedresources.flavors.kareem.KareemDarkColorPalette
 import com.superCommerceCore.sharedresources.flavors.kareem.KareemLightColorPalette
 import com.superCommerceCore.sharedresources.flavors.medicina.MedicinaDarkColorPalette
@@ -155,7 +158,11 @@ data object ColorsUtil {
         )
     }
 
-    fun getColorPalate(flavor: String, darkTheme: Boolean, brandColorHex: String? = null): ColorsPalette {
+    fun getColorPalate(
+        flavor: String,
+        darkTheme: Boolean,
+        brandColorHex: String? = null
+    ): ColorsPalette {
         val basePalette = when {
 
             flavor.contains(ALMUJTAMA) -> if (darkTheme) {
@@ -222,6 +229,12 @@ data object ColorsUtil {
                 KareemDarkColorPalette
             } else {
                 KareemLightColorPalette
+            }
+
+            flavor.contains(ETISAL) -> if (darkTheme) {
+                EtisalDarkColorPalette
+            } else {
+                EtisalLightColorPalette
             }
 
             else -> if (darkTheme) {
