@@ -2,7 +2,7 @@ package com.superCommerceCore.util
 
 import android.icu.text.SimpleDateFormat
 import android.text.format.DateUtils
-import kotlinx.datetime.Clock
+import kotlin.time.Clock
 import kotlinx.datetime.DayOfWeek
 import kotlinx.datetime.Instant
 import kotlinx.datetime.LocalDate

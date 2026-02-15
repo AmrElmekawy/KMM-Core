@@ -1,7 +1,7 @@
 package com.superCommerceCore.util
 
 import com.superCommerceCore.base.domain.CoreConstants
-import kotlinx.datetime.Clock
+import kotlin.time.Clock
 import kotlinx.datetime.DayOfWeek
 import kotlinx.datetime.Instant
 import kotlinx.datetime.LocalDate

@@ -2,10 +2,11 @@ package com.superCommerceCore.util
 
 import kotlinx.datetime.*
 import kotlinx.datetime.TimeZone
+import kotlin.time.Clock
 
 object DatetimeUtil {
     fun now(): LocalDateTime {
-        val currentMoment: Instant = Clock.System.now()
+        val currentMoment = Clock.System.now()
         return currentMoment.toLocalDateTime(TimeZone.currentSystemDefault())
     }
 
@@ -26,7 +27,7 @@ object DatetimeUtil {
 }
 
 fun LocalDateTime.now(): LocalDateTime {
-    val currentMoment: Instant = Clock.System.now()
+    val currentMoment = Clock.System.now()
     return currentMoment.toLocalDateTime(TimeZone.currentSystemDefault())
 }
 
