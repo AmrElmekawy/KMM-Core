@@ -76,7 +76,6 @@ kotlin {
                 api(KmmDependencies.Coil.COMPOSE)
                 api(KmmDependencies.Coil.NETOWRK)
                 api(KmmDependencies.Util.COMPOTTIE)
-                api(KmmDependencies.Util.WEBVIEW)
                 api(KmmDependencies.KOTOR.CORE)
                 api(KmmDependencies.KOTOR.CLIENT_SERIALIZATION)
                 api(KmmDependencies.KOTOR.KTOR_KOTLIN_SERIALIZATION)

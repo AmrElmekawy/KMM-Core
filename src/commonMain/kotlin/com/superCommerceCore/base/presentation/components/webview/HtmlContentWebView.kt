@@ -3,13 +3,9 @@ package com.superCommerceCore.base.presentation.components.webview
 import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.heightIn
 import androidx.compose.runtime.Composable
-import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.Dp
 import androidx.compose.ui.unit.dp
-import com.multiplatform.webview.web.WebView
-import com.multiplatform.webview.web.rememberWebViewNavigator
-import com.multiplatform.webview.web.rememberWebViewStateWithHTMLData
 
 /**
  * A composable that displays HTML content in a WebView with proper configuration
@@ -31,30 +27,16 @@ fun HtmlContentWebView(
     modifier: Modifier = Modifier,
     minHeight: Dp = 200.dp,
 ) {
-    val webViewState = rememberWebViewStateWithHTMLData(
-        data = htmlContent,
-        baseUrl = YOUTUBE_BASE_URL
+    val state = rememberNativeWebViewHtmlState(
+        html = htmlContent,
+        baseUrl = YOUTUBE_BASE_URL,
     )
-    val navigator = rememberWebViewNavigator()
 
-    LaunchedEffect(Unit) {
-        webViewState.webSettings.apply {
-            isJavaScriptEnabled = true
-            androidWebSettings.apply {
-                isAlgorithmicDarkeningAllowed = false
-                allowFileAccess = true
-                domStorageEnabled = true
-                mediaPlaybackRequiresUserGesture = false
-            }
-        }
-    }
-
-    WebView(
-        state = webViewState,
-        navigator = navigator,
+    NativeHtmlWebView(
+        state = state,
         modifier = modifier
             .fillMaxWidth()
-            .heightIn(min = minHeight)
+            .heightIn(min = minHeight),
     )
 }
 

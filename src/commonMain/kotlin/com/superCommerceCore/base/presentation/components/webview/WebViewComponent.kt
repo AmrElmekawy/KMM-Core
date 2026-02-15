@@ -10,11 +10,6 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
-import com.multiplatform.webview.web.LoadingState
-import com.multiplatform.webview.web.WebView
-import com.multiplatform.webview.web.WebViewNavigator
-import com.multiplatform.webview.web.WebViewState
-import com.multiplatform.webview.web.rememberWebViewNavigator
 import com.superCommerceCore.base.presentation.components.containers.ScreenColumn
 import com.superCommerceCore.base.presentation.components.toolbar.Toolbar
 import com.superCommerceCore.base.presentation.theme.CoreTheme.spacings
@@ -26,8 +21,9 @@ fun WebViewComponent(
     onRefresh: () -> Unit,
     title: String,
     onStartIconClick: () -> Unit,
-    webViewState: WebViewState,
-    navigator: WebViewNavigator? = null,
+    state: NativeWebViewState,
+    userAgent: String? = null,
+    urlInterceptor: UrlInterceptor? = null,
 ) {
     Box(modifier = modifier.fillMaxSize()) {
         ScreenColumn(
@@ -49,19 +45,18 @@ fun WebViewComponent(
                 )
             }
         ) {
-            // Optional: show loading progress
-            val loadingState = webViewState.loadingState
-            if (loadingState is LoadingState.Loading) {
+            if (state.isLoading) {
                 LinearProgressIndicator(
-                    progress = { loadingState.progress },
+                    progress = { state.progress },
                     modifier = Modifier.fillMaxWidth()
                 )
             }
 
-            WebView(
-                state = webViewState,
-                navigator = navigator ?: rememberWebViewNavigator(),
-                modifier = Modifier.fillMaxSize()
+            NativeWebView(
+                state = state,
+                userAgent = userAgent,
+                urlInterceptor = urlInterceptor,
+                modifier = Modifier.fillMaxSize(),
             )
         }
     }
