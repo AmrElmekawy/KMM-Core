@@ -35,7 +35,9 @@ import kotlinx.coroutines.cancel
 import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.MutableSharedFlow
+import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.receiveAsFlow
+import kotlinx.coroutines.flow.update
 import kotlinx.coroutines.launch
 import org.koin.core.component.KoinComponent
 import org.koin.core.component.inject
@@ -67,9 +69,10 @@ abstract class CoreViewModel<S : ViewState, E : ViewEvent, SF : ViewSideEffect> 
 
     private val initialState: S by lazy { setInitialState() }
 
+    private val _stateFlow = MutableStateFlow(initialState)
     private val _viewState: MutableState<S> = mutableStateOf(initialState)
     val viewState: State<S> = _viewState
-    val currentState: S get() = viewState.value
+    val currentState: S get() = _stateFlow.value
 
     private val _event: MutableSharedFlow<E> = MutableSharedFlow()
 
@@ -80,6 +83,17 @@ abstract class CoreViewModel<S : ViewState, E : ViewEvent, SF : ViewSideEffect> 
 
     init {
         subscribeToEvents()
+        syncStateToCompose()
+    }
+
+    /**
+     * Syncs the thread-safe StateFlow to the Compose MutableState
+     * so that Compose UI observes state changes via the existing viewState property.
+     */
+    private fun syncStateToCompose() {
+        screenModelScope.launch(Dispatchers.Main) {
+            _stateFlow.collect { _viewState.value = it }
+        }
     }
 
     private fun subscribeToEvents() {
@@ -95,8 +109,7 @@ abstract class CoreViewModel<S : ViewState, E : ViewEvent, SF : ViewSideEffect> 
     }
 
     protected fun setState(reducer: S.() -> S) {
-        val newState = viewState.value.reducer()
-        _viewState.value = newState
+        _stateFlow.update { it.reducer() }
     }
 
     protected fun setEffect(builder: () -> SF) {
