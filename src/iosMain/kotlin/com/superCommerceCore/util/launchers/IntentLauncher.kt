@@ -119,7 +119,6 @@ class IntentLauncher : IIntentLauncher {
     }
 
     override fun launchMessenger(chatToken: String): Boolean {
-        // Try fb-messenger URL scheme
         val urlString = "fb-messenger://user-thread/$chatToken"
         val url = NSURL.URLWithString(urlString) ?: return false
 
