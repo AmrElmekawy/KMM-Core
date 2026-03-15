@@ -16,6 +16,8 @@ open class CoreEnvironment(
     open val tiktokAccessToken: String? = null,
     open val tiktokAppId: String? = null,
     open val tiktokEnabled: Boolean = false,
+    // WebEngage Analytics Configuration
+    open val webEngageEnabled: Boolean = false,
 )
 
 
