@@ -23,6 +23,7 @@ class NavManager {
 
     // Track current screen
     private val _currentScreen = MutableStateFlow<NavDestination?>(null)
+    val currentScreen = _currentScreen.asStateFlow()
 
     fun navigate(
         destination: NavDestination,
