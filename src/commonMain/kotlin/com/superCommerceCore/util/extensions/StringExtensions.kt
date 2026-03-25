@@ -40,7 +40,7 @@ fun String.isValidPassword(): Boolean {
     return this.isNotEmpty() && PasswordValidator.isValid(this)
 }
 
-private val EMAIL_REGEX = Regex("[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,4}")
+private val EMAIL_REGEX = Regex("[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\\.[A-Za-z]{2,}")
 fun String.isValidEmail(): Boolean {
     return !isNullOrEmpty() && EMAIL_REGEX.matches(this.trim())
 }
