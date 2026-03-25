@@ -66,6 +66,8 @@ fun String?.orDoubleDash() = if (this?.isNotEmpty() == true) this else "--"
 
 fun String.takeIfNotEmpty() = this.takeIf { it.isNotEmpty() }
 
+fun String?.takeIfNotNullOrEmpty() = this.takeIf { it.isNotNullOrEmpty() }
+
 fun Char?.orEmpty(): String = this?.toString() ?: ""
 
 fun String.getValidUrl(): String {
