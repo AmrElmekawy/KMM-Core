@@ -41,4 +41,5 @@ object SharedConstants {
     const val KAREEM = "kareem"
 
     const val ETISAL = "etisal"
+    const val WALEED_TARSHOUBY = "waleedtarshouby"
 }

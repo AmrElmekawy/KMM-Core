@@ -14,6 +14,7 @@ import com.superCommerceCore.base.constants.SharedConstants.OTE
 import com.superCommerceCore.base.constants.SharedConstants.SEIF
 import com.superCommerceCore.base.constants.SharedConstants.SHAMS
 import com.superCommerceCore.base.constants.SharedConstants.TARSHOUBY
+import com.superCommerceCore.base.constants.SharedConstants.WALEED_TARSHOUBY
 import com.superCommerceCore.sharedresources.flavors.adamonline.AdamOnlineDarkColorPalette
 import com.superCommerceCore.sharedresources.flavors.adamonline.AdamOnlineLightColorPalette
 import com.superCommerceCore.sharedresources.flavors.almujtama.AlmujtamaDarkColorPalette
@@ -36,6 +37,8 @@ import com.superCommerceCore.sharedresources.flavors.seif.SeifDarkColorPalette
 import com.superCommerceCore.sharedresources.flavors.seif.SeifLightColorPalette
 import com.superCommerceCore.sharedresources.flavors.shams.ShamsDarkColorPalette
 import com.superCommerceCore.sharedresources.flavors.shams.ShamsLightColorPalette
+import com.superCommerceCore.sharedresources.flavors.waleedtarshouby.WaleedTarshoubyDarkColorPalette
+import com.superCommerceCore.sharedresources.flavors.waleedtarshouby.WaleedTarshoubyLightColorPalette
 import com.superCommerceCore.util.extensions.toColor
 
 /**
@@ -95,6 +98,8 @@ private class DynamicColorsPaletteWrapper(
     override val outlineVariant: Color get() = basePalette.outlineVariant
 
     override val background: Color get() = basePalette.background
+
+    override val splashBackground: Color get() = basePalette.splashBackground
 }
 
 /**
@@ -205,6 +210,12 @@ data object ColorsUtil {
                 ShamsDarkColorPalette
             } else {
                 ShamsLightColorPalette
+            }
+
+            flavor.contains(WALEED_TARSHOUBY) -> if (darkTheme) {
+                WaleedTarshoubyDarkColorPalette
+            } else {
+                WaleedTarshoubyLightColorPalette
             }
 
             flavor.contains(TARSHOUBY) -> if (darkTheme) {

@@ -54,6 +54,8 @@ interface ColorsPalette {
     val outlineVariant: Color
 
     val background: Color
+
+    val splashBackground: Color get() = Color(0xFFFFFFFF)
 }
 
 
