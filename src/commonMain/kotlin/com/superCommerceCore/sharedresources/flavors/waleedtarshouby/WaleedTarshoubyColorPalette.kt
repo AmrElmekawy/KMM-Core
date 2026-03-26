@@ -92,7 +92,7 @@ data object WaleedTarshoubyLightColorPalette : ColorsPalette {
     override val background: Color
         get() = Color(light_background)
     override val splashBackground: Color
-        get() = Color(light_onPrimary)
+        get() = Color(light_primary)
 }
 
 data object WaleedTarshoubyDarkColorPalette : ColorsPalette {
