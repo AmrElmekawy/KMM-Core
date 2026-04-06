@@ -195,8 +195,12 @@ fun String.isValidUrl(): Boolean {
 }
 
 fun String.toLocalizedNumber(): String {
-    // Always return English (Western Arabic) numerals regardless of locale
-    return this
+    // Remove .0 decimal (12.0 → 12), keep meaningful decimals (12.20 → 12.20)
+    return if (this.endsWith(".0")) {
+        this.dropLast(2)
+    } else {
+        this
+    }
 }
 
 fun AnnotatedString.toLocalizedNumber(): AnnotatedString {
