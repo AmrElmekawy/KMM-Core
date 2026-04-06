@@ -195,36 +195,13 @@ fun String.isValidUrl(): Boolean {
 }
 
 fun String.toLocalizedNumber(): String {
-    // Converts digits in the string to Arabic if locale is Arabic
-    return if (Locale.current.language == CoreConstants.ARABIC && this.isValidUrl().not()) {
-        this.map {
-            when (it) {
-                in '0'..'9' -> '٠' + (it - '0')
-                '.' -> '٫'
-                else -> it // Leave other characters unchanged
-            }
-        }.joinToString("")
-    } else this /// Return original string if locale is not Arabic
+    // Always return English (Western Arabic) numerals regardless of locale
+    return this
 }
 
 fun AnnotatedString.toLocalizedNumber(): AnnotatedString {
-    // Converts numbers in AnnotatedString to Arabic, keeping styles
-    return buildAnnotatedString {
-        // If there are span styles, convert only the styled ranges
-        this@toLocalizedNumber.spanStyles.forEach { range ->
-            val originalText = this@toLocalizedNumber.text.substring(range.start, range.end)
-            val localizedText = originalText.toLocalizedNumber()
-            withStyle(range.item) {
-                // Append localized text with original style
-                append(localizedText)
-            }
-        }
-
-        // If no styles are present, convert the entire text
-        if (spanStyles.isEmpty()) {
-            append(this@toLocalizedNumber.text.toLocalizedNumber())
-        }
-    }
+    // Always return English (Western Arabic) numerals regardless of locale
+    return this
 }
 
 fun convertDigitsToEnglish(input: String): String {
