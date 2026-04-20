@@ -30,7 +30,7 @@ data class CoreSpacings(
 
     val switchBtnHeight: Dp = 20.dp,
     val switchBtnWidth: Dp = 40.dp,
-    val btnMinHeightSmall: Dp = 44.dp,
+    val btnMinHeightSmall: Dp = 40.dp,
     val btnMinHeightNormal: Dp = 52.dp,
     val btnElevation: Dp = 0.dp,
     val btnPaddingVertical: Dp = 4.dp,
