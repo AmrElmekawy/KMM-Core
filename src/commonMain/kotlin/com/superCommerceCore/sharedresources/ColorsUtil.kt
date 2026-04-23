@@ -7,6 +7,7 @@ import com.superCommerceCore.base.constants.SharedConstants.ALMUJTAMA
 import com.superCommerceCore.base.constants.SharedConstants.ALNAHHAS
 import com.superCommerceCore.base.constants.SharedConstants.ETISAL
 import com.superCommerceCore.base.constants.SharedConstants.KAREEM
+import com.superCommerceCore.base.constants.SharedConstants.KHALIL
 import com.superCommerceCore.base.constants.SharedConstants.MEDICINA
 import com.superCommerceCore.base.constants.SharedConstants.MPC
 import com.superCommerceCore.base.constants.SharedConstants.NAHDETMISR
@@ -38,6 +39,8 @@ import com.superCommerceCore.sharedresources.flavors.seif.SeifDarkColorPalette
 import com.superCommerceCore.sharedresources.flavors.seif.SeifLightColorPalette
 import com.superCommerceCore.sharedresources.flavors.shams.ShamsDarkColorPalette
 import com.superCommerceCore.sharedresources.flavors.shams.ShamsLightColorPalette
+import com.superCommerceCore.sharedresources.flavors.khalil.KhalilDarkColorPalette
+import com.superCommerceCore.sharedresources.flavors.khalil.KhalilLightColorPalette
 import com.superCommerceCore.sharedresources.flavors.waleedtarshouby.WaleedTarshoubyDarkColorPalette
 import com.superCommerceCore.sharedresources.flavors.sally.SallyDarkColorPalette
 import com.superCommerceCore.sharedresources.flavors.sally.SallyLightColorPalette
@@ -249,6 +252,12 @@ data object ColorsUtil {
                 EtisalDarkColorPalette
             } else {
                 EtisalLightColorPalette
+            }
+
+            flavor.contains(KHALIL) -> if (darkTheme) {
+                KhalilDarkColorPalette
+            } else {
+                KhalilLightColorPalette
             }
 
             flavor.contains(SALLY) -> if (darkTheme) {
