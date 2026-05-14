@@ -1,0 +1,1546 @@
+
+^
+	cocoapods
+FBSDKCoreKit
+/FBSDKAppLinkResolverRequestBuildingProtocolMeta
+kotlin
+Any
+kotlinx
+cinterop
+ExperimentalForeignApi
+FBAEMNetworkingProtocol
+
+ObjCObject
+String
+	graphPath
+collections
+Map
+
+parameters
+tokenString
+
+HTTPMethod
+	Function2
+platform
+
+Foundation
+NSError
+Unit
+
+completion
+
+commonizer
+ObjCCallable
+
+ObjCMethod
+encoding
+v56@0:8@16@24@32@40@?48
+selector
+LstartGraphRequestWithGraphPath:parameters:tokenString:HTTPMethod:completion:
+isStret
+startGraphRequestWithGraphPath
+FBSDKAEMManagerMeta
+darwin
+NSObjectMeta
+FBSDKAutoSetupProtocolMeta
+CPointer
+cnames
+structs
+_NSZone
+zone
+FBSDKAEMManager
+@24@0:8^{_NSZone=}16
+allocWithZone:
+
+Deprecated
+message
+)Use constructor or factory method instead
+allocWithZone
+@16@0:8
+new
+alloc
+shared
+ExternalObjCClass
+"FBSDKDialogConfigurationMapBuilder
+	Companion
+&FBSDKDialogConfigurationMapBuilderMeta
+ObjCClassOf
+NSObject
++FBSDKDialogConfigurationMapBuildingProtocol
+ObjCConstructor
+initSelector
+init
+
+designated
+level
+DeprecationLevel
+ERROR
+Use constructor instead
+replaceWith
+ReplaceWith
+imports
+
+expression
+$FBSDKDialogConfigurationMapBuilder()
+internal
+CCall
+ConsumesReceiver
+ReturnsRetained
+List
+rawConfigurations
+
+@24@0:8@16
+1buildDialogConfigurationMapWithRawConfigurations:
+0buildDialogConfigurationMapWithRawConfigurations
+FBSDKTimeSpentData
+FBSDKTimeSpentDataMeta
+&FBSDKSourceApplicationTrackingProtocol
+FBSDKTimeSpentRecordingProtocol
+FBSDKEventLoggingProtocol
+eventLogger
+)FBSDKServerConfigurationProvidingProtocol
+serverConfigurationProvider
+0initWithEventLogger:serverConfigurationProvider:
+Boolean
+calledFromActivateApp
+
+v20@0:8B16
+restore:
+restore
+v16@0:8
+"registerAutoResetSourceApplication
+FBSDKTimeSpentData()
+sourceApplication
+isFromAppLink
+v28@0:8@16B24
+#setSourceApplication:isFromAppLink:
+setSourceApplication
+NSURL
+openURL
+v32@0:8@16@24
+setSourceApplication:openURL:
+suspend
+@32@0:8@16@24
+<FBSDKTimeSpentData(eventLogger, serverConfigurationProvider)
+initWithEventLogger
+FBSDKErrorConfigurationProtocol
+code
+subcode
+FBSDKGraphRequestProtocol
+request
+FBSDKErrorRecoveryConfiguration
+@40@0:8@16@24@32
+-recoveryConfigurationForCode:subcode:request:
+recoveryConfigurationForCode
+FBSDKAppEventsUtilityMeta
+&FBSDKAdvertiserIDProvidingProtocolMeta
+(FBSDKAppEventDropDeterminingProtocolMeta
+-FBSDKAppEventParametersExtractingProtocolMeta
+!FBSDKAppEventsUtilityProtocolMeta
+!FBSDKLoggingNotifyingProtocolMeta
+FBSDKAppEventsUtility
+
+v24@0:8@16
+
+setShared:
+	setShared
+,FBSDKPaymentProductRequestorCreatingProtocol
+StoreKit
+SKPaymentTransaction
+transaction
+FBSDKPaymentProductRequestor
+createRequestorWithTransaction:
+createRequestorWithTransaction
+$FBSDKButtonImpressionLoggingProtocol
+NSObjectProtocol
+impressionTrackingIdentifier
+FBSDKAppEventName
+impressionTrackingEventName
+analyticsParameters
+$FBSDKURLSessionProvidingProtocolMeta
+NSObjectProtocolMeta
+FBSDKButton
+FBSDKButtonMeta
+FBSDKImpressionLoggingButton
+CValue
+CoreGraphics
+CGRect
+frame
+initWithFrame:
+UIKit
+UIAction
+primaryAction
+initWithFrame:primaryAction:
+NSCoder
+coder
+initWithCoder:
+,@56@0:8{CGRect={CGPoint=dd}{CGSize=dd}}16@48
+!FBSDKButton(frame, primaryAction)
+initWithFrame
+	eventName
+$logTapEventWithEventName:parameters:
+logTapEventWithEventName
+CGSize
+size
+title
+!{CGSize=dd}40@0:8{CGSize=dd}16@32
+sizeThatFits:title:
+sizeThatFits
+text
+UIFont
+font
+constrainedSize
+Long
+NSLineBreakMode
+lineBreakMode
+'{CGSize=dd}56@0:8@16@24{CGSize=dd}32q48
+3textSizeForText:font:constrainedSize:lineBreakMode:
+textSizeForText
+FBSDKButton()
+	FBSDKIcon
+icon
+UIColor
+backgroundColor
+highlightedColor
+selectedTitle
+selectedIcon
+selectedColor
+selectedHighlightedColor
+v80@0:8@16@24@32@40@48@56@64@72
+{configureWithIcon:title:backgroundColor:highlightedColor:selectedTitle:selectedIcon:selectedColor:selectedHighlightedColor:
+configureWithIcon
+checkImplicitlyDisabled
+FBSDKButton(coder)
+initWithCoder
+B16@0:8
+isImplicitlyDisabled
+defaultBackgroundColor
+)@48@0:8{CGRect={CGPoint=dd}{CGSize=dd}}16
+FBSDKButton(frame)
+v48@0:8@16@24@32@40
+9configureWithIcon:title:backgroundColor:highlightedColor:
+implicitlyDisabled
+FBSDKBridgeAPIRequest
+FBSDKBridgeAPIRequestMeta
+NSCopyingProtocol
+FBSDKBridgeAPIRequestProtocol
+actionID
+	ObjCClass
+#16@0:8
+class
+FBSDKBridgeAPIRequest()
+NSZone
+copyWithZone:
+copyWithZone
+debugDescription
+FBSDKURLScheme
+scheme
+isProxy
+
+superclass
+description
+ULong
+
+NSUInteger
+Q16@0:8
+hash
+	objcnames
+classes
+Protocol
+	aProtocol
+
+B24@0:8@16
+conformsToProtocol:
+conformsToProtocol
+CPointed
+COpaquePointer
+	aSelector
+
+withObject
+_withObject
+@40@0:8:16@24@32
+&performSelector:withObject:withObject:
+performSelector
+userInfo
+ObjCObjectVar
+errorRef
+@24@0:8^@16
+requestURL:
+
+requestURL
+FBSDKBridgeAPIProtocolType
+protocolType
+
+methodName
+
+B24@0:8:16
+respondsToSelector:
+respondsToSelector
+aClass
+
+B24@0:8#16
+isKindOfClass:
+isKindOfClass
+isMemberOfClass:
+isMemberOfClass
+FBSDKBridgeAPIProtocolProtocol
+protocol
+
+@24@0:8:16
+performSelector:
+object
+isEqual:
+isEqual
+@32@0:8:16@24
+performSelector:withObject:
+$FBSDKErrorRecoveryAttemptingProtocol
+error
+	Function1
+completionHandler
+v32@0:8@16@?24
++attemptRecoveryFromError:completionHandler:
+attemptRecoveryFromError
+-FBSDKAuthenticationTokenProvidingProtocolMeta
+FBSDKAuthenticationToken
+currentAuthenticationToken
+FBSDKTokenCachingProtocol
+
+tokenCache
+setTokenCache:
+setTokenCache
+setCurrentAuthenticationToken:
+setCurrentAuthenticationToken
+ FBSDKUserIDProvidingProtocolMeta
+FBSDKAccessTokenMeta
+NSCopyingProtocolMeta
+NSSecureCodingProtocolMeta
+%FBSDKAccessTokenProvidingProtocolMeta
+%FBSDKTokenStringProvidingProtocolMeta
+FBSDKAccessToken
+isCurrentAccessTokenActive
+currentAccessToken
+*FBSDKGraphRequestConnectionFactoryProtocol
+graphRequestConnectionFactory
+*FBSDKGraphRequestPiggybackManagingProtocol
+graphRequestPiggybackManager
+FBSDKErrorCreatingProtocol
+errorFactory
+`configureWithTokenCache:graphRequestConnectionFactory:graphRequestPiggybackManager:errorFactory:
+configureWithTokenCache
+	Function3
+#FBSDKGraphRequestConnectingProtocol
+FBSDKGraphRequestCompletion
+v24@0:8@?16
+(refreshCurrentAccessTokenWithCompletion:
+'refreshCurrentAccessTokenWithCompletion
+supportsSecureCoding
+setCurrentAccessToken:
+setCurrentAccessToken
+currentAccessTokenIsActive
+!_FBSDKNotificationPostingProtocol
+NSNotificationName
+name
+v40@0:8@16@24@32
+(fb_postNotificationName:object:userInfo:
+fb_postNotificationName
+cancel
+addRequest:completion:
+
+addRequest
+start
+Double
+NSTimeInterval
+timeout
+
+v24@0:8d16
+setTimeout:
+
+setTimeout
+d16@0:8
++FBSDKGraphRequestConnectionDelegateProtocol
+delegate
+setDelegate:
+setDelegate
+MutableList
+requests
+FBSDKLogger
+FBSDKLoggerMeta
+FBSDKLoggingProtocol
+FBSDKLoggingBehavior
+loggingBehavior
+initWithLoggingBehavior:
+contents
+FBSDKLogger(loggingBehavior)
+initWithLoggingBehavior
+FBSDKLogger()
+logEntry
+	logEntry:
+FBSDKUtility
+FBSDKUtilityMeta
+FBSDKUtility()
+!FBSDKEventsProcessingProtocolMeta
+$FBSDKIAPDedupeProcessingProtocolMeta
+FBSDKLoginTooltipMeta
+FBSDKLoginTooltip
+&FBSDKAppURLSchemeProvidingProtocolMeta
+FBSDKUnarchiverProvider
+FBSDKUnarchiverProviderMeta
+ FBSDKUnarchiverProvidingProtocol
+FBSDKUnarchiverProvider()
+FBSDKURLSessionProxyingProtocol
+NSURLRequest
+NSData
+NSURLResponse
+FBSDKURLSessionTaskBlock
+$executeURLRequest:completionHandler:
+executeURLRequest
+NSOperationQueue
+delegateQueue
+setDelegateQueue:
+setDelegateQueue
+invalidateAndCancel
+ FBSDKIntegrityProcessingProtocol
+	parameter
+processIntegrity:
+processIntegrity
+FBSDKAppLinkUtility
+FBSDKAppLinkUtilityMeta
+FBSDKAppLinkUtility()
+FBSDKCrashHandlerProtocol
+clearCrashReportFiles
+FBSDKCrashObservingProtocol
+observer
+addObserver:
+addObserver
+NSException
+	exception
+saveException:
+saveException
+ FBSDKShimGraphRequestInterceptor
+$FBSDKShimGraphRequestInterceptorMeta
+"FBSDKShimGraphRequestInterceptor()
+shouldInterceptRequest:
+shouldInterceptRequest
+%executeWithRequest:completionHandler:
+executeWithRequest
+/FBSDKDialogConfigurationMapBuildingProtocolMeta
+#FBSDKErrorRecoveryConfigurationMeta
+NSSecureCodingProtocol
+recoveryDescription
+optionDescriptions
+FBSDKGraphRequestError
+category
+recoveryActionName
+KinitWithRecoveryDescription:optionDescriptions:category:recoveryActionName:
+!FBSDKErrorRecoveryConfiguration()
+localizedRecoveryDescription
+#localizedRecoveryOptionDescriptions
+encodeWithCoder:
+encodeWithCoder
+&FBSDKErrorRecoveryConfiguration(coder)
+errorCategory
+@48@0:8@16@24Q32@40
+^FBSDKErrorRecoveryConfiguration(description, optionDescriptions, category, recoveryActionName)
+initWithRecoveryDescription
+FBSDKAppEventsStateManagerMeta
+)FBSDKAppEventsStatePersistingProtocolMeta
+FBSDKAppEventsStateManager
+FBSDKAppLinkMeta
+FBSDKAppLinkProtocolMeta
+FBSDKAppLink
+	sourceURL
+targets
+webURL
+FBSDKAppLinkProtocol
+$appLinkWithSourceURL:targets:webURL:
+appLinkWithSourceURL
+FBSDKSettingsProtocolMeta
+FBSDKUserIDProvidingProtocol
+userID
+
+setUserID:
+	setUserID
+0FBSDKContainerViewControllerDelegateProtocolMeta
+FBSDKGateKeeperManager
+FBSDKGateKeeperManagerMeta
+FBSDKGateKeeperManagingProtocol
+FBSDKGateKeeperManager()
+FBSDKAppEventsState
+FBSDKAppEventsStateMeta
+token
+appID
+initWithToken:appID:
+B32@0:8@16@24
+"isCompatibleWithTokenString:appID:
+isCompatibleWithTokenString
+eventDictionary
+
+isImplicit
+withOperationalParameters
+v36@0:8@16B24@28
+.addEvent:isImplicit:withOperationalParameters:
+addEvent
+appEventsState
+addEventsFromAppEventState:
+addEventsFromAppEventState
+FBSDKAppEventsState()
+events
+'FBSDKAppEventsState(tokenString, appID)
+initWithToken
+FBSDKAppEventsState(coder)
+includeImplicitEvents
+
+@20@0:8B16
+CJSONStringForEventsAndOperationalParametersIncludingImplicitEvents:
+BJSONStringForEventsAndOperationalParametersIncludingImplicitEvents
+isCompatibleWithAppEventsState:
+isCompatibleWithAppEventsState
+areAllEventsImplicit
+
+numSkipped
+extractReceiptData
+allEventsImplicit
+FBSDKNetworkErrorCheckerMeta
+%FBSDKNetworkErrorCheckingProtocolMeta
+FBSDKNetworkErrorChecker
+FBSKAdNetworkReportingProtocol
+checkAndRevokeTimer
+event
+isReportingEvent:
+isReportingEvent
+shouldCutoff
+FBSDKMeasurementEventMeta
+$FBSDKAppLinkEventPostingProtocolMeta
+FBSDKMeasurementEvent
+$FBSDKBridgeAPIRequestOpeningProtocol
+url
+FBSDKURLOpeningProtocol
+sender
+UIViewController
+fromViewController
+FBSDKSuccessBlock
+handler
+v48@0:8@16@24@32@?40
+BopenURLWithSafariViewController:sender:fromViewController:handler:
+openURLWithSafariViewController
+useSafariViewController
+FBSDKBridgeAPIResponse
+FBSDKBridgeAPIResponseBlock
+completionBlock
+v44@0:8@16B24@28@?36
+PopenBridgeAPIRequest:useSafariViewController:fromViewController:completionBlock:
+openBridgeAPIRequest
+v40@0:8@16@24@?32
+openURL:sender:handler:
+FBSDKApplicationDelegate
+FBSDKApplicationDelegateMeta
+UIApplication
+application
+options
+B40@0:8@16@24@32
+application:openURL:options:
+initializeSDK
+!FBSDKApplicationObservingProtocol
+removeObserver:
+removeObserver
+FBSDKApplicationDelegate()
+didFinishLaunchingWithOptions
+*application:didFinishLaunchingWithOptions:
+NSUserActivity
+continueUserActivity
+!application:continueUserActivity:
+
+annotation
+B48@0:8@16@24@32@40
+1application:openURL:sourceApplication:annotation:
+(FBSDKConversionValueUpdatingProtocolMeta
+coarseConversionValue
+updateCoarseConversionValue:
+updateCoarseConversionValue
+	NSInteger
+conversionValue
+v32@0:8q16@?24
+0updatePostbackConversionValue:completionHandler:
+updatePostbackConversionValue
+	fineValue
+ SKAdNetworkCoarseConversionValue
+coarseValue
+
+lockWindow
+v44@0:8q16@24B32@?36
+GupdatePostbackConversionValue:coarseValue:lockWindow:completionHandler:
+v40@0:8q16@24@?32
+<updatePostbackConversionValue:coarseValue:completionHandler:
+
+v24@0:8q16
+updateConversionValue:
+updateConversionValue
+0FBSDKIAPFailedTransactionLoggingCreatingProtocol
+(FBSDKIAPFailedTransactionLoggingProtocol
+!createIAPFailedTransactionLogging
+FBSDKWebViewFactory
+FBSDKWebViewFactoryMeta
+FBSDKWebViewProvidingProtocol
+FBSDKWebViewFactory()
+FBSDKWebViewProtocol
+createWebViewWithFrame:
+createWebViewWithFrame§
+ 
+ 
+ 
+
+ 
+
+
+ 
+ 
+	 
+
+ 
+
+ 
+ 
+
+
+ 
+ 
+
+ 
+ 
+  
+!
+" 
+# 
+$ 
+%
+&
+' 
+) 
+, 
+4 
+5 
+ 6 
+7 
+8 
+9 
+: 
+; 
+@ 
+D 
+H
+)I 
+*J 
+*K 
+L 
+Q 
+.6 
+R 
+S 
+T 
+U 
+W 
+Z 
+g 
+o 
+r 
+t 
+x 
+y 
+z 
+{ 
+| 
+} 
+~ 
+Ç 
+É
+BÑ 
+Ü 
+â 
+ä 
+å 
+è 
+ê 
+ë 
+J6 
+í 
+ì 
+î 
+ï
+Oñ 
+ô
+Qö 
+ù 
+O¶ 
+Q≠ 
+∞ 
+Q± 
+∑ 
+Qπ 
+Œ 
+Z6 
+œ 
+– 
+— 
+” 
+◊ 
+€ 
+‡ 
+· 
+‰
+dÂ
+eÊ 
+Î 
+Ï 
+Ù 
+˘ 
+Ö 
+é 
+ê 
+ï 
+ñ 
+ò 
+û 
+ü 
+† 
+° 
+¢ 
+£ 
+§ 
+ß 
+© 
+´ 
+Ø 
+∞ 
+± 
+π 
+∫ 
+√ 
+ƒ 
+  
+Œ 
+– 
+Ñ6 
+— 
+“ 
+” 
+‹ 
+â6 
+› 
+ﬂ 
+‡ 
+· 
+‚ 
+„ 
+‰ 
+ë6 
+Â 
+Ê 
+Ë 
+È 
+Í 
+Î 
+Ï 
+Ô 
+Ù 
+¯ 
+ú6 
+˘ 
+˚ 
+˝ 
+Å 
+Ö 
+¢6 
+Ü 
+å 
+96 
+ç 
+é 
+ë 
+ü 
+† 
+° 
+¢ 
+£ 
+§ 
+® 
+´ 
+¨ 
+∞ 
+± 
+¥6 
+≤ 
+≥ 
+µ 
+∏6 
+∂ 
+’ 
+÷ 
+◊ 
+ÿ 
+ﬁ 
+ﬂ 
+‡ 
+· 
+„ 
+QÂ 
+Á 
+Ì 
+Ó 
+ı 
+»6 
+ˆ 
+Q˜ 
+˝ 
+É 
+â 
+ç 
+Bì 
+ù 
+û 
+† 
+”6 
+° 
+¢ 
+§ "Á 20“
+"ëÁ 20	JÄ020
+20020
+20
+20000HßÄ“
+“
+ (( “
+"≠ó 2020BJS/02(
+00HóÄ“
+“
+ (*(+ “
+-(.J410HóÄ“
+“
+ (0(1 JC20HóÄ“
+“
+ (0(2 “
+-(.J230HóÄ“
+“
+ (0(3 R308XÜÑ“
+“
+"Ü#!20"20 0#"Åó   620$20%:6B “
+“
+&<(=>Ju=0 HóÄ“
+“
+ (0(= “
+6
+?
+0'8A-(BCB(EF(G“
++“
+,JJP002
+M0-HóÄ“
+“
+ (N(O “
+“
+"Ü#/20020.0#"ßó . 620$201202:6B0V03X04“
+“
+&<(Y>B “
+“
+&<(=>J:^02[05HóÄ“
+“
+ (\(] J2`0HóÄ“
+“
+ (_(` Jw=0.HóÄ“
+“
+ (0(= “
+6
+?
+0'8A-(BCB(EF(a“
++“
+,JDf02b0
+2c05HóÄ“
+“
+ (d(e JFf02b0
+2h06HóÄ“
+“
+ (i(j J2k0HóÄ“
+“
+ (_(k JÖn0.2V032X04HóÄ“
+“
+ (l(Y “
+6
+?
+0'8A-(BCB(EF(m“
++“
+,“
+“
+"`Á 720	JPw092p0
+2q0
+2s08HßÄ“
+“
+ (u(v “
+"˝ó :2020;20<20=20>20?BJS/0@2(
+00HóÄ“
+“
+ (*(+ “
+-(.J<Å0230@HóÄ“
+“
+!(	(Ä J410@HóÄ“
+“
+ (0(1 JC20@HóÄ“
+“
+ (0(2 “
+-(.J230@HóÄ“
+“
+ (0(3 R30@8@XÜé“
+“
+"MÁ A20	J=à0D2Ö0CHßÄ“
+“
+!(N	(á “
+"âÁ E20FJ4ã0
+HßÄ“
+“
+!(0	(ã J<ç
+0
+j`GHßÄ“
+“
+!(0	(ç JBé00HßÄ“
+“
+!(0	(é Rã0
+8XÜÑRç
+0
+j`G8XÜÑRé008XÜÑ“
+"Á H20I“
+"Ü#K20L20J0#"∂ó J 620M:6B0ó0P0N“
+“
+&	<(ò>B;ó0P0N	õ0R“
+“
+&	<(ú> B*û0S“
+“
+&	<(ü>B “
+“
+&<(=> Jì¢0J2ó0P0N2	õ0RHóÄ“
+“
+"	(†	(ú “
+7
+?
+0'8A-(BCB(E	F(°“
++“
+,J[•02£
+0
+j`G200HóÄ“
+“
+!(i	(§ JS´0T0N2ß0T0N2®0
+HóÄ“
+“
+"	(©	(™ Jiµ0T0N2¨0
+2Æ0U2Ø0T0N2≤0Vj`WHóÄ“
+“
+"	(≥	(¥ Jv=0JHóÄ“
+“
+ (0(= “
+7
+?
+0'8A-(BCB(E	F(∂“
++“
+,Jç¬02	∏0X2	®0
+2	∫0Y2	ª0Y2	º0
+2	Ω0X2	æ0Y2	ø0YHóÄ“
+“
+"	(¿	(¡ J4√0HóÄ“
+“
+!(_	(√ JÉ≈0J2û0SHóÄ“
+“
+!(N	(ü “
+7
+?
+0'8A-(BCB(E	F(ƒ“
++“
+,J5«05HóÄ“
+“
+"	(∆	(« J4»0YHóÄ“
+“
+!(0	(» Jà¢0J2ó0P0NHóÄ“
+“
+"	(…	(ò “
+7
+?
+0'8A-(BCB(E	F( “
++“
+,Ja¬02	∏0X2	®0
+2	∫0Y2	ª0YHóÄ“
+“
+"	(À	(Ã RÕ058XÜÑ“
+“
+"Ü#[20\20Z0#"˙ó Z 620$20]20^:6B “
+“
+&<(=>J4“0
+HóÄ“
+“
+!(0	(“ J7’0_HóÄ“
+“
+"	(‘	(’ Jx=0ZHóÄ“
+“
+ (0(= “
+7
+?
+0'8A-(BCB(E	F(÷“
++“
+,JMŸ02(0j``0HóÄ“
+“
+!(*	(ÿ “
+,J6⁄0
+HóÄ“
+“
+!(0	(⁄ J<‹
+0
+j`aHóÄ“
+“
+!(0	(‹ J@00HóÄ“
+“
+ (0( J5›05HóÄ“
+“
+"	(∆	(› J7ﬁ0_HóÄ“
+“
+"	(‘	(ﬁ J6ﬂ0
+HóÄ“
+“
+!(0	(ﬂ J9„0bj`cHóÄ“
+“
+"	(‚	(„ J@Í052	Á0fHóÄ“
+“
+"	(Ë	(È JfÚ02Ì0g0j`h2	Ó02	Ô0HóÄ“
+“
+"	(	(Ò JBÛ00HóÄ“
+“
+!(0	(Û JP¯062ı
+00i0HóÄ“
+“
+"	(ˆ	(˜ J5˙0jHóÄ“
+“
+"	(‚	(˙ J6˚0
+HóÄ“
+“
+!(0	(˚ JN˛052Ì0g0j`hHóÄ“
+“
+"	(¸	(˝ J@Ç052	ˇ0_HóÄ“
+“
+"	(Ä	(Å J@Ñ052	ˇ0_HóÄ“
+“
+"	(Ä	(É J6Ü0kHóÄ“
+“
+!(0	(Ü JPÚ02Ì0g0j`hHóÄ“
+“
+"	(á	(à J@ã052	â0HóÄ“
+“
+"	(Ë	(ä J[Ú02Ì0g0j`h2	Ó0HóÄ“
+“
+"	(å	(ç R008XÜÑRÛ008XÜÑ“
+“
+"cÁ l20	JSî02è02ë0500mHßÄ“
+“
+"	(í	(ì “
+"¶Á n20J6ó0oHßÄ“
+“
+!(0	(ó J?õ02	ô0pHßÄ“
+“
+!(	(ö J?ù02	ó0oHßÄ“
+“
+!(	(ú J6ô0pHßÄ“
+“
+!(0	(ô Ró0o8@XÜéRô0p8@XÜé“
+"Á q20“
+"‡ó r2020s20I20t20u20vBJS/0w2(
+00HóÄ“
+“
+ (*(+ “
+-(.J5•05HóÄ“
+“
+"	(∆	(• J?õ02	ô0pHóÄ“
+“
+!(	(ö J410wHóÄ“
+“
+ (0(1 J6¶0wHóÄ“
+“
+!(0	(¶ JC20wHóÄ“
+“
+ (0(2 “
+-(.JYÆ02ô0p2®0x2™0y2¨0zHóÄ“
+“
+"	(À	(≠ Jc¥02,(0|0000{j`}HóÄ“
+“
+"	(≤	(≥ J40
+HóÄ“
+“
+ (0( J5µ05HóÄ“
+“
+"	(∆	(µ J6ô0pHóÄ“
+“
+!(0	(ô J?∑02	¶0wHóÄ“
+“
+!(	(∂ R∏058XÜÑ“
+“
+"xÁ ~20	Jhæ02ª
+0
+j`2	â02Û00HßÄ“
+“
+"	(º	(Ω “
+"ÁÁ |20	J4ø0HßÄ“
+“
+!(_	(ø Jk¡02s082,(0|0000{j`}HßÄ“
+“
+"	(í	(¿ J4¬0HßÄ“
+“
+!(_	(¬ JD»02≈0Äj`ÅHßÄ“
+“
+"	(∆	(« J;≈0Äj`ÅHßÄ“
+“
+"	(…	(≈ J@Õ02
+À0ÇHßÄ“
+“
+!(	(Ã J=œ00ÉHßÄ“
+“
+!(0	(œ J7À0ÇHßÄ“
+“
+!(0	(À R≈0Äj`Å8@XÜéRÀ0Ç8@XÜéRœ00É8XÜÑ“
+"Ü#Ö20Ü2	0Ñ0#"≤ó Ñ 620$20á:6B “
+“
+&<(=>B3‘0
+j`à“
+“
+&	<(’>J=‘0
+j`àHóÄ“
+“
+!(0	(‘ J4÷0
+HóÄ“
+“
+!(0	(÷ Jãÿ0Ñ2‘0
+j`àHóÄ“
+“
+!(N	(’ “
+7
+?
+0'8A-(BCB(E	F(◊“
++“
+,Jy=0ÑHóÄ“
+“
+ (0(= “
+7
+?
+0'8A-(BCB(E	F(Ÿ“
++“
+,J=⁄02⁄0
+HóÄ“
+“
+!(	(€ “
+“
+"Ü#ä20ã2	0â0#"∂ó â 620$:6B “
+“
+&<(=>Jy=0âHóÄ“
+“
+ (0(= “
+7
+?
+0'8A-(BCB(E	F(ﬁ“
++“
+,“
+“
+"Á å20“
+"Á ç20“
+"Îó é20BJT/0è2(
+00HóÄ“
+“
+ (*(+ “
+-(.J510èHóÄ“
+“
+ (0(1 JD20èHóÄ“
+“
+ (0(2 “
+-(.“
+“
+"Á ê20“
+"Ü#í20ì2	0ë0#"˛ó ë 620$20î:6B “
+“
+&<(=>Jy=0ëHóÄ“
+“
+ (0(= “
+7
+?
+0'8A-(BCB(E	F(Á“
++“
+,J7’0_HóÄ“
+“
+"	(‘	(’ J6⁄0
+HóÄ“
+“
+!(0	(⁄ J5›05HóÄ“
+“
+"	(∆	(› J7ﬁ0_HóÄ“
+“
+"	(‘	(ﬁ J6ﬂ0
+HóÄ“
+“
+!(0	(ﬂ J@Í052	Á0fHóÄ“
+“
+"	(Ë	(È J9„0bj`cHóÄ“
+“
+"	(‚	(„ JfÚ02Ì0g0j`h2	Ó02	Ô0HóÄ“
+“
+"	(	(Ò J@Ç052	ˇ0_HóÄ“
+“
+"	(Ä	(Å JN˛052Ì0g0j`hHóÄ“
+“
+"	(¸	(˝ J@Ñ052	ˇ0_HóÄ“
+“
+"	(Ä	(É JPÚ02Ì0g0j`hHóÄ“
+“
+"	(á	(à J@ã052	â0HóÄ“
+“
+"	(Ë	(ä J[Ú02Ì0g0j`h2	Ó0HóÄ“
+“
+"	(å	(ç “
+“
+"∆Á ï20	JpÓ02s0ñ20ë+0ó0ò000{j`ôHßÄ“
+“
+"	(í	(Ì J@Ú02
+0öHßÄ“
+“
+!(	(Ò J70öHßÄ“
+“
+!(0	( J4Û0HßÄ“
+“
+!(_	(Û R0ö8@XÜé“
+"ΩÁ á20	J=‘0
+j`àHßÄ“
+“
+!(0	(‘ J4÷0
+HßÄ“
+“
+!(0	(÷ JQÿ0á2‘0
+j`àHßÄ“
+“
+!(N	(’ “
++“
+,J=⁄02⁄0
+HßÄ“
+“
+!(	(€ R‘0
+j`à8XÜÑR÷0
+8XÜÑ“
+"QÁ õ20	J@˜052	ı0
+HßÄ“
+“
+"	(Ë	(ˆ “
+"Ü#ù20û2	0ú0#"∂ó ú 620$:6B “
+“
+&<(=>Jy=0úHóÄ“
+“
+ (0(= “
+7
+?
+0'8A-(BCB(E	F(˙“
++“
+,“
+“
+"≈Á ü20	J4¸0HßÄ“
+“
+!(_	(¸ J>Ä02˛0†HßÄ“
+“
+!(	(ˇ J>Ñ02Ç0°HßÄ“
+“
+!(	(É “
+"Ü#£20§2	0¢0#"Êó ¢ 620$:6B “
+“
+&<(=>Jw=0¢HóÄ“
+“
+ (0(= “
+7
+?
+0'8A-(BCB(E	F(á“
++“
+,J>â052s0ñHóÄ“
+“
+"	(Ë	(à Jpã02s0ñ20ë+0ó0ò000{j`ôHóÄ“
+“
+"	(í	(ä “
+“
+"Ïó "2020•BJS/0 2(
+00HóÄ“
+“
+ (*(+ “
+-(.J410 HóÄ“
+“
+ (0(1 JC20 HóÄ“
+“
+ (0(2 “
+-(.“
+“
+"Ü#¶20ß2090#"ùó 9 620$20]20®:6B*û0S“
+“
+&	<(ü>B “
+“
+&<(=> BNè0
+ê0-í0bj`©ì0
+“
+“
+&	<(î>Jx=09HóÄ“
+“
+ (0(= “
+7
+?
+0'8A-(BCB(E	F(ï“
++“
+,JMŸ02(0j``0HóÄ“
+“
+!(*	(ÿ “
+,J4ñ0
+HóÄ“
+“
+!(0	(ñ J8ó0-HóÄ“
+“
+!(0	(ó J=ô02û0SHóÄ“
+“
+!(	(ò JÉ≈092û0SHóÄ“
+“
+!(N	(ü “
+7
+?
+0'8A-(BCB(E	F(ö“
++“
+,J:õ0bj`©HóÄ“
+“
+"	(‚	(õ J4ì0
+HóÄ“
+“
+!(0	(ì J¶û092ﬂ0
+2ê0-2í0bj`©2ì0
+HóÄ“
+“
+"	(ú	(î “
+7
+?
+0'8A-(BCB(E	F(ù“
++“
+,Rõ0bj`©8XÜÑRó0-8XÜÑRì0
+8XÜÑRñ0
+8XÜÑ“
+“
+"¥ó ™2020´BJT/0¨2(
+00HóÄ“
+“
+ (*(+ “
+-(.J510¨HóÄ“
+“
+ (0(1 JD20¨HóÄ“
+“
+ (0(2 “
+-(.J330¨HóÄ“
+“
+ (0(3 R30¨8XÜÑ“
+“
+" ó ≠2020ÆBJT/0Ø2(
+00HóÄ“
+“
+ (*(+ “
+-(.J510ØHóÄ“
+“
+ (0(1 JX™0∞2	•062¶0-2	ß06HóÄ“
+“
+!(u	(© JD20ØHóÄ“
+“
+ (0(2 “
+-(.“
+“
+"Á ;20“
+"Á ±20“
+"õÁ ≤20	J6≠0
+HßÄ“
+“
+!(0	(≠ J?Ø02	≠0
+HßÄ“
+“
+!(	(Æ R≠0
+8@XÜé“
+"Á ≥20I“
+"Ü#µ20∂2	0¥0#"ªó ¥ 620$20∑:6B “
+“
+&<(=>Jy=0¥HóÄ“
+“
+ (0(= “
+7
+?
+0'8A-(BCB(E	F(¥“
++“
+,“
+“
+"Ü#π20∫2	0∏0#"Îó ∏ 620$20]20®:6B7	∑0
+	∏0
+“
+“
+&	<(π>B*û0S“
+“
+&	<(ü>B “
+“
+&<(=> JFº0520
+2∏0
+HóÄ“
+“
+"	(∫	(ª Jj¬02Ω002æ052ø00HóÄ“
+“
+"	(¿	(¡ J>≈02√0∏HóÄ“
+“
+!(	(ƒ Jy=0∏HóÄ“
+“
+ (0(= “
+7
+?
+0'8A-(BCB(E	F(∆“
++“
+,JMŸ02(0j``0HóÄ“
+“
+!(*	(ÿ “
+,J8«0-HóÄ“
+“
+!(0	(« Jé…0∏20
+2	∏0
+HóÄ“
+“
+!(l	(π “
+7
+?
+0'8A-(BCB(E	F(»“
++“
+,J4∏0
+HóÄ“
+“
+!(0	(∏ J=ô02û0SHóÄ“
+“
+!(	(ò JÑ≈0∏2û0SHóÄ“
+“
+!(N	(ü “
+7
+?
+0'8A-(BCB(E	F( “
++“
+,J20
+HóÄ“
+“
+ (0( JJŒ002À05HóÄ“
+“
+"	(Ã	(Õ JA–052
+√0∏HóÄ“
+“
+"	(Ë	(œ J5—05HóÄ“
+“
+"	(∆	(— J9“0bj`cHóÄ“
+“
+"	(‚	(“ J4”0
+HóÄ“
+“
+!(0	(” R‘058XÜÑR0
+8XÜÑR“0bj`c8XÜÑR«0-8XÜÑR∏0
+8XÜÑ“
+“
+"ó ª2020ºBJT/0Ω2(
+00HóÄ“
+“
+ (*(+ “
+-(.J510ΩHóÄ“
+“
+ (0(1 JD20ΩHóÄ“
+“
+ (0(2 “
+-(.“
+“
+"ºÁ æ20	J4Ÿ0HßÄ“
+“
+!(_	(Ÿ J>‹052⁄0
+HßÄ“
+“
+"	(Ë	(€ J5›05HßÄ“
+“
+"	(∆	(› “
+"ó ø2020¿BJT/0¡2(
+00HóÄ“
+“
+ (*(+ “
+-(.J510¡HóÄ“
+“
+ (0(1 JD20¡HóÄ“
+“
+ (0(2 “
+-(.“
+“
+"ÛÁ ¬20	J|Î02‚062
+‰0√2
+Ê0ƒ2$Ë05000j`≈HßÄ“
+“
+"	(È	(Í JsÚ02s0$2Ï052
+Ê0ƒ2Ô0∆00mj`«HßÄ“
+“
+"	(	(Ò Joh02‚062
+‰0√2$Ë05000j`≈HßÄ“
+“
+"	(Û	(Ù “
+"Ü#…20 2	0»0#"Àó » 620$:6B “
+“
+&<(=>J\¯052¯0À2h062˘00HóÄ“
+“
+"	(˙	(˚ J4¸0HóÄ“
+“
+!(_	(¸ J>ˇ02˛0ÃHóÄ“
+“
+!(	(˛ Jy=0»HóÄ“
+“
+ (0(= “
+7
+?
+0'8A-(BCB(E	F(Ä“
++“
+,JV¯052¯0À2Å00HóÄ“
+“
+"	(∫	(Ç J>Ä02˛0ÃHóÄ“
+“
+!(	(ˇ JI¯052¯0À2Ñ0ÕHóÄ“
+“
+"	(∫	(Ö J\¯052¯0À2h062b0
+2	Ü0HóÄ“
+“
+"	(á	(à “
+“
+"⁄Á Œ20J=å02ä0
+HßÄ“
+“
+!(	(ã J\ë02é0Vj`œ2ë000mHßÄ“
+“
+"	(è	(ê Jwë02í0Vj`œ2î0
+j`–2ï052ë000mHßÄ“
+“
+"	(ñ	(ó Jnë02í0Vj`œ2î0
+j`–2ë000mHßÄ“
+“
+"	(ò	(ô JCú02é0Vj`œHßÄ“
+“
+"	(ö	(õ “
+"FÁ —20	J5ü0“HßÄ“
+“
+!(0	(ü “
+"–Á 120	J2`0HßÄ“
+“
+ (_(` JDf02b0
+2c05HßÄ“
+“
+ (d(e JFf02b0
+2h06HßÄ“
+“
+ (i(j “
+"Ü#‘20’2	0”0#"Äó ” 620$20÷:6B “
+“
+&<(=>Jw=0”HóÄ“
+“
+ (0(= “
+7
+?
+0'8A-(BCB(E	F(£“
++“
+,JE¶0◊2ó0P0NHóÄ“
+“
+"	(…	(• “
+“
+‡
+ Í
+cocoapods.FBSDKCoreKitÚ
+f! /.7:AEHKJ[Zlnqr~|ÖÑäâåçéêíëïáõùúü£¢"¶9™≠;±≤≥µ¥π∏ªæø¬…»Œ—1‘”

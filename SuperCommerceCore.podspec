@@ -9,8 +9,6 @@ Pod::Spec.new do |spec|
     spec.vendored_frameworks      = 'build/cocoapods/framework/superCommerceCore.framework'
     spec.libraries                = 'c++'
     spec.ios.deployment_target    = '14.1'
-    spec.dependency 'FBSDKCoreKit'
-    spec.dependency 'FBSDKLoginKit'
     if !Dir.exist?('build/cocoapods/framework/superCommerceCore.framework') || Dir.empty?('build/cocoapods/framework/superCommerceCore.framework')
         raise "
         Kotlin framework 'superCommerceCore' doesn't exist yet, so a proper Xcode project can't be generated.

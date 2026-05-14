@@ -41,14 +41,6 @@ kotlin {
             baseName = Configs.CORE_APP_FRAMEWORK_NAME
         }
         xcodeConfigurationToNativeBuildType["Debug"] = NativeBuildType.RELEASE
-
-        // Facebook SDK Pods
-        pod("FBSDKCoreKit") {
-            extraOpts += listOf("-compiler-option", "-fmodules")
-        }
-        pod("FBSDKLoginKit") {
-            extraOpts += listOf("-compiler-option", "-fmodules")
-        }
     }
 
     sourceSets {
@@ -122,9 +114,6 @@ kotlin {
                 api(KmmDependencies.Util.ANDROID_CROPPER)
                 api(KmmDependencies.KOTOR.ANDROID)
                 api(KmmDependencies.KOTOR.OKHTTP)
-
-                // Facebook Login SDK
-                api(KmmDependencies.Facebook.ANDROID_LOGIN)
             }
         }
 

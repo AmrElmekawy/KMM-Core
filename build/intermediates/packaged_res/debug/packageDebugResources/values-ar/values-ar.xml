@@ -1,0 +1,30 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="cancel">إلغاء</string>
+    <string name="choose_from_library">اختر من المكتبة</string>
+    <string name="confirm">تأكيد</string>
+    <string name="error">خطأ</string>
+    <string name="error_connection">لا يوجد اتصال بالإنترنت</string>
+    <string name="error_occured">نواجه صعوبات تقنية. يرجى المحاولة مرة أخرى لاحقًا.</string>
+    <string name="hi_good_day">مرحبًا، يوم سعيد</string>
+    <string name="maximum_allowed_date_is_s">أقصى تاريخ مسموح به هو: %s</string>
+    <string name="maximum_allowed_time_is_s">أقصى وقت مسموح به هو: %s</string>
+    <string name="minimum_allowed_date_is_s">أقل تاريخ مسموح به هو: %s</string>
+    <string name="minimum_allowed_time_is_s">أقل وقت مسموح به هو: %s</string>
+    <string name="network_available">الشبكة متاحة</string>
+    <string name="no_internet_connection_check_connection">يبدو أن هناك مشكلة في اتصالك بالإنترنت. </string>
+    <string name="no_results">لا توجد نتائج</string>
+    <string name="ok">حسنًا</string>
+    <string name="oops">عذرًا!</string>
+    <string name="remove_current_photo">إزالة الصورة الحالية</string>
+    <string name="retry">إعادة المحاولة</string>
+    <string name="search_here">ابحث هنا...</string>
+    <string name="server_taking_too_long">يبدو أن الخادم يستغرق وقتًا طويلاً للرد، يرجى المحاولة مرة أخرى لاحقًا. </string>
+    <string name="session_expired">انتهت الجلسة</string>
+    <string name="something_went_wrong">حدث خطأ ما</string>
+    <string name="something_went_wrong_try_again">حدث خطأ ما، يرجى المحاولة مرة أخرى لاحقًا. </string>
+    <string name="take_photo">التقط صورة</string>
+    <string name="toolbar_edit_icon">أيقونة تحرير شريط الأدوات</string>
+    <string name="try_again">حاول مرة أخرى</string>
+    <string name="your_session_expired_login_again">انتهت جلستك، يرجى تسجيل الدخول مرة أخرى. </string>
+</resources>

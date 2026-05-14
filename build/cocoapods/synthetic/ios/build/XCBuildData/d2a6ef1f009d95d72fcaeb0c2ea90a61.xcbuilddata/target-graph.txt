@@ -1,0 +1,9 @@
+Target dependency graph (4 targets)
+Target 'FBSDKLoginKit' in project 'Pods'
+➜ Explicit dependency on target 'FBSDKCoreKit' in project 'Pods'
+Target 'FBSDKCoreKit' in project 'Pods'
+➜ Explicit dependency on target 'FBAEMKit' in project 'Pods'
+➜ Explicit dependency on target 'FBSDKCoreKit_Basics' in project 'Pods'
+Target 'FBAEMKit' in project 'Pods'
+➜ Explicit dependency on target 'FBSDKCoreKit_Basics' in project 'Pods'
+Target 'FBSDKCoreKit_Basics' in project 'Pods' (no dependencies)
