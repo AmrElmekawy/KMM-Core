@@ -1,1457 +1,0 @@
-
-∆é
-	cocoapods
-FBSDKCoreKit
-&FBSDKApplicationActivatingProtocolMeta
-kotlinx
-cinterop
-	ObjCClass
-ObjCObjectMeta
-ExternalObjCClass
-protocolGetter
-;kniprot_cocoapods_FBSDKCoreKit64_FBSDKApplicationActivating
-ExperimentalForeignApi
-"FBSDKApplicationActivatingProtocol
-
-ObjCObject
-kotlin
-Unit
-
-ObjCMethod
-selector
-activateApp
-encoding
-v16@0:8
-isStret
-.FBSDKApplicationLifecycleObservingProtocolMeta
-Ckniprot_cocoapods_FBSDKCoreKit65_FBSDKApplicationLifecycleObserving
-*FBSDKApplicationLifecycleObservingProtocol
-/startObservingApplicationLifecycleNotifications
-(FBSDKApplicationStateSettingProtocolMeta
-=kniprot_cocoapods_FBSDKCoreKit66_FBSDKApplicationStateSetting
-$FBSDKApplicationStateSettingProtocol
-platform
-UIKit
-UIApplicationState
-state
-setApplicationState:
-
-v24@0:8q16
-setApplicationState
- FBSDKUserIDProvidingProtocolMeta
-5kniprot_cocoapods_FBSDKCoreKit67_FBSDKUserIDProviding
-FBSDKUserIDProvidingProtocol
-String
-userID
-@16@0:8
-
-setUserID:
-
-v24@0:8@16
-	setUserID
-value
-+FBSDKDeviceInformationProvidingProtocolMeta
-@kniprot_cocoapods_FBSDKCoreKit68_FBSDKDeviceInformationProviding
-'FBSDKDeviceInformationProvidingProtocol
-
-storageKey
-encodedDeviceInfo
-carrierName
-setCarrierName:
-setCarrierName
-timeZoneAbbrev
-setTimeZoneAbbrev:
-setTimeZoneAbbrev
-timeZoneName
-setTimeZoneName:
-setTimeZoneName
-bundleIdentifier
-setBundleIdentifier:
-setBundleIdentifier
-longVersion
-setLongVersion:
-setLongVersion
-shortVersion
-setShortVersion:
-setShortVersion
-
-sysVersion
-setSysVersion:
-setSysVersion
-machine
-setMachine:
-
-setMachine
-language
-setLanguage:
-setLanguage
-ULong
-	coreCount
-Q16@0:8
-setCoreCount:
-
-v24@0:8Q16
-setCoreCount
-Double
-CoreGraphics
-CGFloat
-width
-d16@0:8
-	setWidth:
-
-v24@0:8d16
-setWidth
-height
-
-setHeight:
-	setHeight
-density
-setDensity:
-
-setDensity
-%FBSDKApplicationObservingProtocolMeta
-:kniprot_cocoapods_FBSDKCoreKit69_FBSDKApplicationObserving
-!FBSDKApplicationObservingProtocol
-UIApplication
-application
-applicationDidBecomeActive:
-applicationDidBecomeActive
-applicationWillResignActive:
-applicationWillResignActive
-applicationDidEnterBackground:
-applicationDidEnterBackground
-collections
-Map
-Any
-didFinishLaunchingWithOptions
-Boolean
-*application:didFinishLaunchingWithOptions:
-B32@0:8@16@24
-
-Foundation
-NSURL
-openURL
-sourceApplication
-
-annotation
-1application:openURL:sourceApplication:annotation:
-B48@0:8@16@24@32@40
-FBSDKAppLinkProtocolMeta
--kniprot_cocoapods_FBSDKCoreKit70_FBSDKAppLink
-FBSDKAppLinkProtocol
-	sourceURL
-List
-targets
-webURL
-isBackToReferrer
-B16@0:8
-backToReferrer
-FBSDKAppLinkTargetProtocolMeta
-url
-
-appStoreId
-appName
-FBSDKAppLinkTargetProtocol
-(appLinkTargetWithURL:appStoreId:appName:
-@40@0:8@16@24@32
-appLinkTargetWithURL
-3kniprot_cocoapods_FBSDKCoreKit71_FBSDKAppLinkTarget
-URL
- FBSDKAppLinkCreatingProtocolMeta
-5kniprot_cocoapods_FBSDKCoreKit72_FBSDKAppLinkCreating
-FBSDKAppLinkCreatingProtocol
-;createAppLinkWithSourceURL:targets:webURL:isBackToReferrer:
-@44@0:8@16@24@32B40
-createAppLinkWithSourceURL
-$FBSDKAppLinkEventPostingProtocolMeta
-9kniprot_cocoapods_FBSDKCoreKit73_FBSDKAppLinkEventPosting
- FBSDKAppLinkEventPostingProtocol
-name
-args
-"postNotificationForEventName:args:
-v32@0:8@16@24
-postNotificationForEventName
-/FBSDKAppLinkResolverRequestBuildingProtocolMeta
-Dkniprot_cocoapods_FBSDKCoreKit74_FBSDKAppLinkResolverRequestBuilding
-+FBSDKAppLinkResolverRequestBuildingProtocol
-urls
-FBSDKGraphRequestProtocol
-requestForURLs:
-
-@24@0:8@16
-requestForURLs
-getIdiomSpecificField
-!FBSDKAppLinkResolvingProtocolMeta
-darwin
-NSObjectProtocolMeta
-6kniprot_cocoapods_FBSDKCoreKit75_FBSDKAppLinkResolving
-FBSDKAppLinkResolvingProtocol
-NSObjectProtocol
-	Function2
-FBSDKAppLink
-NSError
-FBSDKAppLinkBlock
-handler
-appLinkFromURL:handler:
-v32@0:8@16@?24
-appLinkFromURL
-&FBSDKAppLinkTargetCreatingProtocolMeta
-;kniprot_cocoapods_FBSDKCoreKit76_FBSDKAppLinkTargetCreating
-"FBSDKAppLinkTargetCreatingProtocol
-.createAppLinkTargetWithURL:appStoreId:appName:
-createAppLinkTargetWithURL
-FBSDKAppLinkURLProtocolMeta
-0kniprot_cocoapods_FBSDKCoreKit77_FBSDKAppLinkURL
-FBSDKAppLinkURLProtocol
-appLinkExtras
-#FBSDKAppLinkURLCreatingProtocolMeta
-8kniprot_cocoapods_FBSDKCoreKit78_FBSDKAppLinkURLCreating
-FBSDKAppLinkURLCreatingProtocol
-createAppLinkURLWithURL:
-createAppLinkURLWithURL
-(FBSDKInfoDictionaryProvidingProtocolMeta
-=kniprot_cocoapods_FBSDKCoreKit79_FBSDKInfoDictionaryProviding
-$FBSDKInfoDictionaryProvidingProtocol
-key
-fb_objectForInfoDictionaryKey:
-fb_objectForInfoDictionaryKey
-fb_infoDictionary
-fb_bundleIdentifier
-)FBSDKAppStoreReceiptProvidingProtocolMeta
->kniprot_cocoapods_FBSDKCoreKit80_FBSDKAppStoreReceiptProviding
-%FBSDKAppStoreReceiptProvidingProtocol
-appStoreReceiptURL
-&FBSDKAppURLSchemeProvidingProtocolMeta
-;kniprot_cocoapods_FBSDKCoreKit81_FBSDKAppURLSchemeProviding
-"FBSDKAppURLSchemeProvidingProtocol
-validateURLSchemes
-appURLScheme
-!FBSDKProfileProvidingProtocolMeta
-FBSDKProfile
-currentProfile
-newValue
-setCurrentProfile:
-setCurrentProfile
-fetchCachedProfile
-6kniprot_cocoapods_FBSDKCoreKit82_FBSDKProfileProviding
-FBSDKProfileProvidingProtocol
-$FBSDKURLSessionProvidingProtocolMeta
-9kniprot_cocoapods_FBSDKCoreKit83_FBSDKURLSessionProviding
- FBSDKURLSessionProvidingProtocol
-NSURLRequest
-request
-	Function3
-NSData
-NSURLResponse
-completionHandler
-FBSDKNetworkTaskProtocol
-)fb_dataTaskWithRequest:completionHandler:
-@32@0:8@16@?24
-fb_dataTaskWithRequest
-FBSDKNetworkTaskProtocolMeta
-1kniprot_cocoapods_FBSDKCoreKit84_FBSDKNetworkTask
-	fb_resume
-	fb_cancel
-Long
-NSURLSessionTaskState
-fb_state
-q16@0:8
-"FBSDKBridgeAPIProtocolProtocolMeta
-7kniprot_cocoapods_FBSDKCoreKit85_FBSDKBridgeAPIProtocol
-FBSDKBridgeAPIProtocolProtocol
-actionID
-scheme
-
-methodName
-
-parameters
-CPointer
-ObjCObjectVar
-error
-:requestURLWithActionID:scheme:methodName:parameters:error:
-@56@0:8@16@24@32@40^@48
-requestURLWithActionID
-queryParameters
-BooleanVarOf
-
-BooleanVar
-	cancelled
->responseParametersForActionID:queryParameters:cancelled:error:
-@48@0:8@16@24^B32^@40
-responseParametersForActionID
-"FBSDKInternalURLOpenerProtocolMeta
-7kniprot_cocoapods_FBSDKCoreKit86_FBSDKInternalURLOpener
-FBSDKInternalURLOpenerProtocol
-canOpenURL:
-
-B24@0:8@16
-
-canOpenURL
-options
-	Function1
-"openURL:options:completionHandler:
-v40@0:8@16@24@?32
-!FBSDKBridgeAPIRequestProtocolMeta
-NSCopyingProtocolMeta
-6kniprot_cocoapods_FBSDKCoreKit87_FBSDKBridgeAPIRequest
-FBSDKBridgeAPIRequestProtocol
-NSCopyingProtocol
-errorRef
-requestURL:
-@24@0:8^@16
-
-requestURL
-FBSDKBridgeAPIProtocolType
-protocolType
-protocol
-)FBSDKBridgeAPIRequestCreatingProtocolMeta
->kniprot_cocoapods_FBSDKCoreKit88_FBSDKBridgeAPIRequestCreating
-%FBSDKBridgeAPIRequestCreatingProtocol
-userInfo
-GbridgeAPIRequestWithProtocolType:scheme:methodName:parameters:userInfo:
-@56@0:8Q16@24@32@40@48
- bridgeAPIRequestWithProtocolType
-FBSDKURLOpeningProtocolMeta
-FBSDKURLOpeningProtocol
-
-makeOpener
-0kniprot_cocoapods_FBSDKCoreKit89_FBSDKURLOpening
-forApplication
-7canOpenURL:forApplication:sourceApplication:annotation:
-isAuthenticationURL:
-isAuthenticationURL
-shouldStopPropagationOfURL:
-shouldStopPropagationOfURL
-(FBSDKBridgeAPIRequestOpeningProtocolMeta
-=kniprot_cocoapods_FBSDKCoreKit90_FBSDKBridgeAPIRequestOpening
-$FBSDKBridgeAPIRequestOpeningProtocol
-NSObject
-useSafariViewController
-UIViewController
-fromViewController
-FBSDKBridgeAPIResponse
-FBSDKBridgeAPIResponseBlock
-completionBlock
-PopenBridgeAPIRequest:useSafariViewController:fromViewController:completionBlock:
-v44@0:8@16B24@28@?36
-openBridgeAPIRequest
-sender
-FBSDKSuccessBlock
-BopenURLWithSafariViewController:sender:fromViewController:handler:
-v48@0:8@16@24@32@?40
-openURLWithSafariViewController
-openURL:sender:handler:
-(FBSDKImpressionLoggerFactoryProtocolMeta
-=kniprot_cocoapods_FBSDKCoreKit91_FBSDKImpressionLoggerFactory
-$FBSDKImpressionLoggerFactoryProtocol
-FBSDKAppEventName
-	eventName
-FBSDKImpressionLoggingProtocol
-"makeImpressionLoggerWithEventName:
-!makeImpressionLoggerWithEventName
-"FBSDKImpressionLoggingProtocolMeta
-7kniprot_cocoapods_FBSDKCoreKit92_FBSDKImpressionLogging
-
-identifier
-'logImpressionWithIdentifier:parameters:
-logImpressionWithIdentifier
-(FBSDKButtonImpressionLoggingProtocolMeta
-=kniprot_cocoapods_FBSDKCoreKit93_FBSDKButtonImpressionLogging
-$FBSDKButtonImpressionLoggingProtocol
-analyticsParameters
-impressionTrackingEventName
-impressionTrackingIdentifier
-%FBSDKClientTokenProvidingProtocolMeta
-:kniprot_cocoapods_FBSDKCoreKit94_FBSDKClientTokenProviding
-!FBSDKClientTokenProvidingProtocol
-clientToken
-0FBSDKContainerViewControllerDelegateProtocolMeta
-Ekniprot_cocoapods_FBSDKCoreKit95_FBSDKContainerViewControllerDelegate
-,FBSDKContainerViewControllerDelegateProtocol
-FBSDKContainerViewController
-viewController
-animated
-$viewControllerDidDisappear:animated:
-v28@0:8@16B24
-viewControllerDidDisappear
-(FBSDKConversionValueUpdatingProtocolMeta
-	NSInteger
-conversionValue
-updateConversionValue:
-updateConversionValue
-coarseConversionValue
-updateCoarseConversionValue:
-updateCoarseConversionValue
-0updatePostbackConversionValue:completionHandler:
-v32@0:8q16@?24
-updatePostbackConversionValue
-	fineValue
-StoreKit
- SKAdNetworkCoarseConversionValue
-coarseValue
-<updatePostbackConversionValue:coarseValue:completionHandler:
-v40@0:8q16@24@?32
-
-lockWindow
-GupdatePostbackConversionValue:coarseValue:lockWindow:completionHandler:
-v44@0:8q16@24B32@?36
-=kniprot_cocoapods_FBSDKCoreKit96_FBSDKConversionValueUpdating
-$FBSDKConversionValueUpdatingProtocol
-/FBSDKDialogConfigurationMapBuildingProtocolMeta
-Dkniprot_cocoapods_FBSDKCoreKit97_FBSDKDialogConfigurationMapBuilding
-+FBSDKDialogConfigurationMapBuildingProtocol
-rawConfigurations
-1buildDialogConfigurationMapWithRawConfigurations:
-0buildDialogConfigurationMapWithRawConfigurations
--FBSDKDomainConfigurationProvidingProtocolMeta
-Bkniprot_cocoapods_FBSDKCoreKit98_FBSDKDomainConfigurationProviding
-)FBSDKDomainConfigurationProvidingProtocol
-FBSDKDomainConfiguration
-cachedDomainConfiguration
-FBSDKSettingsProtocol
-settings
-FBSDKDataPersistingProtocol
-	dataStore
- FBSDKGraphRequestFactoryProtocol
-graphRequestFactory
-*FBSDKGraphRequestConnectionFactoryProtocol
-graphRequestConnectionFactory
-RconfigureWithSettings:dataStore:graphRequestFactory:graphRequestConnectionFactory:
-v48@0:8@16@24@32@40
-configureWithSettings
-	Function0
-FBSDKDomainConfigurationBlock
-+loadDomainConfigurationWithCompletionBlock:
-v24@0:8@?16
-*loadDomainConfigurationWithCompletionBlock
-Set
-	domainSet
-processInvalidDomainsIfNeeded:
-processInvalidDomainsIfNeeded
-(FBSDKErrorRecoveryAttemptingProtocolMeta
-=kniprot_cocoapods_FBSDKCoreKit99_FBSDKErrorRecoveryAttempting
-$FBSDKErrorRecoveryAttemptingProtocol
-+attemptRecoveryFromError:completionHandler:
-attemptRecoveryFromError
-FBSDKFileManagingProtocolMeta
-3kniprot_cocoapods_FBSDKCoreKit100_FBSDKFileManaging
-FBSDKFileManagingProtocol
-path
-withIntermediateDirectories
-
-attributes
-Ffb_createDirectoryAtPath:withIntermediateDirectories:attributes:error:
-B44@0:8@16B24@28^@36
-fb_createDirectoryAtPath
-fb_fileExistsAtPath:
-fb_fileExistsAtPath
-fb_removeItemAtPath:error:
-B32@0:8@16^@24
-fb_removeItemAtPath
-#fb_contentsOfDirectoryAtPath:error:
-@32@0:8@16^@24
-fb_contentsOfDirectoryAtPath
-#FBSDKFileDataExtractingProtocolMeta
-NSDataReadingOptions
-(fb_dataWithContentsOfFile:options:error:
-@40@0:8@16Q24^@32
-fb_dataWithContentsOfFile
-9kniprot_cocoapods_FBSDKCoreKit101_FBSDKFileDataExtracting
-FBSDKFileDataExtractingProtocol
-FBSDKErrorReportingProtocolMeta
-5kniprot_cocoapods_FBSDKCoreKit102_FBSDKErrorReporting
-FBSDKErrorReportingProtocol
-enable
-	errorCode
-NSErrorDomain
-errorDomain
-message
-saveError:errorDomain:message:
-v40@0:8q16@24@32
-	saveError
-"FBSDKFeatureExtractingProtocolMeta
-viewHierarchy
-
-FloatVarOf
-Float
-FloatVar
-getDenseFeatures:
-^f24@0:8@16
-getDenseFeatures
-text
-withScreenName
-getTextFeature:withScreenName:
-@32@0:8@16@24
-getTextFeature
-
-useCaseKey
-loadRulesForKey:
-loadRulesForKey
-8kniprot_cocoapods_FBSDKCoreKit103_FBSDKFeatureExtracting
-FBSDKFeatureExtractingProtocol
-%FBSDKRulesFromKeyProviderProtocolMeta
-;kniprot_cocoapods_FBSDKCoreKit104_FBSDKRulesFromKeyProvider
-!FBSDKRulesFromKeyProviderProtocol
-useCase
-getRulesForKey:
-getRulesForKey
-4FBSDKGraphErrorRecoveryProcessorDelegateProtocolMeta
-Jkniprot_cocoapods_FBSDKCoreKit105_FBSDKGraphErrorRecoveryProcessorDelegate
-0FBSDKGraphErrorRecoveryProcessorDelegateProtocol
- FBSDKGraphErrorRecoveryProcessor
-	processor
-
-didRecover
--processorDidAttemptRecovery:didRecover:error:
-v36@0:8@16B24@28
-processorDidAttemptRecovery
- processorWillProcessError:error:
-processorWillProcessError
-'FBSDKNotificationDeliveringProtocolMeta
-=kniprot_cocoapods_FBSDKCoreKit106_FBSDKNotificationDelivering
-#FBSDKNotificationDeliveringProtocol
-observer
-CPointed
-COpaquePointer
-NSNotificationName
-object
-$fb_addObserver:selector:name:object:
-v48@0:8@16:24@32@40
-fb_addObserver
-NSOperationQueue
-queue
-NSNotification
-
-usingBlock
-.fb_addObserverForName:object:queue:usingBlock:
-@48@0:8@16@24@32@?40
-fb_addObserverForName
-fb_removeObserver:
-fb_removeObserver
-5FBSDKIntegrityParametersProcessorProviderProtocolMeta
-Kkniprot_cocoapods_FBSDKCoreKit107_FBSDKIntegrityParametersProcessorProvider
-1FBSDKIntegrityParametersProcessorProviderProtocol
-)FBSDKAppEventsParameterProcessingProtocol
-integrityParametersProcessor
- setIntegrityParametersProcessor:
-setIntegrityParametersProcessor
-$FBSDKIntegrityProcessingProtocolMeta
-:kniprot_cocoapods_FBSDKCoreKit108_FBSDKIntegrityProcessing
- FBSDKIntegrityProcessingProtocol
-	parameter
-processIntegrity:
-processIntegrity
-FBSDKURLHostingProtocolMeta
-1kniprot_cocoapods_FBSDKCoreKit109_FBSDKURLHosting
-FBSDKURLHostingProtocol
-host
-*appURLWithHost:path:queryParameters:error:
-@48@0:8@16@24@32^@40
-appURLWithHost
-
-hostPrefix
-5facebookURLWithHostPrefix:path:queryParameters:error:
-facebookURLWithHostPrefix
-FBSDKKeychainStoreProtocolMeta
-4kniprot_cocoapods_FBSDKCoreKit110_FBSDKKeychainStore
-FBSDKKeychainStoreProtocol
-stringForKey:
-stringForKey
-dictionaryForKey:
-dictionaryForKey
-forKey
-CoreFoundation
-	CFTypeRef
-accessibility
-setString:forKey:accessibility:
-B40@0:8@16@24^v32
-	setString
-#setDictionary:forKey:accessibility:
-setDictionary
-'FBSDKKeychainStoreProvidingProtocolMeta
-=kniprot_cocoapods_FBSDKCoreKit111_FBSDKKeychainStoreProviding
-#FBSDKKeychainStoreProvidingProtocol
-service
-accessGroup
-+createKeychainStoreWithService:accessGroup:
-createKeychainStoreWithService
-'FBSDKSuggestedEventsIndexerProtocolMeta
-=kniprot_cocoapods_FBSDKCoreKit112_FBSDKSuggestedEventsIndexer
-#FBSDKSuggestedEventsIndexerProtocol
-FBSDKMutableCopyingProtocolMeta
-NSMutableCopyingProtocolMeta
-5kniprot_cocoapods_FBSDKCoreKit113_FBSDKMutableCopying
-FBSDKMutableCopyingProtocol
-NSMutableCopyingProtocol
-mutableCopy
-internal
-CCall
-ReturnsRetained
-%FBSDKNetworkErrorCheckingProtocolMeta
-;kniprot_cocoapods_FBSDKCoreKit114_FBSDKNetworkErrorChecking
-!FBSDKNetworkErrorCheckingProtocol
-isNetworkError:
-isNetworkError
-FBSDKObjectDecodingProtocolMeta
-5kniprot_cocoapods_FBSDKCoreKit115_FBSDKObjectDecoding
-FBSDKObjectDecodingProtocol
-aClass
-decodeObjectOfClass:forKey:
-@32@0:8#16@24
-decodeObjectOfClass
-classes
-decodeObjectOfClasses:forKey:
-decodeObjectOfClasses
-FBSDKPasteboardProtocolMeta
-1kniprot_cocoapods_FBSDKCoreKit116_FBSDKPasteboard
-FBSDKPasteboardProtocol
-pasteboardType
-dataForPasteboardType:
-dataForPasteboardType
-data
-forPasteboardType
-setData:forPasteboardType:
-setData
-_isGeneralPasteboard
-(FBSDKProductsRequestCreatingProtocolMeta
->kniprot_cocoapods_FBSDKCoreKit117_FBSDKProductsRequestCreating
-$FBSDKProductsRequestCreatingProtocol
-identifiers
-FBSDKProductsRequestProtocol
-createWithProductIdentifiers:
-createWithProductIdentifiers
- FBSDKProductsRequestProtocolMeta
-6kniprot_cocoapods_FBSDKCoreKit118_FBSDKProductsRequest
-cancel
-start
-!SKProductsRequestDelegateProtocol
-delegate
-setDelegate:
-setDelegate
-0FBSDKPaymentProductRequestorCreatingProtocolMeta
-Fkniprot_cocoapods_FBSDKCoreKit119_FBSDKPaymentProductRequestorCreating
-,FBSDKPaymentProductRequestorCreatingProtocol
-SKPaymentTransaction
-transaction
-FBSDKPaymentProductRequestor
-createRequestorWithTransaction:
-createRequestorWithTransaction
- FBSDKSettingsLoggingProtocolMeta
-6kniprot_cocoapods_FBSDKCoreKit120_FBSDKSettingsLogging
-FBSDKSettingsLoggingProtocol
-logWarnings
-logIfSDKSettingsChanged
-recordInstall
-"FBSKAdNetworkReportingProtocolMeta
-8kniprot_cocoapods_FBSDKCoreKit121_FBSKAdNetworkReporting
-FBSKAdNetworkReportingProtocol
-shouldCutoff
-event
-isReportingEvent:
-isReportingEvent
-checkAndRevokeTimer
-FBSDKURLOpenerProtocolMeta
-0kniprot_cocoapods_FBSDKCoreKit122_FBSDKURLOpener
-FBSDKURLOpenerProtocol
-$FBSDKUnarchiverProvidingProtocolMeta
-createSecureUnarchiverFor:
-createSecureUnarchiverFor
-createInsecureUnarchiverFor:
-createInsecureUnarchiverFor
-:kniprot_cocoapods_FBSDKCoreKit123_FBSDKUnarchiverProviding
- FBSDKUnarchiverProvidingProtocol
-"FBSDKWebDialogDelegateProtocolMeta
-8kniprot_cocoapods_FBSDKCoreKit124_FBSDKWebDialogDelegate
-FBSDKWebDialogDelegateProtocol
-FBSDKWebDialog
-	webDialog
-didCompleteWithResults
-!webDialog:didCompleteWithResults:
-didFailWithError
-webDialog:didFailWithError:
-webDialogDidCancel:
-webDialogDidCancel
-&FBSDKWebDialogViewDelegateProtocolMeta
-<kniprot_cocoapods_FBSDKCoreKit125_FBSDKWebDialogViewDelegate
-"FBSDKWebDialogViewDelegateProtocol
-FBSDKWebDialogView
-webDialogView
-%webDialogView:didCompleteWithResults:
-webDialogView:didFailWithError:
-webDialogViewDidCancel:
-webDialogViewDidCancel
-webDialogViewDidFinishLoad:
-webDialogViewDidFinishLoad
-!FBSDKWebViewProvidingProtocolMeta
-7kniprot_cocoapods_FBSDKCoreKit126_FBSDKWebViewProviding
-FBSDKWebViewProvidingProtocol
-CValue
-CGRect
-frame
-FBSDKWebViewProtocol
-createWebViewWithFrame:
-)@48@0:8{CGRect={CGPoint=dd}{CGSize=dd}}16
-createWebViewWithFrame
-FBSDKWebViewProtocolMeta
-.kniprot_cocoapods_FBSDKCoreKit127_FBSDKWebView
-WebKit
-WKNavigation
-loadRequest:
-loadRequest
-stopLoading
-WKNavigationDelegateProtocol
-navigationDelegate
-setNavigationDelegate:
-setNavigationDelegate
-&{CGRect={CGPoint=dd}{CGSize=dd}}16@0:8
-	setFrame:
-)v48@0:8{CGRect={CGPoint=dd}{CGSize=dd}}16
-setFrame
-bounds
-
-setBounds:
-	setBoundsß
- 
- 
- 
-
-
- 
- 
- 
-
- 
- 
- 
-
- 
- 
- 
- 
- 
- 
-
-
- 
-# 
-% 
-& 
-- 
-/ 
-M 
-S 
-T
-U 
-a 
-c 
-d 
-l
-!m 
-n 
-p 
-s
-%t 
-z 
-| 
-!~ 
-Ñ 
-à 
-é 
-ê 
-î 
-ñ 
-ú 
-û 
-† 
-• 
-¶
-4ß 
-© 
-4™ 
-´ 
-¨ 
-%≠ 
-Æ 
-≥ 
-µ 
-∏ 
-∫ 
-º 
-æ 
-¡ 
-√ 
-… 
-À 
-Õ 
-œ 
-“ 
-” 
-⁄ 
-€ 
-› 
-%ﬁ 
-‡ 
-%· 
-%‚ 
-‰ 
-Ë 
-Ï 
-%Ì 
- 
-Ú 
-˜ 
-¯ 
-˛ 
-ˇ 
-Ñ 
-Ü 
-ã 
-é 
-%è 
-ë 
-%í 
-ó 
-ö 
-ú 
-° 
-¢ 
-´ 
-≠ 
-4Æ 
-∞ 
-≤ 
-≥ 
-π 
-æ 
-¿ 
-¡ 
-√ 
-∆ 
-À 
-Õ 
-— 
-” 
-’ 
-◊ 
-ÿ 
-ﬁ 
-4ﬂ 
-Í
-|Î 
-Û 
-Ù 
-ˆ 
-˙ 
-¸ 
-˝ 
-ˇ 
-Å 
-É 
-Ö 
-ä 
-ã 
-!è 
-ì 
-ï 
-ò 
-ö 
-© 
-%™ 
-Ø 
-∞ 
-≤ 
-%µ 
-ª 
-Ω 
-æ 
-ø 
-Ã 
-Õ 
-œ 
-” 
-’ 
-÷ 
-ﬁ 
-‡ 
-‚ 
-„ 
-%‰ 
-%È 
-%Î 
-Ú 
-Ù 
-ı 
-˘ 
-˚ 
-ˇ 
-Å 
-â 
-ã 
-ë
-Øí 
-ô 
-õ 
-† 
-¢ 
-£ 
-%§ 
-¶ 
-%ß 
-©
-π™ 
-∫´ 
-¨ 
-Æ 
-± 
-≥ 
-ª 
-Ω 
-∆ 
-» 
-  
-Õ 
-|— 
-’ 
-◊ 
-|ÿ 
-⁄ 
-› 
-ﬂ 
-„ 
-Â 
-Î 
-Ì 
-Ó 
-Ù 
-ı 
-˜ 
-¯ 
-Ä 
-Ç 
-É 
-ã 
-ç 
-é 
-è 
-ë 
-ï 
-ó
-ﬂò 
-ﬂú " g20j`“
-(	“
-"Ig	20
-J+0H'“
- (( “
-(	“
-" g20j`“
-(“
-"Ig20
-J+0H'“
- (( “
-(“
-" g20j`“
-(“
-"Qg20
-J3"020H'“
- ( (! “
-(“
-" g20j`“
-($“
-"Âg20
-J-'0H'“
- ('(( J5+02'0H'“
- ()(* Ra'02,08«@«XÜä ('(( í ()(* “
-($“
-" g20j`“
-(.“
-"õg20
-J+00H'“
- (0(( J-10H'“
- (1(( J-20H'“
- (2(( J540220H'“
- (3(* J-50H'“
- (5(( J570250H'“
- (6(* J-80H'“
- (8(( J5:0280H'“
- (9(* J-;0H'“
- (;(( J5=02;0H'“
- (<(* J->0H'“
- (>(( J5@02>0H'“
- (?(* J-A0H'“
- (A(( J5C02A0H'“
- (B(* J-D0H'“
- (D(( J5F02D0H'“
- (E(* J-G0H'“
- (G(( J5I02G0H'“
- (H(* J-J0H'“
- (J(( J5L02J0H'“
- (K(* J+N0H'“
- (N(O J3R02N0H'“
- (P(Q J/V0j`H'“
- (V(W J7Z02
-V0j`H'“
- (X(Y J/[0j`H'“
- ([(W J7]02
-[0j`H'“
- (\(Y J/^0j`H'“
- (^(W J7`02
-^0j`H'“
- (_(Y R,008«ä (0(( R.108«ä (1(( Ra202,08«@«XÜä (2(( í (3(* Ra502,08«@«XÜä (5(( í (6(* Ra802,08«@«XÜä (8(( í (9(* Ra;02,08«@«XÜä (;(( í (<(* Ra>02,08«@«XÜä (>(( í (?(* RaA02,08«@«XÜä (A(( í (B(* RaD02,08«@«XÜä (D(( í (E(* RaG02,08«@«XÜä (G(( í (H(* RaJ02,08«@«XÜä (J(( í (K(* R]N02,08«@«XÜä (N(O í (P(Q ReV0j`2
-,0j`8«@«XÜä (V(W í (X(Y Re[0j`2
-,0j`8«@«XÜä ([(W í (\(Y Re^0j`2
-,0j`8«@«XÜä (^(W í (_(Y “
-(.“
-" g20j`“
-(b“
-"›g20
-J5g02e0 H“
- (f(* J5i02e0 H“
- (h(* J5k02e0 H“
- (j(* JIe0$2e0 2o0#0"H“
- (q(r JOe0$2e0 2u0&2v02w0#H“
- (x(y “
-(b“
-" g'20j`“
-({“
-"¢g(20
-J-}0&H'“
- (}(( J/0)H'“
- ((( J/Ä0&H'“
-!	(Ä(( J.Å0$H'“
-"	(Å	(Ç R.}0&8«ä (}(( R00)8«ä ((( R0Ä0&8«ä!	(Ä(( R/É0$8«ä"	(Å	(Ç “
-({“
-"pg*20j`JMã0+2	Ö0&2	Ü02á0H'“
-"	(â	(ä “
-	(å“
-"¬g+20
-J/ç0&H'“
-!	(ç(( J/Ü0H'“
-!	(Ü(( J-á0H'“
-!	(á(( R0ç0&8«ä!	(ç(( R0Ü08«ä!	(Ü(( R.á08«ä!	(á(( “
-	(å“
-"!g,20j`“
-	(è“
-"wg-20
-JXì0(2}0&2
-0)2	Ä0&2Å0$H'“
-"	(ë	(í “
-	(è“
-"!g.20j`“
-	(ï“
-"kg/20
-JLõ02ó02ò0#0"H'“
-"	(ô	(ö “
-	(ï“
-"!g020j`“
-	(ù“
-"ãg120
-J;£022ü0)H'“
-"	(°	(¢ J/§0H'“
-!	(§(( “
-	(ù“
-"g3205“
-	(®“
-"}g6207J^≤02Ö0&2%Ø 090:008j`;H'“
-"	(∞	(± “
-	(®“
-"!g<20j`“
-	(¥“
-"lg=20
-JM∑0+2	Ö0&2	Ü02á0H'“
-"	(∂	(ä “
-	(¥“
-"!g>20j`“
-	(π“
-"òg?20
-J;ª0#0"H'“
-!	(ª(( R<ª0#0"8«ä!	(ª(( “
-	(π“
-"!g@20j`“
-	(Ω“
-"VgA20
-J7¿0?2Ö0&H'“
-"	(ø	(¢ “
-	(Ω“
-"!gB20j`“
-	(¬“
-"∆gC20
-J9∆0#2ƒ0H'“
-"	(≈	(¢ J;«0#0"H'“
-!	(«(( J/»0H'“
-!	(»(( “
-	(¬“
-"!gD20j`“
-	( “
-"ÄgE20
-J/Ã0&H'“
-!	(Ã(( R0Ã0&8«ä!	(Ã(( “
-	( “
-"!gF20j`“
-	(Œ“
-"´gG20
-J-–0H'“
-!	(–( J-—0H'“
-!	(—(( R.—08«ä!	(—(( “
-	(Œ“
-"ΩgH20j`J/‘0IH'“
-!	(‘(( J8◊02	’0IH'“
-!	(÷(* J/ÿ0IH'“
-!	(ÿ(( “
-	(Ÿ“
-"gJ20
-“
-	(Ÿ“
-"gK205“
-	(‹“
-"}gL207J^Á0Q2ﬂ0M2%„ 0O0P0:00NH'“
-"	(Â	(Ê “
-	(‹“
-"gR205“
-	(È“
-"ØgQ207J-Í0H'“
-!	(Í( J-Î0H'“
-!	(Î( J2Ó0Sj`TH'“
-"	(Ó	(Ô “
-	(È“
-"gU205“
-	(Ò“
-"©gV207Jy¸0&2Û02Ù02ı02ˆ0#0"2˘
-0:0X0WH'“
-"	(˙	(˚ JéÉ0#0"2Û02˝0#0"2Ä0$0Yj`Z0W2˘
-0:0X0WH'“
-"	(Å	(Ç “
-	(Ò“
-"!g[20j`“
-	(Ö“
-"∫g\20
-J7â0$2Ö0&H'“
-"	(á	(à Jbu02Ö0&2ä0#0"2„0$00]H'“
-"	(å	(ç “
-	(Ö“
-"!g^20520_“
-	(ê“
-"œg`20720aJIñ0&2ì
-0:0X0WH'“
-"	(î	(ï J-Ù0H'“
-!	(Ù(( J-Û0H'“
-!	(Û(( J/ı0H'“
-!	(ı(( J-ò0bH'“
-!	(ò(O J/ô0VH'“
-!	(ô(( R.Ù08«ä!	(Ù(( R.Û08«ä!	(Û(( R0ı08«ä!	(ı(( R.ò0b8«ä!	(ò(O R0ô0V8«ä!	(ô(( “
-	(ê“
-"!gc20j`“
-	(õ“
-"ögd20
-J{†0`2ò0b2Ù02	ı02ˆ0#0"2ù0#0"H'“
-"	(û	(ü “
-	(õ“
-"Lge205J-£0fH“
-!	(£(( “
-	(§“
-"gf207JSe0$2e0 2u0&2v02w0#H'“
- (x(y JUâ0$2Ö0&2	•0 2v02w0#H'“
-!	(¶(y J3g02e0 H'“
- (f(* J7®0$2Ö0&H'“
-"	(ß	(à J7™0$2Ö0&H“
-"	(©	(à “
-	(§“
-"!gg20j`“
-	(¨“
-"Âgh20
-Jj∑02ﬂ0i2Ø0$2	±0j2¥0k00]j`lH'“
-"	(µ	(∂ Jrº02Ö0&2	∏0f2	±0j2#Ø0$0:008j`mH'“
-"	(∫	(ª Jfu02Ö0&2	∏0f2#Ø0$0:008j`mH'“
-"	(Ω	(ç “
-	(¨“
-"!gn20j`“
-	(ø“
-"^go20
-J?≈0q2¬
-0j`pH'“
-"	(ƒ	(¢ “
-	(ø“
-"!gr20j`“
-	(«“
-"mgq20
-JN 02»02ˆ0#0"H'“
-"	(…	(ö “
-	(«“
-"gs205“
-	(Ã“
-"Êgt207J;Œ0#0"H'“
-!	(Œ(( J5œ
-0j`pH'“
-!	(œ(( J-–0H'“
-!	(–(( R<Œ0#0"8«ä!	(Œ(( R6œ
-0j`p8«ä!	(œ(( R.–08«ä!	(–(( “
-	(Ã“
-"!gu20j`“
-	(““
-"Ägv20
-J/‘0H'“
-!	(‘(( R0‘08«ä!	(‘(( “
-	(““
-"gw205“
-	(÷“
-"_gx207J@›02Ÿ0y2⁄0$H'“
-"	(€	(‹ “
-	(÷“
-"¬gz20j`J:‚02‡0Sj`{H'“
-!	(·(! J6Â02„0H'“
-!	(‰(* JTË02‡0Sj`{2„0:00]H'“
-"	(Ê	(Á JeË02È0Sj`{2Ï
-0j`}2„0:00]H'“
-"	(Ì	(Ó JnË02È0Sj`{2Ï
-0j`}2Ô0$2„0:00]H'“
-"	(	(Ò “
-	(Ú“
-"g~20
-“
-	(Ú“
-"!g20j`“
-	(ı“
-"ggÄ20
-JG˘0#0"2˜0)H'“
-"	(¯	(¢ “
-	(ı“
-""gÅ20j`“
-	(˚“
-"¨gÇ20
-J.˛0ÉH'“
-!	(˛(( JVâ02Ä0Ñ2Ç0Ö2Ñ0Ü2Ü0áH'“
-"	(á	(à JGé02¥00àj`âH'“
-"	(å	(ç J;í02ê0äH'“
-!	(ë(* “
-	(˚“
-""gã20j`“
-	(î“
-"lgå20
-JLó02˘0:2„0$00]H'“
-"	(ñ	(± “
-	(î“
-""gç20j`“
-	(ô“
-"Ògé20
-Jp†0$2õ02ú0$2ù0#0"2˘
-0:0X0WH'“
-"	(û	(ü J7¢0$2õ0H'“
-"	(°	(à JP•0$2õ02˘
-0:0X0WH'“
-"	(£	(§ JT®0)2õ02˘
-0:0X0WH'“
-"	(¶	(ß “
-	(ô“
-"Ñgè20j`J`≠0O2õ02ä0j`ê2˘
-0:0X0WH'“
-"	(´	(¨ “
-	(Æ“
-"gë20
-“
-	(Æ“
-""gí20j`“
-	(±“
-"ßgì20
-J-≥0H'“
-!	(≥( JX∫02¥0Sj`{2∂0j`î2	∑0H'“
-"	(∏	(π “
-	(±“
-"ˆgï20j`JX¬0ó0ñj`ò0W2º0#0"H'“
-"	(¿	(¡ J@«02√02ƒ0H'“
-"	(≈	(∆ J6 02»0H'“
-!	(…(* “
-	(À“
-"gô20
-“
-	(À“
-""gö20j`“
-	(Œ“
-"egõ20
-JE“0#0"2–0H'“
-"	(—	(¢ “
-	(Œ“
-"gú205“
-	(‘“
-"∞gù207JL€02◊0û2ÿ0$2	˘0:H'“
-"	(Ÿ	(⁄ JB›0$2◊0û2	˘0:H“
-!	(‹(r “
-	(‘“
-""gü20j`“
-	(ﬂ“
-"∑g†20
-JnË02·0#20°0Wj`¢2ó0j`£2	Â0#H'“
-"	(Ê	(Á JoÔ072ó0j`£2	Â0#2
-Í0§2Ï0•00]H'“
-"	(Ì	(Ó J6Ò02·0#H'“
-!	((* “
-	(ﬂ“
-""g¶20j`“
-	(Û“
-"Ûgß20
-J0ˆ0®H'“
-!	(ˆ(( J9¯02
-ˆ0®H'“
-!	(˜(* Rfˆ0®2	,0®8«@«XÜä!	(ˆ(( í!	(˜(* “
-	(Û“
-""g©20j`“
-	(˙“
-"Yg™20
-J9˛0$2	¸0H'“
-"	(˝	(à “
-	(˙“
-""g´20j`“
-	(Ä“
-"Çg¨20
-JpÖ0&2Ç02õ02˝0#0"2˘
-0:0X0WH'“
-"	(É	(Ñ Jpà0&2Ü02õ02˝0#0"2˘
-0:0X0WH'“
-"	(á	(Ñ “
-	(Ä“
-""g≠20j`“
-	(ä“
-"ËgÆ20
-J9ç02ƒ0H'“
-"	(å	(¢ JEè0#0"2ƒ0H'“
-"	(é	(¢ J\ñ0$2,02ê02ì0°0Wj`∞H'“
-"	(î	(ï Jhò0$2,0#0"2ê02ì0°0Wj`∞H'“
-"	(ó	(ï “
-	(ä“
-""g±20j`“
-	(ö“
-"cg≤20
-JCü0Æ2ú02	ù0H'“
-"	(û	(∆ “
-	(ö“
-""g≥20j`“
-	(°“
-"Mg¥20
-J-≥0H'“
-!	(≥( “
-	(°“
-"'gµ20_20520∂“
-	(•“
-"\g∑20a20720∏J3®0#H'“
-!	(®(( “
-ª“
-	(•“
-""gº20j`“
-	(≠“
-"YgΩ20
-J9∞0$2	˘0:H'“
-"	(Ø	(à “
-	(≠“
-"gæ205“
-	(≤“
-"´gø207JB∑0#2¥02ê0H'“
-"	(µ	(∂ JG∫0#2∏0ä2ê0H'“
-"	(π	(∆ “
-	(≤“
-""g¿20j`“
-	(º“
-"€g¡20
-J9¿0O2æ0H'“
-"	(ø	(¢ J@ƒ02¡0O2¬0H'“
-"	(√	(ö J-ó0H'“
-!	(ó(( J.≈0$H'“
-"	(≈	(Ç R.ó08«ä!	(ó(( R/≈0$8«ä"	(≈	(Ç “
-	(º“
-""g¬20j`“
-	(«“
-"]g√20
-J=Ã0ƒ2…0äH'“
-"	(À	(¢ “
-	(«“
-""g≈20j`“
-	(Œ“
-"—gƒ20
-J-œ0H'“
-!	(œ( J-–0H'“
-!	(–( J0“0∆H'“
-!	(“(( J9‘02
-“0∆H'“
-!	(”(* Rf“0∆2	,0∆8«@«XÜä!	(“(( í!	(”(* “
-	(Œ“
-""g«20j`“
-	(÷“
-"Yg»20
-J9‹0 2Ÿ0…H'“
-"	(€	(¢ “
-	(÷“
-""gÀ20j`“
-	(ﬁ“
-"´gÃ20
-J-‡0H'“
-!	(‡( J-·0H'“
-!	(·( J-‚0H'“
-!	(‚( “
-	(ﬁ“
-""gÕ20j`“
-	(‰“
-"∂gŒ20
-J.Ê0$H'“
-"	(Ê	(Ç J7È0$2Á0H'“
-"	(Ë	(à J-Í0H'“
-!	(Í( “
-	(‰“
-""gœ20j`“
-	(Ï“
-"˙g–20
-Jfu02Ö0&2	∏0f2#Ø0$0:008j`mH'“
-"	(Ω	(ç Jrº02Ö0&2	∏0f2	±0j2#Ø0$0:008j`mH'“
-"	(∫	(ª “
-	(Ï“
-"íg—205J80ø2¡0OH'“
-"	(Ô	(¢ J8Ú0ø2¡0OH'“
-"	(Ò	(¢ “
-	(Û“
-"g“207“
-	(Û“
-""g”20j`“
-	(ˆ“
-"Èg‘20
-JM˘02˘0’2˙0#0"H'“
-"	(˚	(ö JA˘02˘0’2¸0:H'“
-"	(˝	(ö J7ˇ02˘0’H'“
-!	(˛(* “
-	(ˆ“
-"g÷205“
-	(Å“
-"¢g◊207JMÑ02Ñ0ÿ2˙0#0"H'“
-"	(Ö	(ö JAÑ02Ñ0ÿ2¸0:H'“
-"	(Ü	(ö J7à02Ñ0ÿH'“
-!	(á(* J7ä02Ñ0ÿH'“
-!	(â(* “
-	(Å“
-""gŸ20j`“
-	(å“
-"`g⁄20
-J@î0›2ê
-0‹0€H'“
-"	(í	(ì “
-	(å“
-""gﬁ20j`“
-	(ñ“
-"∏g›20
-J:ö0‡2ﬂ0MH'“
-"	(ô	(¢ J-õ0H'“
-!	(õ( J0ù0·H'“
-!	(ù(( J9ü02
-ù0·H'“
-!	(û(* J6ê
-0‹0€H'“
-"	(ê	(† J?£02ê
-0‹0€H'“
-"	(°	(¢ J6§
-0‹0€H'“
-"	(§	(† J?¶02§
-0‹0€H'“
-"	(•	(¢ Rfù0·2	,0·8«@«XÜä!	(ù(( í!	(û(* Rrê
-0‹0€2,
-0‹0€8«@«XÜä"	(ê	(† í"	(°	(¢ Rr§
-0‹0€2,
-0‹0€8«@«XÜä"	(§	(† í"	(•	(¢ “
-	(ñ“
-‡
- Í
-cocoapods.FBSDKCoreKitÚ
-Ω	'(*+,-./0136<=>?@ABCDEFGHJKLRQUV[\^`cdefghnorqstuvwxz~ÄÅÇãåçéèëíìïôöõúùü†¶ß©™´¨≠Æ±≤≥¥µ∑ºΩæø¿¡¬√≈ƒ«»ÀÃÕŒœ–—“”‘÷◊Ÿ⁄ﬁ›

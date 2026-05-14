@@ -1,0 +1,21 @@
+# Build outputs
+build/
+*/build/
+
+# Gradle
+.gradle/
+local.properties
+
+# IDE
+.idea/
+*.iml
+
+# macOS
+.DS_Store
+
+# Kotlin
+.kotlin/
+
+# Generated
+*.lock
+xcuserdata/

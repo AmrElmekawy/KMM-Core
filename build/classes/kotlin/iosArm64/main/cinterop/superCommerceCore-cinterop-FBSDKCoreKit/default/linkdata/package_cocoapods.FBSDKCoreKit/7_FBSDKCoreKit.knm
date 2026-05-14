@@ -1,596 +1,0 @@
-
-ÀT
-kotlin
-String
-	cocoapods
-FBSDKCoreKit
-FBSDKAppEventParameterProduct
-kotlinx
-cinterop
-ExperimentalForeignApi
-internal
-CCall
-id
-Xknifunptr_cocoapods_FBSDKCoreKit254_FBSDKAppEventParameterProductAppLinkIPhoneUrl_getter
--FBSDKAppEventParameterProductAppLinkIPhoneUrl
-`knifunptr_cocoapods_FBSDKCoreKit256_FBSDKAppEventParameterProductAppLinkWindowsPhoneAppID_getter
-5FBSDKAppEventParameterProductAppLinkWindowsPhoneAppID
-bknifunptr_cocoapods_FBSDKCoreKit258_FBSDKAppEventParameterProductAppLinkWindowsPhoneAppName_getter
-7FBSDKAppEventParameterProductAppLinkWindowsPhoneAppName
-^knifunptr_cocoapods_FBSDKCoreKit260_FBSDKAppEventParameterProductAppLinkWindowsPhoneUrl_getter
-3FBSDKAppEventParameterProductAppLinkWindowsPhoneUrl
-Pknifunptr_cocoapods_FBSDKCoreKit262_FBSDKAppEventParameterProductCategory_getter
-%FBSDKAppEventParameterProductCategory
-Tknifunptr_cocoapods_FBSDKCoreKit264_FBSDKAppEventParameterProductCustomLabel0_getter
-)FBSDKAppEventParameterProductCustomLabel0
-Tknifunptr_cocoapods_FBSDKCoreKit266_FBSDKAppEventParameterProductCustomLabel1_getter
-)FBSDKAppEventParameterProductCustomLabel1
-Tknifunptr_cocoapods_FBSDKCoreKit268_FBSDKAppEventParameterProductCustomLabel2_getter
-)FBSDKAppEventParameterProductCustomLabel2
-Tknifunptr_cocoapods_FBSDKCoreKit270_FBSDKAppEventParameterProductCustomLabel3_getter
-)FBSDKAppEventParameterProductCustomLabel3
-Tknifunptr_cocoapods_FBSDKCoreKit272_FBSDKAppEventParameterProductCustomLabel4_getter
-)FBSDKAppEventParameterProductCustomLabel4
-FBSDKAppEventParameterValue
-Hknifunptr_cocoapods_FBSDKCoreKit274_FBSDKAppEventParameterValueNo_getter
-FBSDKAppEventParameterValueNo
-Iknifunptr_cocoapods_FBSDKCoreKit276_FBSDKAppEventParameterValueYes_getter
-FBSDKAppEventParameterValueYes
-FBSDKAppEventUserDataType
-=knifunptr_cocoapods_FBSDKCoreKit278_FBSDKAppEventPhone_getter
-FBSDKAppEventPhone
-=knifunptr_cocoapods_FBSDKCoreKit280_FBSDKAppEventState_getter
-FBSDKAppEventState
-;knifunptr_cocoapods_FBSDKCoreKit282_FBSDKAppEventZip_getter
-FBSDKAppEventZip
-platform
-
-Foundation
-NSNotificationName
-Rknifunptr_cocoapods_FBSDKCoreKit284_FBSDKAppEventsLoggingResultNotification_getter
-'FBSDKAppEventsLoggingResultNotification
-Oknifunptr_cocoapods_FBSDKCoreKit285_FBSDKAppEventsOverrideAppIDBundleKey_getter
-$FBSDKAppEventsOverrideAppIDBundleKey
-Hknifunptr_cocoapods_FBSDKCoreKit286_FBSDKAppLinkDataParameterName_getter
-FBSDKAppLinkDataParameterName
-Dknifunptr_cocoapods_FBSDKCoreKit287_FBSDKAppLinkExtrasKeyName_getter
-FBSDKAppLinkExtrasKeyName
-Vknifunptr_cocoapods_FBSDKCoreKit288_FBSDKAppLinkNavigateBackToReferrerEventName_getter
-+FBSDKAppLinkNavigateBackToReferrerEventName
-Jknifunptr_cocoapods_FBSDKCoreKit289_FBSDKAppLinkNavigateInEventName_getter
-FBSDKAppLinkNavigateInEventName
-Kknifunptr_cocoapods_FBSDKCoreKit290_FBSDKAppLinkNavigateOutEventName_getter
- FBSDKAppLinkNavigateOutEventName
-Eknifunptr_cocoapods_FBSDKCoreKit291_FBSDKAppLinkParseEventName_getter
-FBSDKAppLinkParseEventName
-Eknifunptr_cocoapods_FBSDKCoreKit292_FBSDKAppLinkRefererAppLink_getter
-FBSDKAppLinkRefererAppLink
-Eknifunptr_cocoapods_FBSDKCoreKit293_FBSDKAppLinkRefererAppName_getter
-FBSDKAppLinkRefererAppName
-Aknifunptr_cocoapods_FBSDKCoreKit294_FBSDKAppLinkRefererUrl_getter
-FBSDKAppLinkRefererUrl
-Dknifunptr_cocoapods_FBSDKCoreKit295_FBSDKAppLinkTargetKeyName_getter
-FBSDKAppLinkTargetKeyName
-Gknifunptr_cocoapods_FBSDKCoreKit296_FBSDKAppLinkUserAgentKeyName_getter
-FBSDKAppLinkUserAgentKeyName
->knifunptr_cocoapods_FBSDKCoreKit297_FBSDKAppLinkVersion_getter
-FBSDKAppLinkVersion
-Eknifunptr_cocoapods_FBSDKCoreKit298_FBSDKAppLinkVersionKeyName_getter
-FBSDKAppLinkVersionKeyName
-FBSDKAppOperationalDataType
-Sknifunptr_cocoapods_FBSDKCoreKit299_FBSDKAppOperationalDataTypeIAPParameters_getter
-(FBSDKAppOperationalDataTypeIAPParameters
-Vknifunptr_cocoapods_FBSDKCoreKit300_FBSDKApplicationDidBecomeActiveNotification_getter
-+FBSDKApplicationDidBecomeActiveNotification
-Aknifunptr_cocoapods_FBSDKCoreKit301_FBSDKBridgeAPIAppIDKey_getter
-FBSDKBridgeAPIAppIDKey
-Hknifunptr_cocoapods_FBSDKCoreKit302_FBSDKBridgeAPISchemeSuffixKey_getter
-FBSDKBridgeAPISchemeSuffixKey
-Cknifunptr_cocoapods_FBSDKCoreKit303_FBSDKBridgeAPIVersionKey_getter
-FBSDKBridgeAPIVersionKey
-
-QuartzCore
-CATransform3D
-Eknifunptr_cocoapods_FBSDKCoreKit304_FBSDKCATransform3DIdentity_getter
-FBSDKCATransform3DIdentity
-FBSDKDataProcessingOptionKey
-Nknifunptr_cocoapods_FBSDKCoreKit305_FBSDKDataProcessingOptionKeyCountry_getter
-#FBSDKDataProcessingOptionKeyCountry
-Nknifunptr_cocoapods_FBSDKCoreKit306_FBSDKDataProcessingOptionKeyOptions_getter
-#FBSDKDataProcessingOptionKeyOptions
-Lknifunptr_cocoapods_FBSDKCoreKit307_FBSDKDataProcessingOptionKeyState_getter
-!FBSDKDataProcessingOptionKeyState
-Pknifunptr_cocoapods_FBSDKCoreKit308_FBSDKDialogConfigurationNameAppInvite_getter
-%FBSDKDialogConfigurationNameAppInvite
-Rknifunptr_cocoapods_FBSDKCoreKit309_FBSDKDialogConfigurationNameGameRequest_getter
-'FBSDKDialogConfigurationNameGameRequest
-Lknifunptr_cocoapods_FBSDKCoreKit310_FBSDKDialogConfigurationNameGroup_getter
-!FBSDKDialogConfigurationNameGroup
-Lknifunptr_cocoapods_FBSDKCoreKit311_FBSDKDialogConfigurationNameLogin_getter
-!FBSDKDialogConfigurationNameLogin
-NSErrorUserInfoKey
-Jknifunptr_cocoapods_FBSDKCoreKit312_FBSDKErrorArgumentCollectionKey_getter
-FBSDKErrorArgumentCollectionKey
-Dknifunptr_cocoapods_FBSDKCoreKit313_FBSDKErrorArgumentNameKey_getter
-FBSDKErrorArgumentNameKey
-Eknifunptr_cocoapods_FBSDKCoreKit314_FBSDKErrorArgumentValueKey_getter
-FBSDKErrorArgumentValueKey
-Hknifunptr_cocoapods_FBSDKCoreKit315_FBSDKErrorDeveloperMessageKey_getter
-FBSDKErrorDeveloperMessageKey
-NSErrorDomain
-;knifunptr_cocoapods_FBSDKCoreKit316_FBSDKErrorDomain_getter
-FBSDKErrorDomain
-Lknifunptr_cocoapods_FBSDKCoreKit317_FBSDKErrorLocalizedDescriptionKey_getter
-!FBSDKErrorLocalizedDescriptionKey
-Fknifunptr_cocoapods_FBSDKCoreKit318_FBSDKErrorLocalizedTitleKey_getter
-FBSDKErrorLocalizedTitleKey
-Rknifunptr_cocoapods_FBSDKCoreKit319_FBSDKGraphRequestErrorGraphErrorCodeKey_getter
-'FBSDKGraphRequestErrorGraphErrorCodeKey
-Uknifunptr_cocoapods_FBSDKCoreKit320_FBSDKGraphRequestErrorGraphErrorSubcodeKey_getter
-*FBSDKGraphRequestErrorGraphErrorSubcodeKey
-Rknifunptr_cocoapods_FBSDKCoreKit321_FBSDKGraphRequestErrorHTTPStatusCodeKey_getter
-'FBSDKGraphRequestErrorHTTPStatusCodeKey
-Dknifunptr_cocoapods_FBSDKCoreKit322_FBSDKGraphRequestErrorKey_getter
-FBSDKGraphRequestErrorKey
-Vknifunptr_cocoapods_FBSDKCoreKit323_FBSDKGraphRequestErrorParsedJSONResponseKey_getter
-+FBSDKGraphRequestErrorParsedJSONResponseKey
-FBSDKHTTPMethod
-@knifunptr_cocoapods_FBSDKCoreKit324_FBSDKHTTPMethodDELETE_getter
-FBSDKHTTPMethodDELETE
-=knifunptr_cocoapods_FBSDKCoreKit326_FBSDKHTTPMethodGET_getter
-FBSDKHTTPMethodGET
->knifunptr_cocoapods_FBSDKCoreKit328_FBSDKHTTPMethodPOST_getter
-FBSDKHTTPMethodPOST
-FBSDKLoggingBehavior
-Kknifunptr_cocoapods_FBSDKCoreKit330_FBSDKLoggingBehaviorAccessTokens_getter
- FBSDKLoggingBehaviorAccessTokens
-Hknifunptr_cocoapods_FBSDKCoreKit331_FBSDKLoggingBehaviorAppEvents_getter
-FBSDKLoggingBehaviorAppEvents
-Jknifunptr_cocoapods_FBSDKCoreKit332_FBSDKLoggingBehaviorCacheErrors_getter
-FBSDKLoggingBehaviorCacheErrors
-Nknifunptr_cocoapods_FBSDKCoreKit333_FBSDKLoggingBehaviorDeveloperErrors_getter
-#FBSDKLoggingBehaviorDeveloperErrors
-Pknifunptr_cocoapods_FBSDKCoreKit334_FBSDKLoggingBehaviorGraphAPIDebugInfo_getter
-%FBSDKLoggingBehaviorGraphAPIDebugInfo
-Sknifunptr_cocoapods_FBSDKCoreKit335_FBSDKLoggingBehaviorGraphAPIDebugWarning_getter
-(FBSDKLoggingBehaviorGraphAPIDebugWarning
-Lknifunptr_cocoapods_FBSDKCoreKit336_FBSDKLoggingBehaviorInformational_getter
-!FBSDKLoggingBehaviorInformational
-Nknifunptr_cocoapods_FBSDKCoreKit337_FBSDKLoggingBehaviorNetworkRequests_getter
-#FBSDKLoggingBehaviorNetworkRequests
-Yknifunptr_cocoapods_FBSDKCoreKit338_FBSDKLoggingBehaviorPerformanceCharacteristics_getter
-.FBSDKLoggingBehaviorPerformanceCharacteristics
-Nknifunptr_cocoapods_FBSDKCoreKit339_FBSDKLoggingBehaviorUIControlErrors_getter
-#FBSDKLoggingBehaviorUIControlErrors
-Lknifunptr_cocoapods_FBSDKCoreKit340_FBSDKMeasurementEventNotification_getter
-!FBSDKMeasurementEventNotification
-Gknifunptr_cocoapods_FBSDKCoreKit341_FBSDKNonJSONResponseProperty_getter
-FBSDKNonJSONResponseProperty
-Cknifunptr_cocoapods_FBSDKCoreKit342_FBSDKProfileChangeNewKey_getter
-FBSDKProfileChangeNewKey
-Cknifunptr_cocoapods_FBSDKCoreKit343_FBSDKProfileChangeOldKey_getter
-FBSDKProfileChangeOldKey
-Lknifunptr_cocoapods_FBSDKCoreKit344_FBSDKProfileDidChangeNotification_getter
-!FBSDKProfileDidChangeNotification
-Long
-darwin
-	NSInteger
-Jknifunptr_cocoapods_FBSDKCoreKit345_FBSDKServerConfigurationVersion_getter
-FBSDKServerConfigurationVersion
-FBSDKURLScheme
-Dknifunptr_cocoapods_FBSDKCoreKit346_FBSDKURLSchemeFacebookAPI_getter
-FBSDKURLSchemeFacebookAPI
-Eknifunptr_cocoapods_FBSDKCoreKit347_FBSDKURLSchemeFacebookAuth_getter
-FBSDKURLSchemeFacebookAuth
-=knifunptr_cocoapods_FBSDKCoreKit348_FBSDKURLSchemeHTTP_getter
-FBSDKURLSchemeHTTP
->knifunptr_cocoapods_FBSDKCoreKit349_FBSDKURLSchemeHTTPS_getter
-FBSDKURLSchemeHTTPS
-Eknifunptr_cocoapods_FBSDKCoreKit350_FBSDKURLSchemeMessengerApp_getter
-FBSDKURLSchemeMessengerApp
-<knifunptr_cocoapods_FBSDKCoreKit351_FBSDKURLSchemeWeb_getter
-FBSDKURLSchemeWeb
-18.0.3
-FBSDK_VERSION_STRING
-v17.0
-FBSDK_DEFAULT_GRAPH_API_VERSION
-Int
-&FBSDK_GATEKEEPER_MANAGER_CACHE_TIMEOUT
-0FBSDK_SERVER_CONFIGURATION_MANAGER_CACHE_TIMEOUT
-ULong
-FBSDKGraphRequestFlags
-FBSDKGraphRequestFlagNone
-$FBSDKGraphRequestFlagSkipClientToken
-0FBSDKGraphRequestFlagDoNotInvalidateTokenOnError
-)FBSDKGraphRequestFlagDisableErrorRecovery
-FBSDKGraphRequestError
-FBSDKGraphRequestErrorOther
-FBSDKGraphRequestErrorTransient
-!FBSDKGraphRequestErrorRecoverable
-FBSDKAppEventsFlushBehavior
-FBSDKAppEventsFlushBehaviorAuto
-'FBSDKAppEventsFlushBehaviorExplicitOnly
-FBSDKFeature
-FBSDKFeatureNone
-FBSDKFeatureCore
-FBSDKFeatureAppEvents
-FBSDKFeatureCodelessEvents
-$FBSDKFeatureRestrictiveDataFiltering
-FBSDKFeatureAAM
-FBSDKFeaturePrivacyProtection
-FBSDKFeatureSuggestedEvents
- FBSDKFeatureIntelligentIntegrity
-FBSDKFeatureModelRequest
-FBSDKFeatureProtectedMode
-FBSDKFeatureMACARuleMatching
-FBSDKFeatureBlocklistEvents
- FBSDKFeatureFilterRedactedEvents
-!FBSDKFeatureFilterSensitiveParams
-FBSDKFeatureStdParamEnforcement
- FBSDKFeatureBannedParamFiltering
-FBSDKFeatureEventDeactivation
-FBSDKFeatureSKAdNetwork
-&FBSDKFeatureSKAdNetworkConversionValue
-FBSDKFeatureSKAdNetworkV4
-FBSDKFeatureATELogging
-FBSDKFeatureAEM
-"FBSDKFeatureAEMConversionFiltering
-FBSDKFeatureAEMCatalogMatching
-*FBSDKFeatureAEMAdvertiserRuleMatchInServer
-FBSDKFeatureAEMAutoSetup
-FBSDKFeatureAEMAutoSetupProxy
- FBSDKFeatureAppEventsCloudbridge
-FBSDKFeatureIAPLoggingSK2
-+FBSDKFeatureIOSManualImplicitPurchaseDedupe
-FBSDKFeatureInstrument
-FBSDKFeatureCrashReport
-FBSDKFeatureCrashShield
-FBSDKFeatureErrorReport¯
- 
-  
-
-
- 
-
-
- 
-
-	 
- 
-$ 
-+
-,
-- 
-L 
-W
-X 
-[ 
-j 
-s 
-Ñ 
-ã 
- ™ 
-´
-¨ 
-Ø 
- ¿ 
- √ 
-ƒ 
-… 
-Õ 
-– ·%"(
-0j`8«Xá“
-ä	
-("(
-0j`8«Xá“
-ä	
-("(
-0j`8«Xá“
-ä	
-("(
-0j`8«Xá“
-ä	
-("(
-0j`8«Xá“
-ä	
-("(
-0j`8«Xá“
-ä	
-("(
-0j`8«Xá“
-ä	
-("(
-0j`8«Xá“
-ä	
-("(
-0j`8«Xá“
-ä	
-("(
-0j`8«Xá“
-ä	
-("(!
-0j`
-8«Xá“
-ä	
-( "(#
-0j`
-8«Xá“
-ä	
-(""(&
-0j`8«Xá“
-ä	
-(%"((
-0j`8«Xá“
-ä	
-('"(*
-0j`8«Xá“
-ä	
-()"(/
-0j`8«Xá“
-ä	
-(." 108«Xá“
-ä	
-(0" 308«Xá“
-ä	
-(2" 508«Xá“
-ä	
-(4" 708«Xá“
-ä	
-(6" 908«Xá“
-ä	
-(8" ;08«Xá“
-ä	
-(:" =08«Xá“
-ä	
-(<" ?08«Xá“
-ä	
-(>" A08«Xá“
-ä	
-(@" C08«Xá“
-ä	
-(B" E08«Xá“
-ä	
-(D" G08«Xá“
-ä	
-(F""I08«Xá“
-ä	
-(H" K08«Xá“
-ä	
-(J"(N
-0j`8«Xá“
-ä	
-(M"(P
-0j`8«Xá“
-ä	
-(O" R08«Xá“
-ä	
-(Q" T08«Xá“
-ä	
-(S" V08«Xá“
-ä	
-(U" Z08«Xá“
-ä	
-(Y"(]
-0j`8«Xá“
-ä	
-(\"(_
-0j`8«Xá“
-ä	
-(^"(a
-0j`8«Xá“
-ä	
-(`" c08«Xá“
-ä	
-(b" e08«Xá“
-ä	
-(d" g08«Xá“
-ä	
-(f" i08«Xá“
-ä	
-(h"(l
-0j`8«Xá“
-ä	
-(k"(n
-0j`8«Xá“
-ä	
-(m"(p
-0j`8«Xá“
-ä	
-(o"(r
-0j`8«Xá“
-ä	
-(q"(u
-0j`8«Xá“
-ä	
-(t"(w
-0j`8«Xá“
-ä	
-(v"(y
-0j`8«Xá“
-ä	
-(x"({
-0j`8«Xá“
-ä	
-(z"(}
-0j`8«Xá“
-ä	
-(|"(
-0j`8«Xá“
-ä	
-(~"*Å
-0j`8«Xá“
-ä		
-(Ä"*É
-0j`8«Xá“
-ä		
-(Ç"*Ü
-0j`8«Xá“
-ä		
-(Ö"*à
-0j`8«Xá“
-ä		
-(á"*ä
-0j`8«Xá“
-ä		
-(â"*ç
-0j`8«Xá“
-ä		
-(å"*è
-0j`8«Xá“
-ä		
-(é"*ë
-0j`8«Xá“
-ä		
-(ê"*ì
-0j`8«Xá“
-ä		
-(í"*ï
-0j`8«Xá“
-ä		
-(î"*ó
-0j`8«Xá“
-ä		
-(ñ"*ô
-0j`8«Xá“
-ä		
-(ò"*õ
-0j`8«Xá“
-ä		
-(ö"*ù
-0j`8«Xá“
-ä		
-(ú"*ü
-0j`8«Xá“
-ä		
-(û"*°
-0j`8«Xá“
-ä		
-(†""£08«Xá“
-ä		
-(¢""•08«Xá“
-ä		
-(§""ß08«Xá“
-ä		
-(¶"*©
-0j`8«Xá“
-ä		
-(®"&Æ0j`8«Xá“
-ä		
-(≠"*±
-0j`8«Xá“
-ä		
-(∞"*≥
-0j`8«Xá“
-ä		
-(≤"*µ
-0j`8«Xá“
-ä		
-(¥"*∑
-0j`8«Xá“
-ä		
-(∂"*π
-0j`8«Xá“
-ä		
-(∏"*ª
-0j`8«Xá“
-ä		
-(∫"Ω08XáT“
-Í
-(º"ø08XáT“
-Í
-(æ"¡08XáT“
-Í
-†8"¬08XáT“
-Í
-†8"≈0j`8XáT“
-Í
- P"∆0j`8XáT“
-Í
-P"«0j`8XáT“
-Í
-P"»0j`8XáT“
-Í
-P" 0j`8XáT“
-Í
- P"À0j`8XáT“
-Í
-P"Ã0j`8XáT“
-Í
-P"Œ0j`8XáT“
-Í
- P"œ0j`8XáT“
-Í
-P"—0j` 8XáT“
-Í
- P"!“0j` 8XáT“
-Í
-	ÄÄÄP"!”0j` 8XáT“
-Í
-	ÄÄàP"!‘0j` 8XáT“
-Í
-	ÄÑàP"!’0j` 8XáT“
-Í
-	ÄààP"!÷0j` 8XáT“
-Í
-	ÄåàP"!◊0j` 8XáT“
-Í
-	ÄêàP"!ÿ0j` 8XáT“
-Í
-	ÇêàP"!Ÿ0j` 8XáT“
-Í
-	ÑêàP"!⁄0j` 8XáT“
-Í
-	ÜêàP"!€0j` 8XáT“
-Í
-	àêàP"!‹0j` 8XáT“
-Í
-	äêàP"!›0j` 8XáT“
-Í
-	åêàP"!ﬁ0j` 8XáT“
-Í
-	éêàP"!ﬂ0j` 8XáT“
-Í
-	êêàP"!‡0j` 8XáT“
-Í
-	íêàP"!·0j` 8XáT“
-Í
-	îêàP"!‚0j` 8XáT“
-Í
-	ÄîàP"!„0j` 8XáT“
-Í
-	ÄòàP"!‰0j` 8XáT“
-Í
-	ÇòàP"!Â0j` 8XáT“
-Í
-	ÑòàP"!Ê0j` 8XáT“
-Í
-	ÄúàP"!Á0j` 8XáT“
-Í
-	Ä†àP"!Ë0j` 8XáT“
-Í
-	Ç†àP"!È0j` 8XáT“
-Í
-	Ñ†àP"!Í0j` 8XáT“
-Í
-	Ü†àP"!Î0j` 8XáT“
-Í
-	à†àP"!Ï0j` 8XáT“
-Í
-	ä†àP"!Ì0j` 8XáT“
-Í
-	Ä§àP"!Ó0j` 8XáT“
-Í
-	Ä¿àP"!Ô0j` 8XáT“
-Í
-	Ç¿àP"!0j` 8XáT“
-Í
-	ÄÄêP"!Ò0j` 8XáT“
-Í
-	ÄÑêP"!Ú0j` 8XáT“
-Í
-	ÇÑêP"!Û0j` 8XáT“
-Í
-	ÄàêPÿ
-‡
- Í
-cocoapods.FBSDKCoreKit
