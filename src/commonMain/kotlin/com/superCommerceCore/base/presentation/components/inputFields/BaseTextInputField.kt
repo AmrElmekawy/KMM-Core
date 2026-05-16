@@ -170,7 +170,7 @@ fun BaseTextInputField(
         }
     } else null
 
-    // Prepare placeholder text
+    // Prepare placeholder text for text field
     val placeholderText: @Composable (() -> Unit)? = if (placeholder != null) {
         {
             Text(
