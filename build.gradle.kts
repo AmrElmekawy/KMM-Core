@@ -114,6 +114,13 @@ kotlin {
                 api(KmmDependencies.Util.ANDROID_CROPPER)
                 api(KmmDependencies.KOTOR.ANDROID)
                 api(KmmDependencies.KOTOR.OKHTTP)
+
+                // Socket.IO transport (Android side of the realtime component).
+                // Exclude the bundled org.json — Android already ships it, and a
+                // duplicate breaks the build.
+                implementation("io.socket:socket.io-client:2.1.0") {
+                    exclude(group = "org.json", module = "json")
+                }
             }
         }
 
