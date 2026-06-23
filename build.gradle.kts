@@ -67,6 +67,7 @@ kotlin {
                 api(KmmDependencies.Coil.CORE)
                 api(KmmDependencies.Coil.COMPOSE)
                 api(KmmDependencies.Coil.NETOWRK)
+                api(KmmDependencies.Coil.SVG)
                 api(KmmDependencies.Util.COMPOTTIE)
                 api(KmmDependencies.KOTOR.CORE)
                 api(KmmDependencies.KOTOR.CLIENT_SERIALIZATION)
