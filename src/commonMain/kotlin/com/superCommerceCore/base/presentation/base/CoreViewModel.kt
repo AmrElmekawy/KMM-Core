@@ -330,8 +330,17 @@ abstract class CoreViewModel<S : ViewState, E : ViewEvent, SF : ViewSideEffect> 
     private fun traceError(error: String) {
         // log and trace the error
         if (coreEnvironment.buildType == BuildType.PROD) {
-            Firebase.crashlytics.log(error)
-            Firebase.crashlytics.recordException(Exception(error))
+            // Crashlytics only works when the host app has initialized a default
+            // FirebaseApp (google-services plugin + google-services.json). If an
+            // app ships PROD without that setup, Firebase.crashlytics throws
+            // (e.g. "Default FirebaseApp is not initialized") — never let crash
+            // reporting itself crash the app; fall back to the logger instead.
+            try {
+                Firebase.crashlytics.log(error)
+                Firebase.crashlytics.recordException(Exception(error))
+            } catch (e: Throwable) {
+                logger.log("Crashlytics unavailable, error not reported: $error")
+            }
         } else {
             logger.log("Error: $error")
         }
