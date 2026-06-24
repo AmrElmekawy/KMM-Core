@@ -7,11 +7,13 @@ import io.socket.emitter.Emitter
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.channels.awaitClose
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.buffer
 import kotlinx.coroutines.flow.callbackFlow
 import kotlinx.coroutines.launch
 import org.json.JSONObject
@@ -91,7 +93,11 @@ internal class AndroidRealtimeSocketClient(
 
     override fun events(event: String): Flow<String> = callbackFlow {
         val listener = Emitter.Listener { args ->
-            trySend(args.firstOrNull()?.toString().orEmpty())
+            val raw = args.firstOrNull()?.toString().orEmpty()
+            val result = trySend(raw)
+            // DEBUG(socket-drop): did the event reach the socket listener, and did the
+            // buffered channel accept it? sent=false ⇒ dropped at the transport.
+            println("WESAM_SOCK ⬇ recv event=$event accepted=${result.isSuccess} len=${raw.length} raw=${raw.take(160)}")
         }
         listeners.getOrPut(event) { mutableSetOf() }.add(listener)
         socket?.on(event, listener)
@@ -101,6 +107,12 @@ internal class AndroidRealtimeSocketClient(
             socket?.off(event, listener)
         }
     }
+        // callbackFlow defaults to a RENDEZVOUS buffer (capacity 0): trySend drops the
+        // emission if no collector is parked at that instant. When two events arrive
+        // back-to-back on the socket's IO thread while the collector is busy (decode +
+        // setState), the second is silently lost — e.g. the 2nd of two quick agent
+        // replies never appears until a REST reload. Buffer so bursts queue instead.
+        .buffer(Channel.UNLIMITED)
 
     private suspend fun refreshToken() {
         val token = tokenProvider.token()

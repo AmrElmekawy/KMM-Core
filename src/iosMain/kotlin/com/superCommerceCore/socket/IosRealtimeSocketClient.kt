@@ -3,11 +3,13 @@ package com.superCommerceCore.socket
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.SupervisorJob
+import kotlinx.coroutines.channels.Channel
 import kotlinx.coroutines.channels.awaitClose
 import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.buffer
 import kotlinx.coroutines.flow.callbackFlow
 import kotlinx.coroutines.launch
 
@@ -60,6 +62,10 @@ internal class IosRealtimeSocketClient(
         b?.on(event) { payload -> trySend(payload) }
         awaitClose { b?.off(event) }
     }
+        // See AndroidRealtimeSocketClient: callbackFlow's default RENDEZVOUS buffer
+        // drops trySend emissions when the collector is busy, losing back-to-back
+        // events (e.g. two quick agent replies). Buffer so bursts queue instead.
+        .buffer(Channel.UNLIMITED)
 }
 
 private fun String.toConnectionState(): SocketConnectionState = when (this) {
