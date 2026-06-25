@@ -1,6 +1,7 @@
 package com.superCommerceCore.base.domain.repos
 
 import android.content.Context
+import android.content.SharedPreferences
 import androidx.security.crypto.EncryptedSharedPreferences
 import androidx.security.crypto.MasterKeys
 import com.russhwolf.settings.SharedPreferencesSettings
@@ -19,18 +20,47 @@ actual open class RepositoriesFactory<T : SerializableNetworkError> constructor(
     actual val errorClass: KClass<T>
 ) {
 
-    private val masterKeyAlias = MasterKeys.getOrCreate(MasterKeys.AES256_GCM_SPEC)
-    private val sharedPreferencesDelegate = context.getSharedPreferences(
+    // Capture the ctor param as a property so member functions (createEncryptedPrefs)
+    // can reference it — a plain ctor param is only visible to property initializers.
+    private val appContext: Context = context
+
+    private val sharedPreferencesDelegate = appContext.getSharedPreferences(
         appStorageName,
         Context.MODE_PRIVATE
     )
-    private val encryptedSharedPreferences = EncryptedSharedPreferences.create(
-        "${appStorageName}_encrypted",
-        masterKeyAlias,
-        context,
-        EncryptedSharedPreferences.PrefKeyEncryptionScheme.AES256_SIV,
-        EncryptedSharedPreferences.PrefValueEncryptionScheme.AES256_GCM
-    )
+    private val encryptedSharedPreferences = createEncryptedPrefs()
+
+    /**
+     * EncryptedSharedPreferences is fragile: if the encrypted file survives but its
+     * AndroidKeyStore master key does not (release reinstall, OS backup/restore, cleared
+     * keystore), `create()` throws and — because this object is a Koin singleton built at
+     * boot — the whole app crashes during DI. Build defensively: on failure wipe the
+     * corrupt store and retry once; if it still refuses, fall back to plain prefs so the
+     * app always boots (the user just gets logged out and re-authenticates).
+     */
+    private fun createEncryptedPrefs(): SharedPreferences {
+        val name = "${appStorageName}_encrypted"
+        fun build(): SharedPreferences {
+            val masterKeyAlias = MasterKeys.getOrCreate(MasterKeys.AES256_GCM_SPEC)
+            return EncryptedSharedPreferences.create(
+                name,
+                masterKeyAlias,
+                appContext,
+                EncryptedSharedPreferences.PrefKeyEncryptionScheme.AES256_SIV,
+                EncryptedSharedPreferences.PrefValueEncryptionScheme.AES256_GCM
+            )
+        }
+        return try {
+            build()
+        } catch (first: Throwable) {
+            runCatching {
+                appContext.getSharedPreferences(name, Context.MODE_PRIVATE).edit().clear().commit()
+            }
+            runCatching { build() }.getOrElse {
+                appContext.getSharedPreferences("${name}_plain", Context.MODE_PRIVATE)
+            }
+        }
+    }
 
     actual val sharedPreference = KmmPreference(
         preferences = SharedPreferencesSettings(sharedPreferencesDelegate),
