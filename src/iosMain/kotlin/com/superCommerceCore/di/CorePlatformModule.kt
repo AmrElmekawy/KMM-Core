@@ -67,6 +67,24 @@ actual fun <T : SerializableNetworkError> corePlatformModule(
     single<ClipboardHelper> {
         ClipboardHelper()
     }
+
+    // Push notifications (KMPNotifier-backed), iOS. Flags come from CoreEnvironment.
+    single<com.superCommerceCore.util.notificationManager.INotificationManager> {
+        com.superCommerceCore.util.notificationManager.NotificationManager(
+            notificationCenter = platform.UserNotifications.UNUserNotificationCenter.currentNotificationCenter(),
+            notifier = get(),
+        )
+    }
+    single<com.mmk.kmpnotifier.notification.NotifierManager> {
+        com.mmk.kmpnotifier.notification.NotifierManager.apply {
+            initialize(
+                com.mmk.kmpnotifier.notification.configuration.NotificationPlatformConfiguration.Ios(
+                    showPushNotification = coreEnvironment.showRemoteNotifications,
+                    askNotificationPermissionOnStart = coreEnvironment.askRemoteNotificationPermissionOnStart,
+                ),
+            )
+        }
+    }
 }
 
 actual inline fun <reified T : CommonViewModel> Module.commonViewModel(

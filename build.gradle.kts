@@ -40,6 +40,9 @@ kotlin {
         framework {
             baseName = Configs.CORE_APP_FRAMEWORK_NAME
         }
+        // TODO(ios push): when wiring the iOS build, add the FirebaseMessaging pod
+        // (KMPNotifier's iOS path needs it) and `export` KMP_NOTIFIER on the framework
+        // so Swift can reach it:  pod("FirebaseMessaging"); framework { export(KmmDependencies.kmpNotifier.KMP_NOTIFIER) }
         xcodeConfigurationToNativeBuildType["Debug"] = NativeBuildType.RELEASE
     }
 
@@ -91,6 +94,9 @@ kotlin {
                 api(KmmDependencies.GitLive.CRASHLYTICS)
                 api(KmmDependencies.GitLive.PERFORMANCE)
                 api(KmmDependencies.Peekaboo.PEEKABOO_IMAGE_PICKER)
+
+                // FCM/APNs push notifications (KMPNotifier). `api` so consumer apps reach it.
+                api(KmmDependencies.kmpNotifier.KMP_NOTIFIER)
 
                 //convert HTML to text
                 api(KmmDependencies.ksoup.KSOUP)

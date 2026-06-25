@@ -66,6 +66,27 @@ actual fun <T : SerializableNetworkError> corePlatformModule(
     single<ClipboardHelper> {
         ClipboardHelper(context = androidContext())
     }
+
+    // Push notifications (KMPNotifier-backed). The icon/flags come from CoreEnvironment
+    // so core stays project-agnostic. KMPNotifier ships its own FirebaseMessagingService.
+    single<com.superCommerceCore.util.notificationManager.INotificationManager> {
+        com.superCommerceCore.util.notificationManager.NotificationManager(notifier = get())
+    }
+    single<com.mmk.kmpnotifier.notification.NotifierManager> {
+        com.mmk.kmpnotifier.notification.NotifierManager.apply {
+            initialize(
+                com.mmk.kmpnotifier.notification.configuration.NotificationPlatformConfiguration.Android(
+                    showPushNotification = coreEnvironment.showRemoteNotifications,
+                    notificationChannelData = com.mmk.kmpnotifier.notification.configuration
+                        .NotificationPlatformConfiguration.Android.NotificationChannelData(),
+                    // Fall back to the app's launcher icon — a guaranteed-valid res id.
+                    // Passing 0 makes KMPNotifier crash with "no valid small icon".
+                    notificationIconResId = coreEnvironment.remoteNotificationIcon
+                        ?: androidContext().applicationInfo.icon,
+                ),
+            )
+        }
+    }
 }
 
 actual inline fun <reified T : CommonViewModel> Module.commonViewModel(
