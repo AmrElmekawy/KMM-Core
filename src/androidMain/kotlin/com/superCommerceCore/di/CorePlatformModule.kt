@@ -13,7 +13,6 @@ import com.superCommerceCore.util.imagePreloader.Preloader
 import com.superCommerceCore.util.launchers.IIntentLauncher
 import com.superCommerceCore.util.launchers.IntentLauncher
 import org.koin.android.ext.koin.androidContext
-import org.koin.androidx.viewmodel.dsl.viewModel
 import org.koin.core.definition.Definition
 import org.koin.core.definition.KoinDefinition
 import org.koin.core.module.Module
@@ -93,5 +92,10 @@ actual inline fun <reified T : CommonViewModel> Module.commonViewModel(
     qualifier: Qualifier?,
     noinline definition: Definition<T>,
 ): KoinDefinition<T> {
-    return viewModel(qualifier, definition)
+    // Voyager owns these as ScreenModels via rememberScreenModel(). Registering
+    // them as Android activity ViewModels returns an already-disposed instance
+    // when a screen is revisited (for example Login after sign-out), whose
+    // screenModelScope has been cancelled. A factory gives every ScreenModel
+    // lifecycle a fresh instance, matching the iOS implementation.
+    return factory(qualifier, definition)
 }

@@ -142,7 +142,6 @@ abstract class CoreViewModel<S : ViewState, E : ViewEvent, SF : ViewSideEffect> 
             try {
                 if (hasLoading) showLoading(loadingType)
                 block.invoke()
-                if (hasLoading) hideLoading()
             } catch (_: kotlin.coroutines.cancellation.CancellationException) {
             } catch (_: CancellationException) {
             } catch (throwable: Throwable) {
@@ -174,13 +173,19 @@ abstract class CoreViewModel<S : ViewState, E : ViewEvent, SF : ViewSideEffect> 
                         throwable.message.orEmpty()
                     }
                 }
-                if (hasLoading) hideLoading()
                 showError(
                     error = errorMessage,
                     errorType = errorType
                 )
                 onError?.invoke(throwable, errorMessage)
             } finally {
+                // Hide from `finally`, never from the happy path alone: a blocking
+                // loader is GLOBAL state, so a job cancelled mid-flight (screen
+                // disposed, sign-out replacing the whole nav tree) would otherwise
+                // leave a full-screen click-swallowing overlay on top of the NEXT
+                // screen — it renders invisible until its Lottie json resolves, so
+                // it just looks like a dead UI that ignores taps.
+                if (hasLoading) hideLoading()
                 onComplete?.invoke()
             }
         }
@@ -274,7 +279,10 @@ abstract class CoreViewModel<S : ViewState, E : ViewEvent, SF : ViewSideEffect> 
 
     open fun hideLoading() {
         coreGlobalState.loading(LoadingType.NoLoading)
-        loadingCount--
+        // Never let the counter go negative — `handleNetworkError` can hide a
+        // loader it never showed, and a negative count would make a later
+        // `isLoading()` lie about an outstanding loader.
+        if (loadingCount > 0) loadingCount--
     }
 
     protected fun isLoading() = loadingCount > 0
@@ -359,6 +367,13 @@ abstract class CoreViewModel<S : ViewState, E : ViewEvent, SF : ViewSideEffect> 
 
     override fun onDispose() {
         screenModelScope.cancel()
+        // Belt and braces on top of the `finally` in executeCatching: if this screen
+        // dies while still holding a blocking loader, clear the global loading state
+        // here too, so the overlay can never survive the screen that raised it.
+        if (loadingCount > 0) {
+            loadingCount = 0
+            coreGlobalState.loading(LoadingType.NoLoading)
+        }
         super.onDispose()
     }
 
