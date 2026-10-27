@@ -7,29 +7,35 @@ import cafe.adriel.voyager.core.screen.ScreenKey
 import com.superCommerceCore.navigation.NavManager
 import com.superCommerceCore.util.extensions.randomUUID
 import org.koin.core.component.KoinComponent
+import org.koin.core.component.get
 import org.koin.core.component.inject
 
 abstract class BaseScreen<T : CoreViewModel<*, *, *>> : Screen, KoinComponent {
     override val key: ScreenKey = randomUUID()
     open val viewModelTag: String = randomUUID()
-    open val screenTag: String = randomUUID()
+    open val screenTag: String
+        get() = this::class.simpleName ?: key
 
-    private fun getNavManager(): NavManager {
-        return inject<NavManager>().value
-    }
+    protected val navManager: NavManager by inject()
 
     open fun onBackPressed() {
-        getNavManager().goBack()
+        navManager.goBack()
     }
 }
 
 @Composable
-inline fun <reified VM : CoreViewModel<*, *, *>> BaseScreen<*>.rememberViewModel(): VM {
-    return rememberScreenModel(viewModelTag) {
-        inject<VM>().value
+inline fun <reified VM : CoreViewModel<*, *, *>> BaseScreen<VM>.rememberViewModel(
+    tag: String? = null,
+): VM {
+    return rememberScreenModel(tag ?: viewModelTag) {
+        get<VM>()
     }
 }
 
+@Deprecated(
+    message = "Bypasses Voyager ScreenModelStore and leaks CoreViewModel coroutines. Use rememberViewModel() inside Content() instead.",
+    replaceWith = ReplaceWith("rememberViewModel()"),
+)
 inline fun <reified VM : CoreViewModel<*, *, *>> BaseScreen<*>.getViewModel(): VM {
-    return inject<VM>().value
+    return get<VM>()
 }

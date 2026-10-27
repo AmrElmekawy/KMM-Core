@@ -16,7 +16,7 @@ actual class OptionsSheet actual constructor(
     @Composable
     actual override fun Content() {
         // Get the view model
-        val viewModel = rememberViewModel<OptionsViewModel>()
+        val viewModel = rememberViewModel()
 
         // Init view model
         LaunchedEffect(SIDE_EFFECTS_KEY) {

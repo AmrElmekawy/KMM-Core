@@ -23,7 +23,7 @@ class ImagePickerSheet(
     @Composable
     override fun Content() {
         // Get main objects
-        val viewModel = rememberViewModel<ImagePickerViewModel>()
+        val viewModel = rememberViewModel()
         val scope = rememberCoroutineScope()
 
         val singleImagePicker = rememberImagePickerLauncher(

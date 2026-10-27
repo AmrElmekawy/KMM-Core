@@ -15,7 +15,7 @@ actual class SearchableOptionsSheet actual constructor(
 
     @Composable
     actual override fun Content() {
-        val viewModel = rememberViewModel<SearchableOptionsViewModel>()
+        val viewModel = rememberViewModel()
 
         LaunchedEffect(SIDE_EFFECTS_KEY) {
             viewModel.setEvent(

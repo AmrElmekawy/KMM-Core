@@ -17,7 +17,7 @@ actual class ItemPickerSheet actual constructor(
 
     @Composable
     actual override fun Content() {
-        val viewModel = rememberViewModel<ItemPickerViewModel>()
+        val viewModel = rememberViewModel()
 
         // Init view model
         LaunchedEffect(SIDE_EFFECTS_KEY) {
