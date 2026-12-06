@@ -20,7 +20,6 @@ plugins {
 kotlin {
     applyDefaultHierarchyTemplate()
 
-    iosX64()
     iosArm64()
     iosSimulatorArm64()
 
@@ -178,7 +177,7 @@ tasks.withType<org.jetbrains.kotlin.gradle.tasks.KotlinCompile> {
 afterEvaluate {
     listOf(
         "androidDebugSourcesJar", "androidReleaseSourcesJar",
-        "iosX64SourcesJar", "iosSimulatorArm64SourcesJar",
+        "iosSimulatorArm64SourcesJar",
         "iosArm64SourcesJar", "sourcesJar"
     ).forEach { taskName ->
         tasks.named(taskName) {
